@@ -38,7 +38,7 @@ YAML_PATHS = [
 @pytest.mark.parametrize(
     "old_meta,new_meta,new_ver,migrator,allowed_text_replacements",
     [
-        (
+        pytest.param(
             "libtiff_with_xz.yaml",
             "libtiff_with_liblzma_devel.yaml",
             "4.7.0",
@@ -49,6 +49,7 @@ YAML_PATHS = [
                     "sha256: 67160e3457365ab96c5b3286a0903aa6e78bdc44c4bc737d2e486bcecb6ba976": "sha256: 273a0a73b1f0bed640afee4a5df0337357ced5b53d3d5d1c405b936501f71017",
                 }
             ],
+            marks=pytest.mark.xfail(reason="libtiff URLs do not always work!"),
         ),
         (
             "jpegturbo_pillow_before_meta.yaml",
