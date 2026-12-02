@@ -263,7 +263,7 @@ package:
   category: main
   optional: false
 - name: bcrypt
-  version: 5.0.0
+  version: 5.1.0
   manager: conda
   platform: linux-64
   dependencies:
@@ -271,10 +271,10 @@ package:
     libgcc: '>=15'
     python: ''
     python_abi: 3.14.*
-  url: https://conda.anaconda.org/conda-forge/linux-64/bcrypt-5.0.0-py314h7e8cd81_3.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/bcrypt-5.1.0-py314h7e8cd81_0.conda
   hash:
-    md5: 64c2e41c1b78a94ef94b15a584157491
-    sha256: 8d8b0fe931ef0b973a62d4e323ee8dc4bd393a44b5427c97fd4fac4e0e4c04ac
+    md5: 1127be63c129cd2c0ff31080d8ce7bcc
+    sha256: 824def9a00f52a4af1877d33e21978ef6ac50cd51434795af1f768887251c201
   category: main
   optional: false
 - name: beautifulsoup4
