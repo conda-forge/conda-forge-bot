@@ -391,3 +391,21 @@ target_platform:
     run_reqs = node_attrs["total_requirements"]["run"]
     assert "python" in run_reqs
     assert "numpy" in run_reqs
+
+
+def test_populate_feedstock_attributes_names_the_variant_that_fails():
+    """Rendering errors should say which variant file cause the error."""
+    recipe_yaml = TEST_RECIPE_YAML_PATH / "conditional_abi3_pkg.yaml"
+
+    with TemporaryDirectory() as tmpdir:
+        os.makedirs(Path(tmpdir) / ".ci_support", exist_ok=True)
+        (Path(tmpdir) / ".ci_support" / "osx_64_.yaml").write_text(
+            "target_platform: ['osx-64'\n"
+        )
+        with pytest.raises(RuntimeError, match="cannot render recipe for osx_64_.yaml"):
+            populate_feedstock_attributes(
+                "conditional_abi3_pkg",
+                {},
+                recipe_yaml=recipe_yaml.read_text(),
+                feedstock_dir=tmpdir,
+            )

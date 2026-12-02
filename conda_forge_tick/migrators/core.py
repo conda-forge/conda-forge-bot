@@ -546,9 +546,17 @@ class Migrator:
         if bad_attr:
             logger.debug("%s: bad attr - %s", __name, bad_attr)
 
+        # a node that never parsed has no recipe to put it in any migration
+        never_parsed = bool(attrs.get("parsing_error", False)) and (
+            "meta_yaml" not in attrs
+        )
+        if never_parsed:
+            logger.debug("%s: never parsed", __name)
+
         return (
             attrs.get("archived", False)
             or bad_attr
+            or never_parsed
             or skip_migrator_due_to_schema(attrs, self.allowed_schema_versions)
         )
 
@@ -1043,6 +1051,10 @@ class GraphMigrator(Migrator):
         self, attrs: "AttrsTypedDict", not_bad_str_start: str = ""
     ) -> bool:
         """If true don't act on a node in a migration because it is not ready to be migrated."""
+        # Perform the base class's checks first to avoid walking the graph if possible
+        if super().filter_node_not_ready_to_be_migrated(attrs):
+            return True
+
         name = attrs.get("name", "")
 
         # If in top level or in a cycle don't check for upstreams just build
@@ -1068,9 +1080,7 @@ class GraphMigrator(Migrator):
                 else:
                     node_is_ready = True
 
-        return (not node_is_ready) or super().filter_node_not_ready_to_be_migrated(
-            attrs
-        )
+        return not node_is_ready
 
     def filter_node_migrated(self, attrs, not_bad_str_start=""):
         return super().filter_node_migrated(attrs, "Upstream:")
