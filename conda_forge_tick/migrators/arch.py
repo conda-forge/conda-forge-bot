@@ -46,7 +46,7 @@ def _prune_incl_descendants(graph, nodes_to_prune_incl_descendants):
     **operates in place**
     """
     nodes_to_remove = set(nodes_to_prune_incl_descendants)
-    for excluded_dep in nodes_to_remove:
+    for excluded_dep in nodes_to_prune_incl_descendants:
         if excluded_dep in graph.nodes:
             nodes_to_remove |= set(nx.descendants(graph, excluded_dep))
     for node in nodes_to_remove:
