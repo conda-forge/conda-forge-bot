@@ -5,7 +5,11 @@ on:
   schedule:
     - cron: '6-59/15 * * * *'
 
-concurrency: prs
+concurrency:
+  group: bot-prs
+  cancel-in-progress: false
+
+permissions: {}
 
 jobs:
   prs:
@@ -20,10 +24,12 @@ jobs:
     defaults:
       run:
         shell: bash -leo pipefail {0}
+    permissions:
+      contents: read
 
     steps:
       - name: free disk space
-        uses: endersonmenezes/free-disk-space@8b8cd4e2277836962939a8f3b4ea0ee4bc006156 # v4.0.1
+        uses: endersonmenezes/free-disk-space@24d3e2af1fe79ccdde8844605337a8835e20d012 # v4.1.0
         with:
           remove_android: true
           remove_dotnet: true
@@ -43,6 +49,7 @@ jobs:
         with:
           ref: ${{ case(github.event_name != 'pull_request', steps.latest_release.outputs.tag_name, '') }}
           path: conda-forge-bot
+          persist-credentials: false
 
       - uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
         with:
@@ -64,12 +71,12 @@ jobs:
       - name: install bot code
         if: success() && ! env.CI_SKIP
         run: |
-          source conda-forge-bot/autotick-bot/install_bot_code.sh \
-            ${{ case(github.event_name == 'pull_request', '--no-pull-container', '') }}
+          source conda-forge-bot/autotick-bot/install_bot_code.sh ${INSTALL_FLAGS}
         env:
           BOT_TOKEN: ${{ secrets.AUTOTICK_BOT_GH_TOKEN }}
           BOT_APP_ID: ${{ secrets.CF_BOT_DATA_MANAGER_APP_ID }}
           BOT_PRIVATE_KEY: ${{ secrets.CF_BOT_DATA_MANAGER_PRIVATE_KEY }}
+          INSTALL_FLAGS: ${{ case(github.event_name == 'pull_request', '--no-pull-container', '') }}
 
       - name: update prs
         if: success() && ! env.CI_SKIP
@@ -85,7 +92,6 @@ jobs:
           RUN_ID: ${{ github.run_id }}
           BOT_JOB: ${{ matrix.job_num }}
           CF_TICK_GRAPH_DATA_BACKENDS: "${{ vars.CF_TICK_GRAPH_DATA_BACKENDS }}"
-          MONGODB_CONNECTION_STRING: ${{ secrets.MONGODB_CONNECTION_STRING }}
 
       - name: deploy
         if: (github.event_name == 'pull_request' || github.ref == 'refs/heads/main') && always() && ! env.CI_SKIP

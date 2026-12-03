@@ -5,7 +5,11 @@ on:
   schedule:
     - cron: '0-59/15 * * * *'
 
-concurrency: bot-keepalive
+concurrency:
+  group: bot-keepalive
+  cancel-in-progress: false
+
+permissions: {}
 
 jobs:
   bot-keepalive:
@@ -27,7 +31,9 @@ jobs:
         continue-on-error: true
 
       - name: debug outcome
-        run: echo "outcome - ""${{ steps.turnstyle.outcome }}"
+        run: echo "outcome - ${OUTCOME}"
+        env:
+          OUTCOME: ${{ steps.turnstyle.outcome }}
 
       - name: set CI_SKIP success
         if: steps.turnstyle.outcome == 'success'
