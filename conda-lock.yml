@@ -996,7 +996,7 @@ package:
   category: main
   optional: false
 - name: conda-smithy
-  version: 2026.11.6
+  version: 2026.12.2
   manager: conda
   platform: linux-64
   dependencies:
@@ -1029,10 +1029,10 @@ package:
     tomli: '>=1.0.0'
     toolz: ''
     vsts-python-api: ''
-  url: https://conda.anaconda.org/conda-forge/noarch/conda-smithy-2026.11.6-unix_pyh707e725_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/conda-smithy-2026.12.2-unix_pyh707e725_0.conda
   hash:
-    md5: 99ab3cad9978d8fd1e95397f79af2af0
-    sha256: 403694948917f0fc2b452170886047646228834292d596fc99d2e268475302a9
+    md5: d493f4c43828899ab0e4285427c25a21
+    sha256: 613956b4079779f4b02e2da205a8d815a75e11dda61930488b5993906594d7bc
   category: main
   optional: false
 - name: conda-souschef
