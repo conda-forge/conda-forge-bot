@@ -751,14 +751,14 @@ package:
   category: main
   optional: false
 - name: conda-forge-pinning
-  version: 2026.12.02.09.40.03
+  version: 2026.12.03.01.15.22
   manager: conda
   platform: linux-64
   dependencies: {}
-  url: https://conda.anaconda.org/conda-forge/noarch/conda-forge-pinning-2026.12.02.09.40.03-hd8ed1ab_1.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/conda-forge-pinning-2026.12.03.01.15.22-hd8ed1ab_1.conda
   hash:
-    md5: 937cfa892bee393aeef9e5cb2ddb21f0
-    sha256: b84460cce16c06f817a9c3be32bbbce4278d8dcc9852c6b940c3c99134b4bb87
+    md5: 30900a9c8b477f87f8e75944c1e3bd71
+    sha256: ebd520067e4c2d99314932cd42e8d406a3728c60ac5b03bf1726734326df7914
   category: main
   optional: false
 - name: conda-index
@@ -996,7 +996,7 @@ package:
   category: main
   optional: false
 - name: conda-smithy
-  version: 2026.11.6
+  version: 2026.12.2
   manager: conda
   platform: linux-64
   dependencies:
@@ -1029,10 +1029,10 @@ package:
     tomli: '>=1.0.0'
     toolz: ''
     vsts-python-api: ''
-  url: https://conda.anaconda.org/conda-forge/noarch/conda-smithy-2026.11.6-unix_pyh707e725_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/conda-smithy-2026.12.2-unix_pyh707e725_0.conda
   hash:
-    md5: 99ab3cad9978d8fd1e95397f79af2af0
-    sha256: 403694948917f0fc2b452170886047646228834292d596fc99d2e268475302a9
+    md5: d493f4c43828899ab0e4285427c25a21
+    sha256: 613956b4079779f4b02e2da205a8d815a75e11dda61930488b5993906594d7bc
   category: main
   optional: false
 - name: conda-souschef
