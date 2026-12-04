@@ -693,6 +693,33 @@ class LinuxRISCV64(_CrossCompileRebuild):
         "intel-compiler-repack",
         "intel_repack",
     }
+    # CUDA is not available on riscv64; these only enter the graph through the
+    # linux_64 requirements of feedstocks that also have CUDA variants
+    nodes_to_prune_incl_ancestors = {
+        "cuda-cudart",
+        "cuda-cuobjdump",
+        "cuda-cupti",
+        "cuda-nvcc",
+        "cuda-nvcc-impl",
+        "cuda-nvml-dev",
+        "cuda-nvrtc",
+        "cuda-nvtx",
+        "cuda-profiler-api",
+        "cudnn",
+        "cusparselt",
+        "libcublas",
+        "libcudss",
+        "libcufft",
+        "libcufile",
+        "libcurand",
+        "libcusolver",
+        "libcusparse",
+        "libmagma",
+        "libnvjpeg",
+        "nccl",
+        "nvtx-c",
+        "tensorrt",
+    }
 
     def __init__(self, *args, **kwargs):
         kwargs.setdefault("name", "support linux riscv64 platform")
