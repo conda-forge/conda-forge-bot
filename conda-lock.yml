@@ -733,21 +733,21 @@ package:
   category: main
   optional: false
 - name: conda-forge-metadata
-  version: 2026.9.10
+  version: 2026.12.4
   manager: conda
   platform: linux-64
   dependencies:
     conda-oci-mirror: ''
     conda-package-streaming: '>=0.12.0'
-    deprecated: ''
+    packaging: ''
     python: '>=3.11'
     requests: ''
     ruamel.yaml: ''
     typing-extensions: ''
-  url: https://conda.anaconda.org/conda-forge/noarch/conda-forge-metadata-2026.9.10-pyh5ded981_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/conda-forge-metadata-2026.12.4-pyh5ded981_0.conda
   hash:
-    md5: 22004549d5a9a0b81d8b3f1870ecd532
-    sha256: 31cbe5ded7a0d340be9f2e1817835407a62fe8046a16f596191e811941b65eb9
+    md5: feb597cc31993bea330e84431acd00c0
+    sha256: 6d15825d6fa6d024070c516ad2e8856bf33b3c9a6ec59ee245264b687474ac6c
   category: main
   optional: false
 - name: conda-forge-pinning
@@ -1104,7 +1104,7 @@ package:
   category: main
   optional: false
 - name: cryptography
-  version: 51.0.0
+  version: 51.0.1
   manager: conda
   platform: linux-64
   dependencies:
@@ -1115,10 +1115,10 @@ package:
     libgcc: '>=15'
     openssl: '>=3.5.10,<4.0a0'
     python: ''
-  url: https://conda.anaconda.org/conda-forge/linux-64/cryptography-51.0.0-py311hc91d8b8_0.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/cryptography-51.0.1-py311hc91d8b8_0.conda
   hash:
-    md5: c8d24c95fb68e9a3c8437ac1cf4ca015
-    sha256: 129cd4c5adae2e16daa9eb95a0b94ca0b4863b1d80ffaa68036ee5561ec9846a
+    md5: 6731977813b744302d296d1a164f86e1
+    sha256: ef642bd20fc72807e7165832b9bf7b7a75656b4839173ff30cc4a51723e9b15b
   category: main
   optional: false
 - name: curl
@@ -1297,10 +1297,10 @@ package:
     python_abi: 3.14.*
     setuptools: ''
     urllib3: '>=2.2.2'
-  url: https://conda.anaconda.org/conda-forge/linux-64/dulwich-1.2.22-py314h7e8cd81_0.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/dulwich-1.2.22-py314h7e8cd81_1.conda
   hash:
-    md5: 566a4948c56579d377b5debb8b169531
-    sha256: 5b0639ef1b1472fe2ab41236fcca161dab892845f6e0b508199faed2ae5e1852
+    md5: 0a7bce56e1fc9486ffe0682765af4a04
+    sha256: a532825fc3ad4753b90cf08933a492be8e86212659edf0404de18ee9c3e33f2b
   category: main
   optional: false
 - name: ensureconda
@@ -1891,15 +1891,15 @@ package:
   category: main
   optional: false
 - name: idna
-  version: '3.20'
+  version: '3.21'
   manager: conda
   platform: linux-64
   dependencies:
     python: '>=3.11'
-  url: https://conda.anaconda.org/conda-forge/noarch/idna-3.20-pyh5ded981_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/idna-3.21-pyh5ded981_0.conda
   hash:
-    md5: ee73be987f9de9ea5c2fdaeefa7b6491
-    sha256: e044b1ec829e2e24f971fa3f3408eb26f1db836e521a58f08b0fd9a03fee47be
+    md5: c2d55b698425d36ce568b03a8398ced5
+    sha256: ec6a2dfb061a2a486adf44cf5d1af2dfd80459f2ad55d91c8ce1fe6957f8178f
   category: main
   optional: false
 - name: importlib-metadata
