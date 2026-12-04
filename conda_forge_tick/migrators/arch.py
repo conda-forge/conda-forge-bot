@@ -692,15 +692,15 @@ class LinuxRISCV64(_CrossCompileRebuild):
         # intel packages will not be built for riscv
         "intel-compiler-repack",
         "intel_repack",
-        # NVIDIA binary repacks: no riscv64 redist exists. They only enter the
-        # graph via the linux_64 requirements fallback for CUDA variants.
-        "cuda-cccl",
+    }
+    # CUDA is not available on riscv64; these only enter the graph through the
+    # linux_64 requirements of feedstocks that also have CUDA variants
+    nodes_to_prune_incl_ancestors = {
         "cuda-cudart",
         "cuda-cuobjdump",
         "cuda-cupti",
         "cuda-nvcc",
         "cuda-nvcc-impl",
-        "cuda-nvdisasm",
         "cuda-nvml-dev",
         "cuda-nvrtc",
         "cuda-nvtx",
@@ -711,19 +711,10 @@ class LinuxRISCV64(_CrossCompileRebuild):
         "libcurand",
         "libcusolver",
         "libcusparse",
-        "libnvjitlink",
         "libnvjpeg",
         "nccl",
         "nvtx-c",
         "tensorrt",
-        # NVIDIA Performance Libraries are aarch64-only
-        "libnvpl-blas",
-        "libnvpl-fft",
-        "libnvpl-lapack",
-        "libnvpl-rand",
-        "libnvpl-scalapack",
-        "libnvpl-sparse",
-        "libnvpl-tensor",
     }
 
     def __init__(self, *args, **kwargs):
