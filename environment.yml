@@ -13,7 +13,7 @@ dependencies:
   - click
   - conda >=26
   - conda-build >=26
-  - conda-forge-feedstock-ops >=0.20.0
+  - conda-forge-feedstock-ops >=0.21.0
   - conda-forge-metadata >=2026.9.5
   - conda-forge-pinning
   - conda-libmamba-solver
