@@ -34,18 +34,40 @@ from ..migrators_types import PackageName
 from .migration_yaml import all_noarch
 
 
-def _filter_excluded_deps(graph, excluded_dependencies):
-    """Filter out excluded dependencies from the graph.
+def _prune_incl_descendants(graph, nodes_to_prune_incl_descendants):
+    """Filter out excluded dependencies and their descendants from the graph.
 
     This function removes any node that descends from an excluded dependency
     in addition to removing the excluded dependency itself.
 
+    Used to be called `_filter_excluded_deps` before clarifying directionality
+    w.r.t. ancestors/descendants.
+
     **operates in place**
     """
-    nodes_to_remove = set(excluded_dependencies)
-    for excluded_dep in excluded_dependencies:
+    nodes_to_remove = set(nodes_to_prune_incl_descendants)
+    for excluded_dep in nodes_to_prune_incl_descendants:
         if excluded_dep in graph.nodes:
             nodes_to_remove |= set(nx.descendants(graph, excluded_dep))
+    for node in nodes_to_remove:
+        pluck(graph, node)
+    # post-plucking cleanup
+    graph.remove_edges_from(nx.selfloop_edges(graph))
+
+
+def _prune_incl_ancestors(graph, nodes_to_prune_incl_ancestors):
+    """Filter out excluded dependencies and their ancestors from the graph.
+
+    This function removes any ancestors of an excluded dependency
+    (if not needed elsewhere in the graph!) in addition to removing the
+    excluded dependencies themselves.
+
+    **operates in place**
+    """
+    nodes_to_remove = set(nodes_to_prune_incl_ancestors)
+    # prune cuts off ancestors that aren't needed elsewhere,
+    # but does not yet remove the nodes themselves
+    prune(graph, nodes_to_remove)
     for node in nodes_to_remove:
         pluck(graph, node)
     # post-plucking cleanup
@@ -231,6 +253,9 @@ class _ArchesConfiguredMixin:
     """
 
     arches: dict[str, str] = {}
+    nodes_to_prune_incl_ancestors: set[str] = set()
+    # used to be called "excluded_dependencies"
+    nodes_to_prune_incl_descendants: set[str] = set()
 
     def filter_node_migrated(
         self, attrs: "AttrsTypedDict", not_bad_str_start: str = ""
@@ -297,6 +322,13 @@ class ArchRebuild(_ArchesConfiguredMixin, GraphMigrator):
                 pass
 
             total_graph = graph2
+
+            # Excluded dependencies need to be removed before non target_packages are
+            # filtered out, so that if a target_package ends up being removed through this,
+            # its ancestors resp. dependencies do not spuriously remain in the graph
+            _prune_incl_ancestors(total_graph, self.nodes_to_prune_incl_ancestors)
+            _prune_incl_descendants(total_graph, self.nodes_to_prune_incl_descendants)
+
             target_packages = set(target_packages)
             if target_packages:
                 target_packages.add("python")  # hack that is ~harmless?
@@ -402,7 +434,6 @@ class _CrossCompileRebuild(_ArchesConfiguredMixin, GraphMigrator):
     bump_number = 0
 
     ignored_packages: set[str] = set()
-    excluded_dependencies: set[str] = set()
     build_platform: dict[str, str] = {}
 
     @property
@@ -445,7 +476,7 @@ class _CrossCompileRebuild(_ArchesConfiguredMixin, GraphMigrator):
                     deps = host_deps.union(run_deps)
 
                     # We are including the compiler stubs here so that
-                    # excluded_dependencies work correctly.
+                    # nodes_to_prune_incl_descendants work correctly.
                     # Edges to these compiler stubs are removed afterwards
                     build_deps = set(as_iterable(reqs.get("build", set())))
                     for build_dep in build_deps:
@@ -460,9 +491,10 @@ class _CrossCompileRebuild(_ArchesConfiguredMixin, GraphMigrator):
             total_graph = graph2
 
             # Excluded dependencies need to be removed before non target_packages are
-            # filtered out so that if a target_package is excluded, its dependencies
-            # are not added to the graph
-            _filter_excluded_deps(total_graph, self.excluded_dependencies)
+            # filtered out, so that if a target_package ends up being removed through this,
+            # its ancestors resp. dependencies do not spuriously remain in the graph
+            _prune_incl_ancestors(total_graph, self.nodes_to_prune_incl_ancestors)
+            _prune_incl_descendants(total_graph, self.nodes_to_prune_incl_descendants)
 
             target_packages = set(target_packages)
 
