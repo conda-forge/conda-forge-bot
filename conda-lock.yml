@@ -1662,7 +1662,7 @@ package:
     __glibc: '>=2.17,<3.0.a0'
     libffi: ''
     libgcc: '>=15'
-    libglib: 2.90.2
+    libglib: ==2.90.2
   url: https://conda.anaconda.org/conda-forge/linux-64/glib-tools-2.90.2-hd6da7f6_0.conda
   hash:
     md5: 36d6808d6f37dc7c4d9e09adf3f64811
@@ -1852,7 +1852,7 @@ package:
   platform: linux-64
   dependencies:
     anyio: ''
-    httpcore2: 2.12.0
+    httpcore2: ==2.12.0
     idna: '>=3.18'
     python: '>=3.10'
     truststore: '>=0.10'
@@ -2230,17 +2230,17 @@ package:
   category: main
   optional: false
 - name: libdrm
-  version: 2.4.129
+  version: 2.4.134
   manager: conda
   platform: linux-64
   dependencies:
     __glibc: '>=2.17,<3.0.a0'
     libgcc: '>=15'
     libpciaccess: '>=0.19,<0.20.0a0'
-  url: https://conda.anaconda.org/conda-forge/linux-64/libdrm-2.4.129-h7cc23a3_0.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/libdrm-2.4.134-h7cc23a3_0.conda
   hash:
-    md5: 64cc91512b6278c315349dc13c53f680
-    sha256: ea46b0ca0fa16af1f8b329b740e6cd8b4577c5378fa8717b28a885f70668633d
+    md5: 9a0d49d0891cd0072d9b6d8f7ad24652
+    sha256: 670145ee5beb3babe4cf9870bd41a228542cc8df78a08c3c08f29cae8b6e57df
   category: main
   optional: false
 - name: libedit
@@ -2720,8 +2720,8 @@ package:
     __glibc: '>=2.17,<3.0.a0'
     fmt: '>=12.1.0,<12.2.0a0'
     libgcc: '>=15'
-    libmamba: 2.9.0,>=2.9.0,<2.10.0a0
-    libmamba-spdlog: 2.9.0
+    libmamba: ==2.9.0,>=2.9.0,<2.10.0a0
+    libmamba-spdlog: ==2.9.0
     libstdcxx: '>=15'
     nlohmann_json-abi: 3.12.0
     openssl: '>=3.5.9,<4.0a0'
@@ -2835,7 +2835,7 @@ package:
     libglib: '>=2.90.0,<3.0a0'
     libharfbuzz: '>=14.6.0'
     libharfbuzz-devel: ''
-    libpango: 1.58.2
+    libpango: ==1.58.2
   url: https://conda.anaconda.org/conda-forge/linux-64/libpango-devel-1.58.2-h317d9d0_3.conda
   hash:
     md5: 8f2e0739636fe033c7324130121ab11c
@@ -3214,7 +3214,7 @@ package:
   platform: linux-64
   dependencies:
     __glibc: '>=2.17,<3.0.a0'
-    libmamba: 2.9.0,>=2.9.0,<2.10.0a0
+    libmamba: ==2.9.0,>=2.9.0,<2.10.0a0
     reproc: '>=14.2.8.post0,<14.3.0a0'
     reproc-cpp: '>=14.2.8.post0,<14.3.0a0'
     zstd: '>=1.5.7,<1.6.0a0'
@@ -3512,7 +3512,7 @@ package:
   manager: conda
   platform: linux-64
   dependencies:
-    libpango-devel: 1.58.2
+    libpango-devel: ==1.58.2
   url: https://conda.anaconda.org/conda-forge/linux-64/pango-1.58.2-h2f58602_3.conda
   hash:
     md5: 4a1bbf999cdcdcf3ca1bfd819259f795
@@ -3745,7 +3745,7 @@ package:
     __glibc: '>=2.17,<3.0.a0'
     fmt: '>=12.1.0,<12.2.0a0'
     libgcc: '>=15'
-    liblief: 1.0.0,>=1.0.0,<1.1.0a0
+    liblief: ==1.0.0,>=1.0.0,<1.1.0a0
     libstdcxx: '>=15'
     python: ''
     python_abi: 3.14.*
@@ -4064,17 +4064,17 @@ package:
   category: main
   optional: false
 - name: pytest-env
-  version: 1.8.8
+  version: 1.9.0
   manager: conda
   platform: linux-64
   dependencies:
     pytest: '>=9.1.1'
     python: '>=3.11'
     python-dotenv: '>=1.2.4'
-  url: https://conda.anaconda.org/conda-forge/noarch/pytest-env-1.8.8-pyhd8ed1ab_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/pytest-env-1.9.0-pyhd8ed1ab_0.conda
   hash:
-    md5: c70f0abc8134fdce6724edd2e66b7982
-    sha256: ff4d19c2b4eb33b684a5c57526c1432d7d7cafa4c38b6e7d76a8ccd5b258c1eb
+    md5: 51d2b7776ed1206dc8160fa2cab13620
+    sha256: 66d59f40bbdf00b5e221e05c0db820c50952494bc2f34c20d1206727e574ce2e
   category: main
   optional: false
 - name: pytest-retry
@@ -4192,16 +4192,16 @@ package:
   category: main
   optional: false
 - name: python-discovery
-  version: 1.9.9
+  version: 1.9.10
   manager: conda
   platform: linux-64
   dependencies:
     filelock: '>=3.16.1'
     python: '>=3.11'
-  url: https://conda.anaconda.org/conda-forge/noarch/python-discovery-1.9.9-pyh5ded981_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/python-discovery-1.9.10-pyh5ded981_0.conda
   hash:
-    md5: fc381fbe0c29a27b2b754840ce65319e
-    sha256: 4233d255e58ce9f757d7d923b8ed0a426c9f184f6e1e3ddd872fb7e835d675fe
+    md5: 3f284601fe662c656834d23fcb150689
+    sha256: 35b97339f44f59e33ce12cb5f17012f0b6c4b9e591a9b3bec744457474ab36d6
   category: main
   optional: false
 - name: python-dotenv
@@ -4464,7 +4464,7 @@ package:
     __glibc: '>=2.17,<3.0.a0'
     libgcc: '>=15'
     libstdcxx: '>=15'
-    reproc: 14.2.8.post0,>=14.2.8.post0,<14.3.0a0
+    reproc: ==14.2.8.post0,>=14.2.8.post0,<14.3.0a0
   url: https://conda.anaconda.org/conda-forge/linux-64/reproc-cpp-14.2.8.post0-h1c70be6_0.conda
   hash:
     md5: 04afaf7b13f8ac3c947230a24d835c94
@@ -4627,10 +4627,10 @@ package:
     numpy: <2.8,>=1.25,<3,>=2.0.0
     python: ''
     python_abi: 3.14.*
-  url: https://conda.anaconda.org/conda-forge/linux-64/scipy-1.18.1-py314hd3a7d6b_4.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/scipy-1.18.1-py314hd3a7d6b_5.conda
   hash:
-    md5: 39e55bd564b1b5186547ab8b2fd52146
-    sha256: 4451083282eb89c89453c2ac53eda7a3cd0d603cc5b9afcae2296b090fd7b5e5
+    md5: e450c324a50155741a6b9bfda70afb90
+    sha256: ef19ab6bd45c20f0324d8999a7bbb8e3f0a0a0999a2abd71757be9f0dd12c549
   category: main
   optional: false
 - name: scrypt
@@ -4712,7 +4712,7 @@ package:
   manager: conda
   platform: linux-64
   dependencies:
-    setuptools-scm: 10.3.4
+    setuptools-scm: ==10.3.4
   url: https://conda.anaconda.org/conda-forge/noarch/setuptools_scm-10.3.4-hc3fbee1_0.conda
   hash:
     md5: ff9dcd413b3af5336ba346987270535f
@@ -5023,7 +5023,7 @@ package:
   manager: conda
   platform: linux-64
   dependencies:
-    typing_extensions: 4.16.0
+    typing_extensions: ==4.16.0
   url: https://conda.anaconda.org/conda-forge/noarch/typing-extensions-4.16.0-h69aa097_0.conda
   hash:
     md5: c680b5747e8c4c8f23dca0bb7042a8fc
@@ -5151,7 +5151,7 @@ package:
   category: main
   optional: false
 - name: virtualenv
-  version: 21.15.14
+  version: 21.16.0
   manager: conda
   platform: linux-64
   dependencies:
@@ -5161,10 +5161,10 @@ package:
     platformdirs: '>=4.4,<5'
     python: '>=3.11'
     python-discovery: '>=1.6.1'
-  url: https://conda.anaconda.org/conda-forge/noarch/virtualenv-21.15.14-pyh5ded981_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/virtualenv-21.16.0-pyh5ded981_0.conda
   hash:
-    md5: dd4da6eb61d8cea4a9a90dd8a0805286
-    sha256: 3cd2044ee85dbec3eaa6d6c2ba3de1ac4bd2eee543a4d00d2aaddaabe52a77fd
+    md5: 7260b60d83ba09d3293668b842397335
+    sha256: 02494cd550e17ec51b5d7e82e2f851f59b545b17136fe2f9ddc6a583ec05df5b
   category: main
   optional: false
 - name: vsts-python-api
