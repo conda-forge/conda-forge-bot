@@ -136,10 +136,15 @@ def _add_required_lazy_json_refs(attrs, name):
 def try_load_feedstock(name: str, attrs: LazyJson, mark_not_archived=False) -> LazyJson:
     try:
         data = load_feedstock(name, attrs.data, mark_not_archived=mark_not_archived)
-        if "parsing_error" not in data:
+        if data.get("parsing_error", False):
+            # Keep the last good parse (like we do below in the except block).
+            attrs["parsing_error"] = data["parsing_error"]
+            if mark_not_archived:
+                attrs["archived"] = False
+        else:
             data["parsing_error"] = False
-        attrs.clear()
-        attrs.update(data)
+            attrs.clear()
+            attrs.update(data)
     except Exception as e:
         import traceback
 
