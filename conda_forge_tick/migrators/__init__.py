@@ -51,3 +51,4 @@ from .version import Version
 from .noarch_python_min import NoarchPythonMinMigrator
 from .round_trip import YAMLRoundTrip
 from .staticlib import StaticLibMigrator
+from .win_compiler_version import WinCompilerVersionMigrator
