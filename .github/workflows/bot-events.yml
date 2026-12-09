@@ -6,6 +6,8 @@ concurrency:
   group: 'event: ${{ inputs.event }} ${{ inputs.uid }}'
   cancel-in-progress: false
 
+permissions: {}
+
 on:
   workflow_dispatch:
     inputs:
@@ -34,10 +36,12 @@ jobs:
     defaults:
       run:
         shell: bash -leo pipefail {0}
+    permissions:
+      contents: read
 
     steps:
       - name: free disk space
-        uses: endersonmenezes/free-disk-space@8b8cd4e2277836962939a8f3b4ea0ee4bc006156 # v4.0.1
+        uses: endersonmenezes/free-disk-space@24d3e2af1fe79ccdde8844605337a8835e20d012 # v4.1.0
         with:
           remove_android: true
           remove_dotnet: true
@@ -58,6 +62,7 @@ jobs:
           ref: ${{ steps.latest_release.outputs.tag_name }}
           path: conda-forge-bot
           token: ${{ secrets.AUTOTICK_BOT_GH_TOKEN }}
+          persist-credentials: false
 
       - uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
         with:
@@ -85,7 +90,7 @@ jobs:
         if: success() && ! env.CI_SKIP
         run: |
           export RUN_URL="https://github.com/conda-forge/conda-forge-bot/actions/runs/${RUN_ID}"
-          if [[ '${{ github.event.inputs.dry-run}}' == 'true' ]]; then
+          if [[ "${INPUT_DRY_RUN}" == 'true' ]]; then
             kwargs="--debug --dry-run"
           else
             kwargs="--debug"
@@ -95,13 +100,16 @@ jobs:
 
           conda-forge-tick ${kwargs} \
             react-to-event \
-            --event='${{ inputs.event }}' \
-            --uid='${{ inputs.uid }}'
+            --event="${INPUT_EVENT}" \
+            --uid="${INPUT_UID}"
 
         env:
           BOT_TOKEN: ${{ secrets.AUTOTICK_BOT_GH_TOKEN }}
           BOT_APP_ID: ${{ secrets.CF_BOT_DATA_MANAGER_APP_ID }}
           BOT_PRIVATE_KEY: ${{ secrets.CF_BOT_DATA_MANAGER_PRIVATE_KEY }}
           RUN_ID: ${{ github.run_id }}
+          INPUT_UID: ${{ inputs.uid }}
+          INPUT_EVENT: ${{ inputs.event }}
+          INPUT_DRY_RUN: ${{ github.event.inputs.dry-run}}
           # emptied at the beginning and end of each run, used by Python tempdir
           TMPDIR: ${{ runner.temp }}
