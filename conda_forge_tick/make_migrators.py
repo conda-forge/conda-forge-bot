@@ -834,7 +834,7 @@ def create_migration_yaml_creator(
     ]
     logger.debug("pinning names: %r", sorted(pinning_names))
 
-    logger.debug("computing pinnin graph sizes")
+    logger.debug("computing pinning graph sizes")
     pinning_migration_sizes = _compute_approximate_pinning_migration_sizes(
         gx,
         pinning_names,
@@ -853,6 +853,10 @@ def create_migration_yaml_creator(
             continue
         package_pin_list = pinnings[pinning_name]
         if pin_to_debug is not None and pinning_name != pin_to_debug:
+            continue
+
+        # migrations for which there are no feedstocks to migrate do not get made
+        if pinning_migration_sizes[pinning_name] <= 0:
             continue
 
         # there are three things:
