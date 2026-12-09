@@ -1,0 +1,1181 @@
+{
+  "archived": false,
+  "branch": "main",
+  "ci_support_linux_64_mpimpich.yaml": "DOCKER_PLATFORM:\n- linux/amd64\naws_c_auth:\n- '1.0'\naws_c_common:\n- '1.0'\naws_c_http:\n- '1.2'\naws_c_io:\n- '1.1'\naws_c_s3:\n- '1.5'\naws_c_sdkutils:\n- '1.0'\nc_compiler:\n- gcc\nc_compiler_version:\n- '15'\nc_stdlib:\n- sysroot\nc_stdlib_version:\n- '2.17'\nchannel_sources:\n- conda-forge\nchannel_targets:\n- conda-forge main\ncxx_compiler:\n- gxx\ncxx_compiler_version:\n- '15'\ndocker_image:\n- quay.io/condaforge/linux-anvil-x86_64:alma10\nfortran_compiler:\n- gfortran\nfortran_compiler_version:\n- '15'\nhdf5:\n- 1.14.6\nlibaec:\n- '1'\nlibcurl:\n- '8'\nmpi:\n- mpich\nmpich:\n- '5'\nopenmpi:\n- '5'\nopenssl:\n- '3.5'\ntarget_platform:\n- linux-64\nzip_keys:\n- - c_compiler_version\n  - cxx_compiler_version\n  - fortran_compiler_version\nzlib:\n- '1'\n",
+  "ci_support_migrations": {
+    "aws_c_nov26": {
+      "migration_number": 1,
+      "migrator_ts": 1794721735.0
+    },
+    "mpich5": {
+      "migration_number": 1,
+      "migrator_ts": 1771653339.3913436
+    }
+  },
+  "conda-forge.yml": {
+    "bot": {
+      "abi_migration_branches": [
+        "1.14.x"
+      ]
+    },
+    "conda_build": {
+      "pkg_format": "2"
+    },
+    "conda_forge_output_validation": true,
+    "github": {
+      "branch_name": "main",
+      "tooling_branch_name": "main"
+    },
+    "provider": {
+      "linux_aarch64": "default",
+      "osx_arm64": "default"
+    },
+    "test": "native_and_emulated"
+  },
+  "feedstock_hash": "2759f5f5a938fdae01d6b0963e5cca25c7b5fa22",
+  "feedstock_hash_ts": 1795367862,
+  "feedstock_name": "hdf5",
+  "hash_type": "sha256",
+  "linux_64_meta_yaml": {
+    "about": {
+      "dev_url": "https://github.com/HDFGroup/hdf5",
+      "doc_url": "https://support.hdfgroup.org/documentation/hdf5/latest/",
+      "home": "https://www.hdfgroup.org/solutions/hdf5/",
+      "license": "BSD-3-Clause",
+      "license_family": "BSD",
+      "license_file": "LICENSE",
+      "summary": "HDF5 is a data model, library, and file format for storing and managing data"
+    },
+    "build": {
+      "ignore_run_exports": [
+        "libacl"
+      ],
+      "number": "3",
+      "run_exports": [
+        "hdf5 mpi_mpich_*",
+        "hdf5",
+        "hdf5 mpi_openmpi_*"
+      ],
+      "script_env": [
+        "FI_PROVIDER=tcp"
+      ],
+      "string": "mpi_openmpi_h1234567_3"
+    },
+    "extra": {
+      "recipe-maintainers": [
+        "hmaarrfk",
+        "jakirkham",
+        "gillins",
+        "groutr",
+        "ocefpaf",
+        "marcelotrevisani",
+        "scopatz",
+        "davidbrochart",
+        "SylvainCorlay",
+        "varlackc",
+        "zklaus"
+      ]
+    },
+    "package": {
+      "name": "hdf5",
+      "version": "2.2.0"
+    },
+    "requirements": {
+      "build": [
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "cxx_compiler_stub",
+        "fortran_compiler_stub",
+        "cmake",
+        "ninja",
+        "openssl",
+        "diffutils",
+        "pkgconf"
+      ],
+      "host": [
+        "mpich",
+        "zlib",
+        "libaec",
+        "libacl",
+        "libcurl",
+        "openssl",
+        "aws-c-io",
+        "aws-c-s3",
+        "aws-c-auth",
+        "aws-c-http",
+        "aws-c-common",
+        "aws-c-sdkutils",
+        "openmpi"
+      ]
+    },
+    "schema_version": 0,
+    "source": {
+      "patches": [
+        "6347-static-find-dependency.patch",
+        "6654-ros3-windows-deadlock.patch"
+      ],
+      "sha256": "1a1ab8209b35586fbc1aa279ba76d102130b95badcb20ca329587219112d8c16",
+      "url": "https://github.com/HDFGroup/hdf5/releases/download/2.2.0/hdf5-2.2.0.tar.gz"
+    },
+    "test": {
+      "commands": [
+        "command -v h5c++",
+        "command -v h5pcc",
+        "command -v h5pfc",
+        "command -v h5perf_serial",
+        "command -v h5copy",
+        "command -v h5debug",
+        "command -v h5diff",
+        "command -v h5dump",
+        "command -v h5import",
+        "command -v h5jam",
+        "command -v h5ls",
+        "command -v h5mkgrp",
+        "command -v h5repack",
+        "command -v h5repart",
+        "command -v h5stat",
+        "command -v h5unjam",
+        "command -v ph5diff",
+        "test -f $PREFIX/lib/libhdf5${SHLIB_EXT}",
+        "test -f $PREFIX/lib/libhdf5_cpp${SHLIB_EXT}",
+        "test -f $PREFIX/lib/libhdf5_hl${SHLIB_EXT}",
+        "test -f $PREFIX/lib/libhdf5_hl_cpp${SHLIB_EXT}",
+        "AWS_REGION=us-east-2 h5dump --filedriver=ros3 \"https://s3.amazonaws.com/hdfgroup/data/hdf5demo/tall.h5\" | grep '^HDF5'",
+        "command -v h5cc",
+        "command -v h5fc"
+      ],
+      "files": [
+        "test"
+      ],
+      "requires": [
+        "c_compiler_stub",
+        "cxx_compiler_stub",
+        "fortran_compiler_stub",
+        "pkg-config",
+        "cmake",
+        "make",
+        "libgfortran5 >=13.3.0"
+      ]
+    }
+  },
+  "linux_64_requirements": {
+    "build": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "cmake",
+        "cxx_compiler_stub",
+        "diffutils",
+        "fortran_compiler_stub",
+        "ninja",
+        "openssl",
+        "pkgconf"
+      ]
+    },
+    "host": {
+      "__set__": true,
+      "elements": [
+        "aws-c-auth",
+        "aws-c-common",
+        "aws-c-http",
+        "aws-c-io",
+        "aws-c-s3",
+        "aws-c-sdkutils",
+        "libacl",
+        "libaec",
+        "libcurl",
+        "mpich",
+        "openmpi",
+        "openssl",
+        "zlib"
+      ]
+    },
+    "run": {
+      "__set__": true,
+      "elements": []
+    },
+    "test": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "cmake",
+        "cxx_compiler_stub",
+        "fortran_compiler_stub",
+        "libgfortran5",
+        "make",
+        "pkg-config"
+      ]
+    }
+  },
+  "linux_aarch64_meta_yaml": {
+    "about": {
+      "dev_url": "https://github.com/HDFGroup/hdf5",
+      "doc_url": "https://support.hdfgroup.org/documentation/hdf5/latest/",
+      "home": "https://www.hdfgroup.org/solutions/hdf5/",
+      "license": "BSD-3-Clause",
+      "license_family": "BSD",
+      "license_file": "LICENSE",
+      "summary": "HDF5 is a data model, library, and file format for storing and managing data"
+    },
+    "build": {
+      "ignore_run_exports": [
+        "libacl"
+      ],
+      "number": "3",
+      "run_exports": [
+        "hdf5 mpi_mpich_*",
+        "hdf5",
+        "hdf5 mpi_openmpi_*"
+      ],
+      "script_env": [
+        "FI_PROVIDER=tcp"
+      ],
+      "string": "mpi_openmpi_h1234567_3"
+    },
+    "extra": {
+      "recipe-maintainers": [
+        "hmaarrfk",
+        "jakirkham",
+        "gillins",
+        "groutr",
+        "ocefpaf",
+        "marcelotrevisani",
+        "scopatz",
+        "davidbrochart",
+        "SylvainCorlay",
+        "varlackc",
+        "zklaus"
+      ]
+    },
+    "package": {
+      "name": "hdf5",
+      "version": "2.2.0"
+    },
+    "requirements": {
+      "build": [
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "cxx_compiler_stub",
+        "fortran_compiler_stub",
+        "cmake",
+        "ninja",
+        "openssl",
+        "diffutils",
+        "pkgconf"
+      ],
+      "host": [
+        "mpich",
+        "zlib",
+        "libaec",
+        "libacl",
+        "libcurl",
+        "openssl",
+        "aws-c-io",
+        "aws-c-s3",
+        "aws-c-auth",
+        "aws-c-http",
+        "aws-c-common",
+        "aws-c-sdkutils",
+        "openmpi"
+      ]
+    },
+    "schema_version": 0,
+    "source": {
+      "patches": [
+        "6347-static-find-dependency.patch",
+        "6654-ros3-windows-deadlock.patch"
+      ],
+      "sha256": "1a1ab8209b35586fbc1aa279ba76d102130b95badcb20ca329587219112d8c16",
+      "url": "https://github.com/HDFGroup/hdf5/releases/download/2.2.0/hdf5-2.2.0.tar.gz"
+    },
+    "test": {
+      "commands": [
+        "command -v h5c++",
+        "command -v h5pcc",
+        "command -v h5pfc",
+        "command -v h5perf_serial",
+        "command -v h5copy",
+        "command -v h5debug",
+        "command -v h5diff",
+        "command -v h5dump",
+        "command -v h5import",
+        "command -v h5jam",
+        "command -v h5ls",
+        "command -v h5mkgrp",
+        "command -v h5repack",
+        "command -v h5repart",
+        "command -v h5stat",
+        "command -v h5unjam",
+        "command -v ph5diff",
+        "test -f $PREFIX/lib/libhdf5${SHLIB_EXT}",
+        "test -f $PREFIX/lib/libhdf5_cpp${SHLIB_EXT}",
+        "test -f $PREFIX/lib/libhdf5_hl${SHLIB_EXT}",
+        "test -f $PREFIX/lib/libhdf5_hl_cpp${SHLIB_EXT}",
+        "AWS_REGION=us-east-2 h5dump --filedriver=ros3 \"https://s3.amazonaws.com/hdfgroup/data/hdf5demo/tall.h5\" | grep '^HDF5'",
+        "command -v h5cc",
+        "command -v h5fc"
+      ],
+      "files": [
+        "test"
+      ],
+      "requires": [
+        "c_compiler_stub",
+        "cxx_compiler_stub",
+        "fortran_compiler_stub",
+        "pkg-config",
+        "cmake",
+        "make",
+        "libgfortran5 >=13.3.0"
+      ]
+    }
+  },
+  "linux_aarch64_requirements": {
+    "build": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "cmake",
+        "cxx_compiler_stub",
+        "diffutils",
+        "fortran_compiler_stub",
+        "ninja",
+        "openssl",
+        "pkgconf"
+      ]
+    },
+    "host": {
+      "__set__": true,
+      "elements": [
+        "aws-c-auth",
+        "aws-c-common",
+        "aws-c-http",
+        "aws-c-io",
+        "aws-c-s3",
+        "aws-c-sdkutils",
+        "libacl",
+        "libaec",
+        "libcurl",
+        "mpich",
+        "openmpi",
+        "openssl",
+        "zlib"
+      ]
+    },
+    "run": {
+      "__set__": true,
+      "elements": []
+    },
+    "test": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "cmake",
+        "cxx_compiler_stub",
+        "fortran_compiler_stub",
+        "libgfortran5",
+        "make",
+        "pkg-config"
+      ]
+    }
+  },
+  "meta_yaml": {
+    "about": {
+      "dev_url": "https://github.com/HDFGroup/hdf5",
+      "doc_url": "https://support.hdfgroup.org/documentation/hdf5/latest/",
+      "home": "https://www.hdfgroup.org/solutions/hdf5/",
+      "license": "BSD-3-Clause",
+      "license_family": "BSD",
+      "license_file": "LICENSE",
+      "summary": "HDF5 is a data model, library, and file format for storing and managing data"
+    },
+    "build": {
+      "ignore_run_exports": [
+        "libacl"
+      ],
+      "number": "103",
+      "run_exports": [
+        "hdf5 mpi_mpich_*",
+        "hdf5",
+        "hdf5 mpi_openmpi_*",
+        "hdf5 mpi_impi_*"
+      ],
+      "script_env": null,
+      "string": "nompi_h1234567_103"
+    },
+    "extra": {
+      "recipe-maintainers": [
+        "hmaarrfk",
+        "jakirkham",
+        "gillins",
+        "groutr",
+        "ocefpaf",
+        "marcelotrevisani",
+        "scopatz",
+        "davidbrochart",
+        "SylvainCorlay",
+        "varlackc",
+        "zklaus"
+      ]
+    },
+    "package": {
+      "name": "hdf5",
+      "version": "2.2.0"
+    },
+    "requirements": {
+      "build": [
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "cxx_compiler_stub",
+        "fortran_compiler_stub",
+        "cmake",
+        "ninja",
+        "openssl",
+        "diffutils",
+        "pkgconf"
+      ],
+      "host": [
+        "mpich",
+        "zlib",
+        "libaec",
+        "libacl",
+        "libcurl",
+        "openssl",
+        "aws-c-io",
+        "aws-c-s3",
+        "aws-c-auth",
+        "aws-c-http",
+        "aws-c-common",
+        "aws-c-sdkutils",
+        "openmpi",
+        "impi-devel"
+      ]
+    },
+    "schema_version": 0,
+    "source": {
+      "patches": [
+        "6347-static-find-dependency.patch",
+        "6654-ros3-windows-deadlock.patch"
+      ],
+      "sha256": "1a1ab8209b35586fbc1aa279ba76d102130b95badcb20ca329587219112d8c16",
+      "url": "https://github.com/HDFGroup/hdf5/releases/download/2.2.0/hdf5-2.2.0.tar.gz"
+    },
+    "test": {
+      "commands": [
+        "command -v h5c++",
+        "command -v h5pcc",
+        "command -v h5pfc",
+        "command -v h5perf_serial",
+        "command -v h5copy",
+        "command -v h5debug",
+        "command -v h5diff",
+        "command -v h5dump",
+        "command -v h5import",
+        "command -v h5jam",
+        "command -v h5ls",
+        "command -v h5mkgrp",
+        "command -v h5repack",
+        "command -v h5repart",
+        "command -v h5stat",
+        "command -v h5unjam",
+        "command -v ph5diff",
+        "test -f $PREFIX/lib/libhdf5${SHLIB_EXT}",
+        "test -f $PREFIX/lib/libhdf5_cpp${SHLIB_EXT}",
+        "test -f $PREFIX/lib/libhdf5_hl${SHLIB_EXT}",
+        "test -f $PREFIX/lib/libhdf5_hl_cpp${SHLIB_EXT}",
+        "AWS_REGION=us-east-2 h5dump --filedriver=ros3 \"https://s3.amazonaws.com/hdfgroup/data/hdf5demo/tall.h5\" | grep '^HDF5'",
+        "command -v h5cc",
+        "command -v h5fc",
+        "where h5copy",
+        "where h5debug",
+        "where h5diff",
+        "where h5dump",
+        "where h5import",
+        "where h5jam",
+        "where h5ls",
+        "where h5mkgrp",
+        "where h5repack",
+        "where h5repart",
+        "where h5stat",
+        "where h5unjam",
+        "where ph5diff",
+        "if not exist %PREFIX%\\\\Library\\\\lib\\\\hdf5.lib exit 1",
+        "if not exist %PREFIX%\\\\Library\\\\bin\\\\hdf5.dll exit 1",
+        "if not exist %PREFIX%\\\\Library\\\\lib\\\\hdf5_cpp.lib exit 1",
+        "if not exist %PREFIX%\\\\Library\\\\bin\\\\hdf5_cpp.dll exit 1",
+        "if not exist %PREFIX%\\\\Library\\\\lib\\\\hdf5_hl.lib exit 1",
+        "if not exist %PREFIX%\\\\Library\\\\bin\\\\hdf5_hl.dll exit 1",
+        "if not exist %PREFIX%\\\\Library\\\\lib\\\\hdf5_hl_cpp.lib exit 1",
+        "if not exist %PREFIX%\\\\Library\\\\bin\\\\hdf5_hl_cpp.dll exit 1",
+        "set \"AWS_REGION=us-east-2\"",
+        "h5dump --filedriver=ros3 \"https://s3.amazonaws.com/hdfgroup/data/hdf5demo/tall.h5\" | findstr \"^HDF5\""
+      ],
+      "files": [
+        "test"
+      ],
+      "requires": [
+        "c_compiler_stub",
+        "cxx_compiler_stub",
+        "fortran_compiler_stub",
+        "pkg-config",
+        "cmake",
+        "make",
+        "libgfortran5 >=13.3.0"
+      ]
+    }
+  },
+  "name": "hdf5",
+  "osx_64_meta_yaml": {
+    "about": {
+      "dev_url": "https://github.com/HDFGroup/hdf5",
+      "doc_url": "https://support.hdfgroup.org/documentation/hdf5/latest/",
+      "home": "https://www.hdfgroup.org/solutions/hdf5/",
+      "license": "BSD-3-Clause",
+      "license_family": "BSD",
+      "license_file": "LICENSE",
+      "summary": "HDF5 is a data model, library, and file format for storing and managing data"
+    },
+    "build": {
+      "ignore_run_exports": [
+        "libacl"
+      ],
+      "number": "3",
+      "run_exports": [
+        "hdf5 mpi_mpich_*",
+        "hdf5",
+        "hdf5 mpi_openmpi_*"
+      ],
+      "script_env": [
+        "FI_PROVIDER=tcp"
+      ],
+      "string": "mpi_openmpi_h1234567_3"
+    },
+    "extra": {
+      "recipe-maintainers": [
+        "hmaarrfk",
+        "jakirkham",
+        "gillins",
+        "groutr",
+        "ocefpaf",
+        "marcelotrevisani",
+        "scopatz",
+        "davidbrochart",
+        "SylvainCorlay",
+        "varlackc",
+        "zklaus"
+      ]
+    },
+    "package": {
+      "name": "hdf5",
+      "version": "2.2.0"
+    },
+    "requirements": {
+      "build": [
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "cxx_compiler_stub",
+        "fortran_compiler_stub",
+        "cmake",
+        "ninja",
+        "openssl",
+        "pkgconf"
+      ],
+      "host": [
+        "mpich",
+        "zlib",
+        "libaec",
+        "libcurl",
+        "openssl",
+        "aws-c-io",
+        "aws-c-s3",
+        "aws-c-auth",
+        "aws-c-http",
+        "aws-c-common",
+        "aws-c-sdkutils",
+        "openmpi"
+      ]
+    },
+    "schema_version": 0,
+    "source": {
+      "patches": [
+        "6347-static-find-dependency.patch",
+        "6654-ros3-windows-deadlock.patch"
+      ],
+      "sha256": "1a1ab8209b35586fbc1aa279ba76d102130b95badcb20ca329587219112d8c16",
+      "url": "https://github.com/HDFGroup/hdf5/releases/download/2.2.0/hdf5-2.2.0.tar.gz"
+    },
+    "test": {
+      "commands": [
+        "command -v h5c++",
+        "command -v h5pcc",
+        "command -v h5pfc",
+        "command -v h5perf_serial",
+        "command -v h5copy",
+        "command -v h5debug",
+        "command -v h5diff",
+        "command -v h5dump",
+        "command -v h5import",
+        "command -v h5jam",
+        "command -v h5ls",
+        "command -v h5mkgrp",
+        "command -v h5repack",
+        "command -v h5repart",
+        "command -v h5stat",
+        "command -v h5unjam",
+        "command -v ph5diff",
+        "test -f $PREFIX/lib/libhdf5${SHLIB_EXT}",
+        "test -f $PREFIX/lib/libhdf5_cpp${SHLIB_EXT}",
+        "test -f $PREFIX/lib/libhdf5_hl${SHLIB_EXT}",
+        "test -f $PREFIX/lib/libhdf5_hl_cpp${SHLIB_EXT}",
+        "AWS_REGION=us-east-2 h5dump --filedriver=ros3 \"https://s3.amazonaws.com/hdfgroup/data/hdf5demo/tall.h5\" | grep '^HDF5'",
+        "command -v h5cc",
+        "command -v h5fc"
+      ],
+      "files": [
+        "test"
+      ],
+      "requires": [
+        "c_compiler_stub",
+        "cxx_compiler_stub",
+        "fortran_compiler_stub",
+        "pkg-config",
+        "cmake",
+        "make",
+        "libgfortran5 >=13.3.0"
+      ]
+    }
+  },
+  "osx_64_requirements": {
+    "build": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "cmake",
+        "cxx_compiler_stub",
+        "fortran_compiler_stub",
+        "ninja",
+        "openssl",
+        "pkgconf"
+      ]
+    },
+    "host": {
+      "__set__": true,
+      "elements": [
+        "aws-c-auth",
+        "aws-c-common",
+        "aws-c-http",
+        "aws-c-io",
+        "aws-c-s3",
+        "aws-c-sdkutils",
+        "libaec",
+        "libcurl",
+        "mpich",
+        "openmpi",
+        "openssl",
+        "zlib"
+      ]
+    },
+    "run": {
+      "__set__": true,
+      "elements": []
+    },
+    "test": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "cmake",
+        "cxx_compiler_stub",
+        "fortran_compiler_stub",
+        "libgfortran5",
+        "make",
+        "pkg-config"
+      ]
+    }
+  },
+  "osx_arm64_meta_yaml": {
+    "about": {
+      "dev_url": "https://github.com/HDFGroup/hdf5",
+      "doc_url": "https://support.hdfgroup.org/documentation/hdf5/latest/",
+      "home": "https://www.hdfgroup.org/solutions/hdf5/",
+      "license": "BSD-3-Clause",
+      "license_family": "BSD",
+      "license_file": "LICENSE",
+      "summary": "HDF5 is a data model, library, and file format for storing and managing data"
+    },
+    "build": {
+      "ignore_run_exports": [
+        "libacl"
+      ],
+      "number": "3",
+      "run_exports": [
+        "hdf5 mpi_mpich_*",
+        "hdf5",
+        "hdf5 mpi_openmpi_*"
+      ],
+      "script_env": [
+        "FI_PROVIDER=tcp"
+      ],
+      "string": "mpi_openmpi_h1234567_3"
+    },
+    "extra": {
+      "recipe-maintainers": [
+        "hmaarrfk",
+        "jakirkham",
+        "gillins",
+        "groutr",
+        "ocefpaf",
+        "marcelotrevisani",
+        "scopatz",
+        "davidbrochart",
+        "SylvainCorlay",
+        "varlackc",
+        "zklaus"
+      ]
+    },
+    "package": {
+      "name": "hdf5",
+      "version": "2.2.0"
+    },
+    "requirements": {
+      "build": [
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "cxx_compiler_stub",
+        "fortran_compiler_stub",
+        "cmake",
+        "ninja",
+        "openssl",
+        "pkgconf"
+      ],
+      "host": [
+        "mpich",
+        "zlib",
+        "libaec",
+        "libcurl",
+        "openssl",
+        "aws-c-io",
+        "aws-c-s3",
+        "aws-c-auth",
+        "aws-c-http",
+        "aws-c-common",
+        "aws-c-sdkutils",
+        "openmpi"
+      ]
+    },
+    "schema_version": 0,
+    "source": {
+      "patches": [
+        "6347-static-find-dependency.patch",
+        "6654-ros3-windows-deadlock.patch"
+      ],
+      "sha256": "1a1ab8209b35586fbc1aa279ba76d102130b95badcb20ca329587219112d8c16",
+      "url": "https://github.com/HDFGroup/hdf5/releases/download/2.2.0/hdf5-2.2.0.tar.gz"
+    },
+    "test": {
+      "commands": [
+        "command -v h5c++",
+        "command -v h5pcc",
+        "command -v h5pfc",
+        "command -v h5perf_serial",
+        "command -v h5copy",
+        "command -v h5debug",
+        "command -v h5diff",
+        "command -v h5dump",
+        "command -v h5import",
+        "command -v h5jam",
+        "command -v h5ls",
+        "command -v h5mkgrp",
+        "command -v h5repack",
+        "command -v h5repart",
+        "command -v h5stat",
+        "command -v h5unjam",
+        "command -v ph5diff",
+        "test -f $PREFIX/lib/libhdf5${SHLIB_EXT}",
+        "test -f $PREFIX/lib/libhdf5_cpp${SHLIB_EXT}",
+        "test -f $PREFIX/lib/libhdf5_hl${SHLIB_EXT}",
+        "test -f $PREFIX/lib/libhdf5_hl_cpp${SHLIB_EXT}",
+        "AWS_REGION=us-east-2 h5dump --filedriver=ros3 \"https://s3.amazonaws.com/hdfgroup/data/hdf5demo/tall.h5\" | grep '^HDF5'",
+        "command -v h5cc",
+        "command -v h5fc"
+      ],
+      "files": [
+        "test"
+      ],
+      "requires": [
+        "c_compiler_stub",
+        "cxx_compiler_stub",
+        "fortran_compiler_stub",
+        "pkg-config",
+        "cmake",
+        "make",
+        "libgfortran5 >=13.3.0"
+      ]
+    }
+  },
+  "osx_arm64_requirements": {
+    "build": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "cmake",
+        "cxx_compiler_stub",
+        "fortran_compiler_stub",
+        "ninja",
+        "openssl",
+        "pkgconf"
+      ]
+    },
+    "host": {
+      "__set__": true,
+      "elements": [
+        "aws-c-auth",
+        "aws-c-common",
+        "aws-c-http",
+        "aws-c-io",
+        "aws-c-s3",
+        "aws-c-sdkutils",
+        "libaec",
+        "libcurl",
+        "mpich",
+        "openmpi",
+        "openssl",
+        "zlib"
+      ]
+    },
+    "run": {
+      "__set__": true,
+      "elements": []
+    },
+    "test": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "cmake",
+        "cxx_compiler_stub",
+        "fortran_compiler_stub",
+        "libgfortran5",
+        "make",
+        "pkg-config"
+      ]
+    }
+  },
+  "outputs_names": {
+    "__set__": true,
+    "elements": [
+      "hdf5"
+    ]
+  },
+  "parsing_error": false,
+  "platforms": [
+    "linux_64",
+    "linux_aarch64",
+    "osx_64",
+    "osx_arm64",
+    "win_64"
+  ],
+  "pr_info": {
+    "__lazy_json__": "pr_info/hdf5.json"
+  },
+  "raw_meta_yaml": "{% set version = \"2.2.0\" %}\n{% set maj_min_patch_ver = \"_\".join(version.split(\".\")) %}\n{% set maj_min_ver = \"_\".join(version.split(\".\")[:2]) %}\n{% set build = 3 %}\n\n# recipe-lint fails if mpi is undefined\n{% set mpi = mpi or 'nompi' %}\n{% if mpi == \"nompi\" %}\n# prioritize nompi via build number\n{% set build = build + 100 %}\n{% endif %}\n\n{% if mpi != \"nompi\" %}\n{% set mpi_prefix = \"mpi_\" + mpi %}\n{% else %}\n{% set mpi_prefix = \"nompi\" %}\n{% endif %}\n# add build string so packages can depend on\n# mpi or nompi variants\n# dependencies:\n# `hdf5 * mpi_mvapich_*` for mvapich\n# `hdf5 * mpi_mpich_*` for mpich\n# `hdf5 * mpi_*` for any mpi\n# `hdf5 * nompi_*` for no mpi\n\n# mpi builds require the right mpi\n# non-mpi builds *do not* appear to require non-mpi builds\n# at least not always\n\n{% if mpi != 'nompi' %}\n{% set build_pin = mpi_prefix + '_*' %}\n{% else %}\n{% set build_pin = '' %}\n{% endif %}\n\npackage:\n  name: hdf5\n  version: {{ version }}\n\nsource:\n  url: https://github.com/HDFGroup/hdf5/releases/download/{{ version }}/hdf5-{{ version }}.tar.gz\n  sha256: 1a1ab8209b35586fbc1aa279ba76d102130b95badcb20ca329587219112d8c16\n  patches:\n    # https://github.com/HDFGroup/hdf5/issues/6347\n    - 6347-static-find-dependency.patch\n    # https://github.com/HDFGroup/hdf5/pull/6654\n    - 6654-ros3-windows-deadlock.patch\n\nbuild:\n  number: {{ build }}\n  string: {{ mpi_prefix }}_h{{ PKG_HASH }}_{{ build }}\n  run_exports:\n    - {{ pin_subpackage('hdf5', max_pin='x') }} {{ build_pin }}\n  ignore_run_exports:\n    - libacl\n  script_env:\n    # this avoids hangs and delays with mpich on CI\n    - FI_PROVIDER=tcp  # [unix]\n\nrequirements:\n  build:\n    - {{ compiler('c') }}\n    - {{ stdlib('c') }}\n    - {{ compiler('cxx') }}\n    - {{ compiler('fortran') }}\n    - cmake\n    - ninja\n    - {{ mpi }}  # [build_platform != target_platform and mpi != 'nompi']\n    # Keep both versions of openssl in sync\n    - openssl\n    - diffutils   # [linux]\n    - pkgconf\n  host:\n    - {{ mpi }}   # [mpi != 'nompi' and mpi != 'impi']\n    - impi-devel  # [mpi == 'impi']\n    - zlib\n    - libaec\n    - libacl      # [linux]\n    - libcurl\n    - openssl\n    - aws-c-io\n    - aws-c-s3\n    - aws-c-auth\n    - aws-c-http\n    - aws-c-common\n    - aws-c-sdkutils\n\ntest:\n  requires:\n    - {{ compiler('c') }}\n    - {{ compiler('cxx') }}\n    - {{ compiler('fortran') }}  # [not win]\n    - pkg-config                 # [not win]\n    - cmake                      # [not win]\n    - make                       # [not win]\n    # ensure new libgfortran is co-installable; in July 2025, there were resolution errors\n    # with hdfs5 depending on `libgfortran =5` (either real or hallucinated). This check can\n    # be dropped again in 1-3 years if the issue does not keep recurring in the meantime.\n    - libgfortran5 >=13.3.0      # [not win]\n  files:\n    - test\n  commands:\n    # Verify UNIX CLI tools.\n    {% if mpi == 'nompi' %}\n    {% set h5_compilers = [\n        \"h5c++\",\n        \"h5cc\",\n        \"h5fc\",\n    ] %}\n    {% else %}\n    # no p on parallel h5c++!\n    {% set h5_compilers = [\n        \"h5c++\",\n        \"h5pcc\",\n        \"h5pfc\",\n    ] %}\n    {% endif %}\n    {% set hdf5_unix_cmds = h5_compilers %}\n    {% if build_platform == target_platform %}\n    {% set hdf5_unix_cmds = hdf5_unix_cmds + [\n        \"h5perf_serial\",\n    ] %}\n    {% endif %}\n    {% for each_hdf5_unix_cmd in hdf5_unix_cmds %}\n    - command -v {{ each_hdf5_unix_cmd }}   # [not win]\n    {% endfor %}\n    # Verify CLI tools.\n    {% set hdf5_cmds = [\n        \"h5copy\",\n        \"h5debug\",\n        \"h5diff\",\n        \"h5dump\",\n        \"h5import\",\n        \"h5jam\",\n        \"h5ls\",\n        \"h5mkgrp\",\n        \"h5repack\",\n        \"h5repart\",\n        \"h5stat\",\n        \"h5unjam\",\n    ] %}\n    {% if mpi != 'nompi' %}\n    {% set hdf5_cmds = hdf5_cmds + [\n        \"ph5diff\",\n    ] %}\n    {% endif %}\n    {% for each_hdf5_cmd in hdf5_cmds %}\n    - command -v {{ each_hdf5_cmd }}  # [not win]\n    - where {{ each_hdf5_cmd }}  # [win]\n    {% endfor %}\n    # Verify libraries.\n    {% set hdf5_libs = [\n        \"hdf5\",\n        \"hdf5_cpp\",\n        \"hdf5_hl\",\n        \"hdf5_hl_cpp\"\n    ] %}\n    {% for each_hdf5_lib in hdf5_libs %}\n    - test -f $PREFIX/lib/lib{{ each_hdf5_lib }}${SHLIB_EXT}  # [not win]\n    - if not exist %PREFIX%\\\\Library\\\\lib\\\\{{ each_hdf5_lib }}.lib exit 1  # [win]\n    - if not exist %PREFIX%\\\\Library\\\\bin\\\\{{ each_hdf5_lib }}.dll exit 1  # [win]\n    {% endfor %}\n    # Check ros3 driver\n    - AWS_REGION=us-east-2 h5dump --filedriver=ros3 \"https://s3.amazonaws.com/hdfgroup/data/hdf5demo/tall.h5\" | grep '^HDF5'  # [unix]\n    - set \"AWS_REGION=us-east-2\"  # [win]\n    - h5dump --filedriver=ros3 \"https://s3.amazonaws.com/hdfgroup/data/hdf5demo/tall.h5\" | findstr \"^HDF5\"  # [win]\n\nabout:\n  home: https://www.hdfgroup.org/solutions/hdf5/\n  license: BSD-3-Clause\n  license_family: BSD\n  license_file: LICENSE\n  summary: HDF5 is a data model, library, and file format for storing and managing data\n  dev_url: https://github.com/HDFGroup/hdf5\n  doc_url: https://support.hdfgroup.org/documentation/hdf5/latest/\n\nextra:\n  recipe-maintainers:\n    - hmaarrfk\n    - jakirkham\n    - gillins\n    - groutr\n    - ocefpaf\n    - marcelotrevisani\n    - scopatz\n    - davidbrochart\n    - SylvainCorlay\n    - varlackc\n    - zklaus\n",
+  "req": {
+    "__set__": true,
+    "elements": [
+      "aws-c-auth",
+      "aws-c-common",
+      "aws-c-http",
+      "aws-c-io",
+      "aws-c-s3",
+      "aws-c-sdkutils",
+      "c_compiler_stub",
+      "c_stdlib_stub",
+      "cmake",
+      "cxx_compiler_stub",
+      "diffutils",
+      "fortran_compiler_stub",
+      "impi-devel",
+      "libacl",
+      "libaec",
+      "libcurl",
+      "mpich",
+      "ninja",
+      "openmpi",
+      "openssl",
+      "pkgconf",
+      "zlib"
+    ]
+  },
+  "requirements": {
+    "build": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "cmake",
+        "cxx_compiler_stub",
+        "diffutils",
+        "fortran_compiler_stub",
+        "ninja",
+        "openssl",
+        "pkgconf"
+      ]
+    },
+    "host": {
+      "__set__": true,
+      "elements": [
+        "aws-c-auth",
+        "aws-c-common",
+        "aws-c-http",
+        "aws-c-io",
+        "aws-c-s3",
+        "aws-c-sdkutils",
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "ctng-compilers",
+        "cxx_compiler_stub",
+        "fortran_compiler_stub",
+        "impi-devel",
+        "libacl",
+        "libaec",
+        "libcurl",
+        "mpich",
+        "openmpi",
+        "openssl",
+        "zlib"
+      ]
+    },
+    "run": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "ctng-compilers",
+        "cxx_compiler_stub",
+        "fortran_compiler_stub"
+      ]
+    },
+    "test": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "cmake",
+        "cxx_compiler_stub",
+        "fortran_compiler_stub",
+        "libgfortran5",
+        "make",
+        "pkg-config"
+      ]
+    }
+  },
+  "strong_exports": false,
+  "total_requirements": {
+    "build": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "cmake",
+        "cxx_compiler_stub",
+        "diffutils",
+        "fortran_compiler_stub",
+        "ninja",
+        "openssl",
+        "pkgconf"
+      ]
+    },
+    "host": {
+      "__set__": true,
+      "elements": [
+        "aws-c-auth",
+        "aws-c-common",
+        "aws-c-http",
+        "aws-c-io",
+        "aws-c-s3",
+        "aws-c-sdkutils",
+        "impi-devel",
+        "libacl",
+        "libaec",
+        "libcurl",
+        "mpich",
+        "openmpi",
+        "openssl",
+        "zlib"
+      ]
+    },
+    "run": {
+      "__set__": true,
+      "elements": []
+    },
+    "test": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "cmake",
+        "cxx_compiler_stub",
+        "fortran_compiler_stub",
+        "libgfortran5 >=13.3.0",
+        "make",
+        "pkg-config"
+      ]
+    }
+  },
+  "url": "https://github.com/HDFGroup/hdf5/releases/download/2.2.0/hdf5-2.2.0.tar.gz",
+  "version": "2.2.0",
+  "version_pr_info": {
+    "__lazy_json__": "version_pr_info/hdf5.json"
+  },
+  "win_64_meta_yaml": {
+    "about": {
+      "dev_url": "https://github.com/HDFGroup/hdf5",
+      "doc_url": "https://support.hdfgroup.org/documentation/hdf5/latest/",
+      "home": "https://www.hdfgroup.org/solutions/hdf5/",
+      "license": "BSD-3-Clause",
+      "license_family": "BSD",
+      "license_file": "LICENSE",
+      "summary": "HDF5 is a data model, library, and file format for storing and managing data"
+    },
+    "build": {
+      "ignore_run_exports": [
+        "libacl"
+      ],
+      "number": "103",
+      "run_exports": [
+        "hdf5 mpi_impi_*",
+        "hdf5"
+      ],
+      "script_env": null,
+      "string": "nompi_h1234567_103"
+    },
+    "extra": {
+      "recipe-maintainers": [
+        "hmaarrfk",
+        "jakirkham",
+        "gillins",
+        "groutr",
+        "ocefpaf",
+        "marcelotrevisani",
+        "scopatz",
+        "davidbrochart",
+        "SylvainCorlay",
+        "varlackc",
+        "zklaus"
+      ]
+    },
+    "package": {
+      "name": "hdf5",
+      "version": "2.2.0"
+    },
+    "requirements": {
+      "build": [
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "cxx_compiler_stub",
+        "fortran_compiler_stub",
+        "cmake",
+        "ninja",
+        "openssl",
+        "pkgconf"
+      ],
+      "host": [
+        "impi-devel",
+        "zlib",
+        "libaec",
+        "libcurl",
+        "openssl",
+        "aws-c-io",
+        "aws-c-s3",
+        "aws-c-auth",
+        "aws-c-http",
+        "aws-c-common",
+        "aws-c-sdkutils"
+      ]
+    },
+    "schema_version": 0,
+    "source": {
+      "patches": [
+        "6347-static-find-dependency.patch",
+        "6654-ros3-windows-deadlock.patch"
+      ],
+      "sha256": "1a1ab8209b35586fbc1aa279ba76d102130b95badcb20ca329587219112d8c16",
+      "url": "https://github.com/HDFGroup/hdf5/releases/download/2.2.0/hdf5-2.2.0.tar.gz"
+    },
+    "test": {
+      "commands": [
+        "where h5copy",
+        "where h5debug",
+        "where h5diff",
+        "where h5dump",
+        "where h5import",
+        "where h5jam",
+        "where h5ls",
+        "where h5mkgrp",
+        "where h5repack",
+        "where h5repart",
+        "where h5stat",
+        "where h5unjam",
+        "where ph5diff",
+        "if not exist %PREFIX%\\\\Library\\\\lib\\\\hdf5.lib exit 1",
+        "if not exist %PREFIX%\\\\Library\\\\bin\\\\hdf5.dll exit 1",
+        "if not exist %PREFIX%\\\\Library\\\\lib\\\\hdf5_cpp.lib exit 1",
+        "if not exist %PREFIX%\\\\Library\\\\bin\\\\hdf5_cpp.dll exit 1",
+        "if not exist %PREFIX%\\\\Library\\\\lib\\\\hdf5_hl.lib exit 1",
+        "if not exist %PREFIX%\\\\Library\\\\bin\\\\hdf5_hl.dll exit 1",
+        "if not exist %PREFIX%\\\\Library\\\\lib\\\\hdf5_hl_cpp.lib exit 1",
+        "if not exist %PREFIX%\\\\Library\\\\bin\\\\hdf5_hl_cpp.dll exit 1",
+        "set \"AWS_REGION=us-east-2\"",
+        "h5dump --filedriver=ros3 \"https://s3.amazonaws.com/hdfgroup/data/hdf5demo/tall.h5\" | findstr \"^HDF5\""
+      ],
+      "files": [
+        "test"
+      ],
+      "requires": [
+        "c_compiler_stub",
+        "cxx_compiler_stub"
+      ]
+    }
+  },
+  "win_64_requirements": {
+    "build": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "cmake",
+        "cxx_compiler_stub",
+        "fortran_compiler_stub",
+        "ninja",
+        "openssl",
+        "pkgconf"
+      ]
+    },
+    "host": {
+      "__set__": true,
+      "elements": [
+        "aws-c-auth",
+        "aws-c-common",
+        "aws-c-http",
+        "aws-c-io",
+        "aws-c-s3",
+        "aws-c-sdkutils",
+        "impi-devel",
+        "libaec",
+        "libcurl",
+        "openssl",
+        "zlib"
+      ]
+    },
+    "run": {
+      "__set__": true,
+      "elements": []
+    },
+    "test": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "cxx_compiler_stub"
+      ]
+    }
+  }
+}

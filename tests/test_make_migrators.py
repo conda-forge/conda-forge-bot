@@ -78,7 +78,7 @@ class TestCreateMigrationYamlCreator:
             os.chdir(old_cwd)
 
     @pytest.mark.parametrize(
-        "prepared_graph", [["conda-forge-pinning", "numpy"]], indirect=True
+        "prepared_graph", [["conda-forge-pinning", "numpy", "fitsio"]], indirect=True
     )
     def test_successful_recipe_v0(
         self,
@@ -107,7 +107,7 @@ class TestCreateMigrationYamlCreator:
         assert "conda-forge-pinning" in migrator.effective_graph
 
     @pytest.mark.parametrize(
-        "prepared_graph", [["conda-forge-pinning", "aws-c-io"]], indirect=True
+        "prepared_graph", [["conda-forge-pinning", "aws-c-io", "hdf5"]], indirect=True
     )
     def test_successful_recipe_v1(
         self,
@@ -136,7 +136,7 @@ class TestCreateMigrationYamlCreator:
         assert "conda-forge-pinning" in migrator.effective_graph
 
     @pytest.mark.parametrize(
-        "prepared_graph", [["conda-forge-pinning", "aws-c-io"]], indirect=True
+        "prepared_graph", [["conda-forge-pinning", "aws-c-io", "hdf5"]], indirect=True
     )
     def test_pin_spec_without_self_outputs_lut_entry(
         self,

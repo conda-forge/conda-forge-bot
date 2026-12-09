@@ -1,0 +1,4239 @@
+{
+  "archived": false,
+  "branch": "main",
+  "ci_support_linux_64_python3.11.____cpython.yaml": "DOCKER_PLATFORM:\n- linux/amd64\nbzip2:\n- '1'\nc_compiler:\n- gcc\nc_compiler_version:\n- '15'\nc_stdlib:\n- sysroot\nc_stdlib_version:\n- '2.17'\nchannel_sources:\n- conda-forge\nchannel_targets:\n- conda-forge main\ndocker_image:\n- quay.io/condaforge/linux-anvil-x86_64:alma10\nlibcurl:\n- '8'\nnumpy:\n- '2'\npin_run_as_build:\n  python:\n    min_pin: x.x\n    max_pin: x.x\npython:\n- 3.11.* *_cpython\ntarget_platform:\n- linux-64\n",
+  "ci_support_migrations": {
+    "python314t": {
+      "migration_number": 1,
+      "migrator_ts": 1755739493
+    },
+    "python315": {
+      "migration_number": 1,
+      "migrator_ts": 1755739490
+    },
+    "python315t": {
+      "migration_number": 1,
+      "migrator_ts": 1755739500
+    }
+  },
+  "conda-forge.yml": {
+    "bot": {
+      "automerge": true
+    },
+    "conda_build": {
+      "pkg_format": "2"
+    },
+    "conda_build_tool": "rattler-build",
+    "conda_forge_output_validation": true,
+    "github": {
+      "branch_name": "main",
+      "tooling_branch_name": "main"
+    },
+    "provider": {
+      "linux_aarch64": "default",
+      "osx_arm64": "default"
+    },
+    "test": "native_and_emulated"
+  },
+  "feedstock_hash": "9d75f483a39e9ea6c89dccb207cf1aaf7a5265a1",
+  "feedstock_hash_ts": 1795637826,
+  "feedstock_name": "fitsio",
+  "hash_type": "sha256",
+  "linux_64_meta_yaml": {
+    "about": {
+      "description": "This is a python extension written in c and python. Data are read into\nnumerical python arrays. A version of cfitsio is bundled with this package,\nthere is no need to install your own, nor will this conflict with a\nversion you have installed.",
+      "home": "https://github.com/esheldon/fitsio",
+      "license": "GPL-2.0-only AND Zlib",
+      "license_family": "GPL-2.0-only AND Zlib",
+      "license_file": "LICENSE.txt",
+      "summary": "A python library to read from and write to FITS files."
+    },
+    "build": {
+      "number": "4"
+    },
+    "extra": {
+      "recipe-maintainers": [
+        "beckermr"
+      ]
+    },
+    "outputs": [
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      }
+    ],
+    "package": {
+      "name": "fitsio",
+      "version": "1.4.2"
+    },
+    "requirements": {
+      "build": [
+        "make",
+        "c_compiler_stub",
+        "c_stdlib_stub"
+      ],
+      "host": [
+        "python",
+        "pip",
+        "setuptools",
+        "setuptools-scm",
+        "numpy",
+        "bzip2",
+        "libcurl"
+      ],
+      "run": [
+        "python"
+      ]
+    },
+    "schema_version": 1,
+    "source": {
+      "sha256": "00194393a9e67df71a93d45dd291de364d0ee1a8a6e2e3d344df278afff802ae",
+      "url": "https://github.com/esheldon/fitsio/archive/refs/tags/1.4.2.tar.gz"
+    }
+  },
+  "linux_64_requirements": {
+    "build": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "make"
+      ]
+    },
+    "host": {
+      "__set__": true,
+      "elements": [
+        "bzip2",
+        "libcurl",
+        "numpy",
+        "pip",
+        "python",
+        "setuptools",
+        "setuptools-scm"
+      ]
+    },
+    "run": {
+      "__set__": true,
+      "elements": [
+        "python"
+      ]
+    },
+    "test": {
+      "__set__": true,
+      "elements": [
+        "pip",
+        "pytest",
+        "pytest-run-parallel",
+        "pytest-skip-slow"
+      ]
+    }
+  },
+  "linux_aarch64_meta_yaml": {
+    "about": {
+      "description": "This is a python extension written in c and python. Data are read into\nnumerical python arrays. A version of cfitsio is bundled with this package,\nthere is no need to install your own, nor will this conflict with a\nversion you have installed.",
+      "home": "https://github.com/esheldon/fitsio",
+      "license": "GPL-2.0-only AND Zlib",
+      "license_family": "GPL-2.0-only AND Zlib",
+      "license_file": "LICENSE.txt",
+      "summary": "A python library to read from and write to FITS files."
+    },
+    "build": {
+      "number": "4"
+    },
+    "extra": {
+      "recipe-maintainers": [
+        "beckermr"
+      ]
+    },
+    "outputs": [
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_linux-aarch64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_linux-aarch64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_linux-aarch64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_linux-aarch64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_linux-aarch64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_linux-aarch64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_linux-aarch64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      }
+    ],
+    "package": {
+      "name": "fitsio",
+      "version": "1.4.2"
+    },
+    "requirements": {
+      "build": [
+        "python",
+        "cross-python_linux-aarch64",
+        "numpy",
+        "make",
+        "c_compiler_stub",
+        "c_stdlib_stub"
+      ],
+      "host": [
+        "python",
+        "pip",
+        "setuptools",
+        "setuptools-scm",
+        "numpy",
+        "bzip2",
+        "libcurl"
+      ],
+      "run": [
+        "python"
+      ]
+    },
+    "schema_version": 1,
+    "source": {
+      "sha256": "00194393a9e67df71a93d45dd291de364d0ee1a8a6e2e3d344df278afff802ae",
+      "url": "https://github.com/esheldon/fitsio/archive/refs/tags/1.4.2.tar.gz"
+    }
+  },
+  "linux_aarch64_requirements": {
+    "build": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "cross-python_linux-aarch64",
+        "make",
+        "numpy",
+        "python"
+      ]
+    },
+    "host": {
+      "__set__": true,
+      "elements": [
+        "bzip2",
+        "libcurl",
+        "numpy",
+        "pip",
+        "python",
+        "setuptools",
+        "setuptools-scm"
+      ]
+    },
+    "run": {
+      "__set__": true,
+      "elements": [
+        "python"
+      ]
+    },
+    "test": {
+      "__set__": true,
+      "elements": [
+        "pip",
+        "pytest",
+        "pytest-run-parallel",
+        "pytest-skip-slow"
+      ]
+    }
+  },
+  "meta_yaml": {
+    "about": {
+      "description": "This is a python extension written in c and python. Data are read into\nnumerical python arrays. A version of cfitsio is bundled with this package,\nthere is no need to install your own, nor will this conflict with a\nversion you have installed.",
+      "home": "https://github.com/esheldon/fitsio",
+      "license": "GPL-2.0-only AND Zlib",
+      "license_family": "GPL-2.0-only AND Zlib",
+      "license_file": "LICENSE.txt",
+      "summary": "A python library to read from and write to FITS files."
+    },
+    "build": {
+      "number": "4"
+    },
+    "extra": {
+      "recipe-maintainers": [
+        "beckermr"
+      ]
+    },
+    "outputs": [
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_linux-aarch64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_linux-aarch64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_linux-aarch64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_linux-aarch64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_linux-aarch64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_linux-aarch64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_linux-aarch64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-arm64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-arm64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-arm64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-arm64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-arm64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-arm64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-arm64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_win-64",
+            "numpy",
+            "cmake <4",
+            "ninja",
+            "cxx_compiler_stub",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_win-64",
+            "numpy",
+            "cmake <4",
+            "ninja",
+            "cxx_compiler_stub",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_win-64",
+            "numpy",
+            "cmake <4",
+            "ninja",
+            "cxx_compiler_stub",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_win-64",
+            "numpy",
+            "cmake <4",
+            "ninja",
+            "cxx_compiler_stub",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_win-64",
+            "numpy",
+            "cmake <4",
+            "ninja",
+            "cxx_compiler_stub",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_win-64",
+            "numpy",
+            "cmake <4",
+            "ninja",
+            "cxx_compiler_stub",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_win-64",
+            "numpy",
+            "cmake <4",
+            "ninja",
+            "cxx_compiler_stub",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      }
+    ],
+    "package": {
+      "name": "fitsio",
+      "version": "1.4.2"
+    },
+    "requirements": {
+      "build": [
+        "make",
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "python",
+        "cross-python_linux-aarch64",
+        "numpy",
+        "cross-python_osx-64",
+        "cross-python_osx-arm64",
+        "cross-python_win-64",
+        "cmake <4",
+        "ninja",
+        "cxx_compiler_stub"
+      ],
+      "host": [
+        "python",
+        "pip",
+        "setuptools",
+        "setuptools-scm",
+        "numpy",
+        "bzip2",
+        "libcurl"
+      ],
+      "run": [
+        "python"
+      ]
+    },
+    "schema_version": 1,
+    "source": {
+      "sha256": "00194393a9e67df71a93d45dd291de364d0ee1a8a6e2e3d344df278afff802ae",
+      "url": "https://github.com/esheldon/fitsio/archive/refs/tags/1.4.2.tar.gz"
+    }
+  },
+  "name": "fitsio",
+  "osx_64_meta_yaml": {
+    "about": {
+      "description": "This is a python extension written in c and python. Data are read into\nnumerical python arrays. A version of cfitsio is bundled with this package,\nthere is no need to install your own, nor will this conflict with a\nversion you have installed.",
+      "home": "https://github.com/esheldon/fitsio",
+      "license": "GPL-2.0-only AND Zlib",
+      "license_family": "GPL-2.0-only AND Zlib",
+      "license_file": "LICENSE.txt",
+      "summary": "A python library to read from and write to FITS files."
+    },
+    "build": {
+      "number": "4"
+    },
+    "extra": {
+      "recipe-maintainers": [
+        "beckermr"
+      ]
+    },
+    "outputs": [
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      }
+    ],
+    "package": {
+      "name": "fitsio",
+      "version": "1.4.2"
+    },
+    "requirements": {
+      "build": [
+        "python",
+        "cross-python_osx-64",
+        "numpy",
+        "make",
+        "c_compiler_stub",
+        "c_stdlib_stub"
+      ],
+      "host": [
+        "python",
+        "pip",
+        "setuptools",
+        "setuptools-scm",
+        "numpy",
+        "bzip2",
+        "libcurl"
+      ],
+      "run": [
+        "python"
+      ]
+    },
+    "schema_version": 1,
+    "source": {
+      "sha256": "00194393a9e67df71a93d45dd291de364d0ee1a8a6e2e3d344df278afff802ae",
+      "url": "https://github.com/esheldon/fitsio/archive/refs/tags/1.4.2.tar.gz"
+    }
+  },
+  "osx_64_requirements": {
+    "build": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "cross-python_osx-64",
+        "make",
+        "numpy",
+        "python"
+      ]
+    },
+    "host": {
+      "__set__": true,
+      "elements": [
+        "bzip2",
+        "libcurl",
+        "numpy",
+        "pip",
+        "python",
+        "setuptools",
+        "setuptools-scm"
+      ]
+    },
+    "run": {
+      "__set__": true,
+      "elements": [
+        "python"
+      ]
+    },
+    "test": {
+      "__set__": true,
+      "elements": [
+        "pip",
+        "pytest",
+        "pytest-run-parallel",
+        "pytest-skip-slow"
+      ]
+    }
+  },
+  "osx_arm64_meta_yaml": {
+    "about": {
+      "description": "This is a python extension written in c and python. Data are read into\nnumerical python arrays. A version of cfitsio is bundled with this package,\nthere is no need to install your own, nor will this conflict with a\nversion you have installed.",
+      "home": "https://github.com/esheldon/fitsio",
+      "license": "GPL-2.0-only AND Zlib",
+      "license_family": "GPL-2.0-only AND Zlib",
+      "license_file": "LICENSE.txt",
+      "summary": "A python library to read from and write to FITS files."
+    },
+    "build": {
+      "number": "4"
+    },
+    "extra": {
+      "recipe-maintainers": [
+        "beckermr"
+      ]
+    },
+    "outputs": [
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-arm64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-arm64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-arm64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-arm64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-arm64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-arm64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_osx-arm64",
+            "numpy",
+            "make",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "bzip2",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      }
+    ],
+    "package": {
+      "name": "fitsio",
+      "version": "1.4.2"
+    },
+    "requirements": {
+      "build": [
+        "python",
+        "cross-python_osx-arm64",
+        "numpy",
+        "make",
+        "c_compiler_stub",
+        "c_stdlib_stub"
+      ],
+      "host": [
+        "python",
+        "pip",
+        "setuptools",
+        "setuptools-scm",
+        "numpy",
+        "bzip2",
+        "libcurl"
+      ],
+      "run": [
+        "python"
+      ]
+    },
+    "schema_version": 1,
+    "source": {
+      "sha256": "00194393a9e67df71a93d45dd291de364d0ee1a8a6e2e3d344df278afff802ae",
+      "url": "https://github.com/esheldon/fitsio/archive/refs/tags/1.4.2.tar.gz"
+    }
+  },
+  "osx_arm64_requirements": {
+    "build": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "cross-python_osx-arm64",
+        "make",
+        "numpy",
+        "python"
+      ]
+    },
+    "host": {
+      "__set__": true,
+      "elements": [
+        "bzip2",
+        "libcurl",
+        "numpy",
+        "pip",
+        "python",
+        "setuptools",
+        "setuptools-scm"
+      ]
+    },
+    "run": {
+      "__set__": true,
+      "elements": [
+        "python"
+      ]
+    },
+    "test": {
+      "__set__": true,
+      "elements": [
+        "pip",
+        "pytest",
+        "pytest-run-parallel",
+        "pytest-skip-slow"
+      ]
+    }
+  },
+  "outputs_names": {
+    "__set__": true,
+    "elements": [
+      "fitsio"
+    ]
+  },
+  "parsing_error": false,
+  "platforms": [
+    "linux_64",
+    "linux_aarch64",
+    "osx_64",
+    "osx_arm64",
+    "win_64"
+  ],
+  "pr_info": {
+    "__lazy_json__": "pr_info/fitsio.json"
+  },
+  "raw_meta_yaml": "context:\n  name: \"fitsio\"\n  version: \"1.4.2\"\n\npackage:\n  name: ${{ name }}\n  version: ${{ version }}\n\nsource:\n  url: https://github.com/esheldon/fitsio/archive/refs/tags/${{ version }}.tar.gz\n  sha256: 00194393a9e67df71a93d45dd291de364d0ee1a8a6e2e3d344df278afff802ae\n\nbuild:\n  number: 4\n\nrequirements:\n  build:\n    - if: build_platform != target_platform\n      then:\n        - python\n        - cross-python_${{ target_platform }}\n        - numpy\n    - if: unix\n      then:\n        - make\n      else:\n        - cmake <4\n        - ninja\n        - ${{ compiler(\"cxx\") }}  # CMake needs this, but CFITSIO itself does not\n    - ${{ compiler('c') }}\n    - ${{ stdlib(\"c\") }}\n  host:\n    - python\n    - pip\n    - setuptools\n    - setuptools-scm\n    - numpy\n    - if: unix\n      then: bzip2\n    - libcurl\n  run:\n    - python\n\n  # zlib is bundled, but is needed for configure / cmake\n  # we put it in host to make configure / cmake happy\n  ignore_run_exports:\n    from_package:\n      - if: win\n        then: ${{ compiler(\"cxx\") }}  # CMake needs this, but CFITSIO itself does not          \n\ntests:\n  - script:\n      - pytest --pyargs fitsio.tests\n      - if: unix\n        then:\n          - python -c \"import fitsio; assert fitsio.cfitsio_has_bzip2_support()\"\n          - python -c \"import fitsio; assert fitsio.cfitsio_is_reentrant()\"\n        else:\n          - python -c \"import fitsio; assert not fitsio.cfitsio_has_bzip2_support()\"\n          - python -c \"import fitsio; assert not fitsio.cfitsio_is_reentrant()\"\n      - python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\"\n    requirements:\n      run:\n        - pytest\n        - pytest-run-parallel\n        - pytest-skip-slow\n  - python:\n      imports:\n        - fitsio\n\nabout:\n  homepage: https://github.com/esheldon/fitsio\n  license: GPL-2.0-only AND Zlib\n  license_file:\n    - LICENSE.txt\n    - LICENSE_cfitsio.txt\n    - LICENSE_zlib.txt\n  summary: A python library to read from and write to FITS files.\n  description: |\n    This is a python extension written in c and python. Data are read into\n    numerical python arrays. A version of cfitsio is bundled with this package,\n    there is no need to install your own, nor will this conflict with a\n    version you have installed.\n\nextra:\n  recipe-maintainers:\n    - beckermr\n",
+  "req": {
+    "__set__": true,
+    "elements": [
+      "bzip2",
+      "c_compiler_stub",
+      "c_stdlib_stub",
+      "cmake",
+      "cross-python_linux-aarch64",
+      "cross-python_osx-64",
+      "cross-python_osx-arm64",
+      "cross-python_win-64",
+      "cxx_compiler_stub",
+      "libcurl",
+      "make",
+      "ninja",
+      "numpy",
+      "pip",
+      "python",
+      "setuptools",
+      "setuptools-scm"
+    ]
+  },
+  "requirements": {
+    "build": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "cmake",
+        "cross-python_linux-aarch64",
+        "cross-python_osx-64",
+        "cross-python_osx-arm64",
+        "cross-python_win-64",
+        "cxx_compiler_stub",
+        "make",
+        "ninja",
+        "numpy",
+        "python"
+      ]
+    },
+    "host": {
+      "__set__": true,
+      "elements": [
+        "bzip2",
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "cross-python",
+        "cxx_compiler_stub",
+        "libcurl",
+        "numpy",
+        "pip",
+        "python",
+        "setuptools",
+        "setuptools-scm"
+      ]
+    },
+    "run": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "cross-python",
+        "cxx_compiler_stub",
+        "python"
+      ]
+    },
+    "test": {
+      "__set__": true,
+      "elements": [
+        "pip",
+        "pytest",
+        "pytest-run-parallel",
+        "pytest-skip-slow"
+      ]
+    }
+  },
+  "strong_exports": false,
+  "total_requirements": {
+    "build": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "cmake <4",
+        "cross-python_linux-aarch64",
+        "cross-python_osx-64",
+        "cross-python_osx-arm64",
+        "cross-python_win-64",
+        "cxx_compiler_stub",
+        "make",
+        "ninja",
+        "numpy",
+        "python"
+      ]
+    },
+    "host": {
+      "__set__": true,
+      "elements": [
+        "bzip2",
+        "libcurl",
+        "numpy",
+        "pip",
+        "python",
+        "setuptools",
+        "setuptools-scm"
+      ]
+    },
+    "run": {
+      "__set__": true,
+      "elements": [
+        "python"
+      ]
+    },
+    "test": {
+      "__set__": true,
+      "elements": [
+        "pip",
+        "pytest",
+        "pytest-run-parallel",
+        "pytest-skip-slow"
+      ]
+    }
+  },
+  "url": "https://github.com/esheldon/fitsio/archive/refs/tags/1.4.2.tar.gz",
+  "version": "1.4.2",
+  "version_pr_info": {
+    "__lazy_json__": "version_pr_info/fitsio.json"
+  },
+  "win_64_meta_yaml": {
+    "about": {
+      "description": "This is a python extension written in c and python. Data are read into\nnumerical python arrays. A version of cfitsio is bundled with this package,\nthere is no need to install your own, nor will this conflict with a\nversion you have installed.",
+      "home": "https://github.com/esheldon/fitsio",
+      "license": "GPL-2.0-only AND Zlib",
+      "license_family": "GPL-2.0-only AND Zlib",
+      "license_file": "LICENSE.txt",
+      "summary": "A python library to read from and write to FITS files."
+    },
+    "build": {
+      "number": "4"
+    },
+    "extra": {
+      "recipe-maintainers": [
+        "beckermr"
+      ]
+    },
+    "outputs": [
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_win-64",
+            "numpy",
+            "cmake <4",
+            "ninja",
+            "cxx_compiler_stub",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_win-64",
+            "numpy",
+            "cmake <4",
+            "ninja",
+            "cxx_compiler_stub",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_win-64",
+            "numpy",
+            "cmake <4",
+            "ninja",
+            "cxx_compiler_stub",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_win-64",
+            "numpy",
+            "cmake <4",
+            "ninja",
+            "cxx_compiler_stub",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_win-64",
+            "numpy",
+            "cmake <4",
+            "ninja",
+            "cxx_compiler_stub",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_win-64",
+            "numpy",
+            "cmake <4",
+            "ninja",
+            "cxx_compiler_stub",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      },
+      {
+        "build": null,
+        "name": "fitsio",
+        "requirements": {
+          "build": [
+            "python",
+            "cross-python_win-64",
+            "numpy",
+            "cmake <4",
+            "ninja",
+            "cxx_compiler_stub",
+            "c_compiler_stub",
+            "c_stdlib_stub"
+          ],
+          "host": [
+            "python",
+            "pip",
+            "setuptools",
+            "setuptools-scm",
+            "numpy",
+            "libcurl"
+          ],
+          "run": [
+            "python"
+          ]
+        },
+        "tests": [
+          {
+            "requirements": {
+              "run": [
+                "pytest",
+                "pytest-run-parallel",
+                "pytest-skip-slow"
+              ]
+            },
+            "script": [
+              "pytest --pyargs fitsio.tests",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_has_bzip2_support()\"",
+              "python -c \"import fitsio; assert not fitsio.cfitsio_is_reentrant()\"",
+              "python -c \"import fitsio; assert fitsio.cfitsio_has_curl_support()\""
+            ]
+          },
+          {
+            "python": {
+              "imports": [
+                "fitsio"
+              ]
+            }
+          }
+        ],
+        "version": "1.4.2"
+      }
+    ],
+    "package": {
+      "name": "fitsio",
+      "version": "1.4.2"
+    },
+    "requirements": {
+      "build": [
+        "python",
+        "cross-python_win-64",
+        "numpy",
+        "cmake <4",
+        "ninja",
+        "cxx_compiler_stub",
+        "c_compiler_stub",
+        "c_stdlib_stub"
+      ],
+      "host": [
+        "python",
+        "pip",
+        "setuptools",
+        "setuptools-scm",
+        "numpy",
+        "libcurl"
+      ],
+      "run": [
+        "python"
+      ]
+    },
+    "schema_version": 1,
+    "source": {
+      "sha256": "00194393a9e67df71a93d45dd291de364d0ee1a8a6e2e3d344df278afff802ae",
+      "url": "https://github.com/esheldon/fitsio/archive/refs/tags/1.4.2.tar.gz"
+    }
+  },
+  "win_64_requirements": {
+    "build": {
+      "__set__": true,
+      "elements": [
+        "c_compiler_stub",
+        "c_stdlib_stub",
+        "cmake",
+        "cross-python_win-64",
+        "cxx_compiler_stub",
+        "ninja",
+        "numpy",
+        "python"
+      ]
+    },
+    "host": {
+      "__set__": true,
+      "elements": [
+        "libcurl",
+        "numpy",
+        "pip",
+        "python",
+        "setuptools",
+        "setuptools-scm"
+      ]
+    },
+    "run": {
+      "__set__": true,
+      "elements": [
+        "python"
+      ]
+    },
+    "test": {
+      "__set__": true,
+      "elements": [
+        "pip",
+        "pytest",
+        "pytest-run-parallel",
+        "pytest-skip-slow"
+      ]
+    }
+  }
+}
