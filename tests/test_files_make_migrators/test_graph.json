@@ -25,6 +25,18 @@
         "elements": [
           "aws-c-io"
         ]
+      },
+      "fitsio": {
+        "__set__": true,
+        "elements": [
+          "fitsio"
+        ]
+      },
+      "hdf5": {
+        "__set__": true,
+        "elements": [
+          "hdf5"
+        ]
       }
     },
     "strong_exports": {
@@ -57,6 +69,18 @@
       "id": "aws-c-io",
       "payload": {
         "__lazy_json__": "node_attrs/aws-c-io.json"
+      }
+    },
+    {
+      "id": "fitsio",
+      "payload": {
+        "__lazy_json__": "node_attrs/fitsio.json"
+      }
+    },
+    {
+      "id": "hdf5",
+      "payload": {
+        "__lazy_json__": "node_attrs/hdf5.json"
       }
     }
   ]
