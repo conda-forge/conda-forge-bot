@@ -27,16 +27,14 @@ def _quote_version_line(line: str) -> str:
     )
 
 
-class RQuoteVersion(MiniMigrator):
-    """Quote ``version: {{ version|replace("-", "_") }}`` in ``r-*`` recipes."""
+class QuoteVersion(MiniMigrator):
+    """Quote ``version: {{ version|replace("-", "_") }}`` in recipes."""
 
     post_migration = True
     allowed_schema_versions = {0}
 
     def filter(self, attrs: "AttrsTypedDict", not_bad_str_start: str = "") -> bool:
         if skip_migrator_due_to_schema(attrs, self.allowed_schema_versions):
-            return True
-        if not (attrs.get("feedstock_name") or "").startswith("r-"):
             return True
         raw_yaml = attrs.get("raw_meta_yaml", "") or ""
         return not any(

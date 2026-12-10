@@ -2,14 +2,14 @@ import networkx as nx
 import pytest
 from test_migrators import run_test_migration
 
-from conda_forge_tick.migrators import RQuoteVersion, Version
-from conda_forge_tick.migrators.r_quote_version import _quote_version_line
+from conda_forge_tick.migrators import QuoteVersion, Version
+from conda_forge_tick.migrators.quote_version import _quote_version_line
 
 TOTAL_GRAPH = nx.DiGraph()
 TOTAL_GRAPH.graph["outputs_lut"] = {}
 VERSION_RVQ = Version(
     set(),
-    piggy_back_migrations=[RQuoteVersion()],
+    piggy_back_migrations=[QuoteVersion()],
     total_graph=TOTAL_GRAPH,
 )
 
@@ -67,7 +67,7 @@ def test_quote_version_line(line, expected):
     assert _quote_version_line(line) == expected
 
 
-def test_r_quote_version(tmp_path):
+def test_quote_version(tmp_path):
     run_test_migration(
         m=VERSION_RVQ,
         inp=RECIPE.format(
@@ -87,8 +87,8 @@ def test_r_quote_version(tmp_path):
     )
 
 
-def test_r_quote_version_filter():
-    m = RQuoteVersion()
+def test_quote_version_filter():
+    m = QuoteVersion()
     base = {"meta_yaml": {"schema_version": 0}}
     r_recipe = RECIPE.format(
         version="2.0.0", name="r-magrittr", version_line=UNQUOTED, sha=OLD_SHA
@@ -97,8 +97,10 @@ def test_r_quote_version_filter():
     assert not m.filter(
         {**base, "feedstock_name": "r-magrittr", "raw_meta_yaml": r_recipe}
     )
-    # non-R feedstocks are skipped
-    assert m.filter({**base, "feedstock_name": "magrittr", "raw_meta_yaml": r_recipe})
+    # non-R feedstocks are not skipped
+    assert not m.filter(
+        {**base, "feedstock_name": "magrittr", "raw_meta_yaml": r_recipe}
+    )
     # already quoted recipes are skipped
     assert m.filter(
         {

@@ -63,8 +63,8 @@ from conda_forge_tick.migrators import (
     PipMigrator,
     PipWheelMigrator,
     PyPIOrgMigrator,
+    QuoteVersion,
     Replacement,
-    RQuoteVersion,
     RUCRTCleanup,
     StaticLibMigrator,
     StdlibMigrator,
@@ -393,7 +393,7 @@ def add_rebuild_migration_yaml(
     if migration_name.startswith("r-base44"):
         piggy_back_migrations.append(RUCRTCleanup())
     if migration_name.startswith("r_base"):
-        piggy_back_migrations.append(RQuoteVersion())
+        piggy_back_migrations.append(QuoteVersion())
     if migration_name.startswith("flang19") or migration_name.startswith("flang21"):
         piggy_back_migrations.append(FlangMigrator())
     if migration_name.startswith("xz_to_liblzma_devel"):
