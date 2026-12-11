@@ -13,7 +13,7 @@
 version: 1
 metadata:
   content_hash:
-    linux-64: 5d9c20610da15adb5bcbc0d9859bbb8faa31832aeac48e31197ddeebd30d138d
+    linux-64: 64af7638745fc93431444aa5e4ac2fd482d70f22798f4e36e4a1f3cf125fc7ef
   channels:
   - url: conda-forge
     used_env_vars: []
@@ -114,15 +114,15 @@ package:
   category: main
   optional: false
 - name: archspec
-  version: 0.2.6
+  version: 0.2.9
   manager: conda
   platform: linux-64
   dependencies:
-    python: '>=3.10'
-  url: https://conda.anaconda.org/conda-forge/noarch/archspec-0.2.6-pyhd8ed1ab_0.conda
+    python: '>=3.11'
+  url: https://conda.anaconda.org/conda-forge/noarch/archspec-0.2.9-pyh5ded981_0.conda
   hash:
-    md5: 220aede804de4d19b044897a7e1598ce
-    sha256: de2753aa37f1328171be054c93668f6efc14a0b32d3321139a92e09e23292a98
+    md5: 78c8eba7a8a9b0d7ec59ab53cf32ac01
+    sha256: 84e7eac12827e0497b5cf0ce5904b9c4ce0cf03f73c76f29dc4f8ac909029fa6
   category: main
   optional: false
 - name: ast-serialize
@@ -4366,19 +4366,19 @@ package:
   category: main
   optional: false
 - name: rattler-build
-  version: 0.80.2
+  version: 0.81.0
   manager: conda
   platform: linux-64
   dependencies:
     __glibc: '>=2.17,<3.0.a0'
     libgcc: '>=15'
     libstdcxx: '>=15'
-    openssl: '>=3.5.9,<4.0a0'
+    openssl: '>=3.5.10,<4.0a0'
     patchelf: ''
-  url: https://conda.anaconda.org/conda-forge/linux-64/rattler-build-0.80.2-hf01adef_0.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/rattler-build-0.81.0-hf01adef_1.conda
   hash:
-    md5: 25c00e5322de82d8e97495e1a6ba0ba9
-    sha256: 4e10b6da1ddb1d0e93a17b051965afd6964e69dafaf8f84a810389d08bd0217d
+    md5: cb6d12a488bf0b56a4029f4c535ca24e
+    sha256: 6d4fb178e805231ba3604b13df14231b0e499da7f2680a5c040edd5a391575c0
   category: main
   optional: false
 - name: rattler-build-conda-compat
