@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import base64
 import contextlib
+import datetime
 import glob
 import hashlib
 import logging
@@ -1015,6 +1016,16 @@ def default(obj: Any) -> Any:
         links2 = sorted(links, key=lambda x: f"{x['source']}{x['target']}")
         nld["links"] = links2
         return {"__nx_digraph__": True, "node_link_data": nld}
+    elif isinstance(obj, datetime.datetime):
+        if obj.tzinfo is None:
+            timestamp = obj.replace(tzinfo=datetime.UTC)
+        else:
+            timestamp = obj
+        timestamp = timestamp.isoformat()
+        if timestamp.endswith("+00:00"):
+            timestamp = timestamp.removesuffix("+00:00") + "Z"
+        return timestamp
+
     raise TypeError(repr(obj) + " is not JSON serializable")
 
 
