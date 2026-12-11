@@ -1408,15 +1408,15 @@ package:
   category: main
   optional: false
 - name: filelock
-  version: 4.4.2
+  version: 4.5.0
   manager: conda
   platform: linux-64
   dependencies:
     python: '>=3.11'
-  url: https://conda.anaconda.org/conda-forge/noarch/filelock-4.4.2-pyh5ded981_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/filelock-4.5.0-pyh5ded981_0.conda
   hash:
-    md5: 709ae6577b54265ac4fe09030697c708
-    sha256: 0d38f564f90d56de7d862a4a0f04d516fa8296b283df2e094f56a3077fcdb040
+    md5: 3ab6a85117097e3211c7498261d57d19
+    sha256: 382e1301640af9d4b8726a37539bc0f32379788b0892350e2e0053ef1a8bcc6f
   category: main
   optional: false
 - name: fmt
@@ -4094,17 +4094,17 @@ package:
   category: main
   optional: false
 - name: pytest-env
-  version: 1.9.1
+  version: 1.10.0
   manager: conda
   platform: linux-64
   dependencies:
     pytest: '>=9.1.1'
     python: '>=3.11'
     python-dotenv: '>=1.2.4'
-  url: https://conda.anaconda.org/conda-forge/noarch/pytest-env-1.9.1-pyhd8ed1ab_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/pytest-env-1.10.0-pyhd8ed1ab_0.conda
   hash:
-    md5: 3d6e9e4725b75d6079ddfec7b56a1400
-    sha256: bfb4e27e430ebae87e84bde83aad1109027e9271ba11a3ea4573b8067f3e0352
+    md5: 2506c89614c614a08ce348c108666852
+    sha256: bcbc3b6756812f3e3b293f736d1ab4f60ac99670a77b85ea2ffc2bd7b7433e30
   category: main
   optional: false
 - name: pytest-retry
