@@ -17,7 +17,6 @@ from uuid import uuid4
 import github
 import github3
 import networkx as nx
-import orjson
 import tqdm
 from conda.models.version import VersionOrder
 from conda_forge_feedstock_ops.container_utils import ContainerRuntimeError
@@ -43,6 +42,7 @@ from conda_forge_tick.git_utils import (
 from conda_forge_tick.lazy_json_backends import (
     LazyJson,
     get_all_keys_for_hashmap,
+    loads,
     remove_key_for_hashmap,
     sync_lazy_json_object,
 )
@@ -1444,9 +1444,9 @@ def main(ctx: CliContext) -> None:
         smithy_version: str = eval_cmd(["conda", "smithy", "--version"]).strip()
         pinning_version: str = cast(
             str,
-            orjson.loads(eval_cmd(["conda", "list", "conda-forge-pinning", "--json"]))[
-                0
-            ]["version"],
+            loads(eval_cmd(["conda", "list", "conda-forge-pinning", "--json"]))[0][
+                "version"
+            ],
         )
         mctx = MigratorSessionContext(
             graph=gx,

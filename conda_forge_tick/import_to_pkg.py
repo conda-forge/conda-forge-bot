@@ -8,7 +8,6 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from functools import lru_cache
 from itertools import chain, groupby
 
-import orjson
 import requests
 import requests.exceptions
 from conda_forge_metadata.artifact_info import get_artifact_info_as_json
@@ -23,6 +22,7 @@ from conda_forge_tick.lazy_json_backends import (
     get_sharded_path,
     lazy_json_override_backends,
     load,
+    loads,
 )
 from conda_forge_tick.settings import settings
 
@@ -200,7 +200,7 @@ def _fetch_arch(arch):
             f"https://conda.anaconda.org/conda-forge/{arch}/repodata.json.bz2"
         )
         r.raise_for_status()
-        repodata = orjson.loads(bz2.BZ2File(io.BytesIO(r.content)).read())
+        repodata = loads(bz2.BZ2File(io.BytesIO(r.content)).read().decode("utf-8"))
     except Exception as e:
         logger.error("Failed to fetch %s: %s", arch, e)
         return

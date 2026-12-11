@@ -14,13 +14,13 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import feedparser
-import orjson
 import requests
 from conda.models.version import VersionOrder
 from conda_forge_feedstock_ops.hashing import hash_url
 from packaging.version import InvalidVersion, Version
 from packaging.version import parse as parse_version
 
+from conda_forge_tick.lazy_json_backends import loads
 from conda_forge_tick.migrators_types import (
     AttrsTypedDict,
     RecipeTypedDict,
@@ -1053,7 +1053,7 @@ class CratesIO(AbstractSource):
 
         # the response body is a newline-delimited JSON stream, with the latest version
         # being the last line
-        latest = orjson.loads(r.text.splitlines()[-1])
+        latest = loads(r.text.splitlines()[-1])
 
         ver = latest.get("vers")
         if ver is None:

@@ -37,7 +37,6 @@ import dateparser
 import jinja2
 import jinja2.sandbox
 import networkx as nx
-import orjson
 import ruamel.yaml
 from conda.models.version import VersionOrder
 from conda_forge_feedstock_ops.container_utils import (
@@ -50,7 +49,7 @@ from rattler_build_conda_compat.outputs import flatten_staging_inheritance
 from ruamel.yaml.comments import CommentedMap
 
 from . import sensitive_env
-from .lazy_json_backends import LazyJson
+from .lazy_json_backends import LazyJson, loads
 from .migrators_types import AttrsTypedDict
 from .settings import (
     get_container_env_command_args,
@@ -700,7 +699,7 @@ def _render_recipe_yaml(
             cwd=tmpdir,
         )
         if res.stdout:
-            outputs = [output["recipe"] for output in orjson.loads(res.stdout)]
+            outputs = [output["recipe"] for output in loads(res.stdout)]
         else:
             outputs = []
 
