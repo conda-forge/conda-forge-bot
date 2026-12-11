@@ -4105,17 +4105,17 @@ package:
   category: main
   optional: false
 - name: pytest-xdist
-  version: 3.8.0
+  version: 3.9.0
   manager: conda
   platform: linux-64
   dependencies:
     execnet: '>=2.1'
     pytest: '>=7.0.0'
-    python: '>=3.9'
-  url: https://conda.anaconda.org/conda-forge/noarch/pytest-xdist-3.8.0-pyhd8ed1ab_0.conda
+    python: '>=3.11'
+  url: https://conda.anaconda.org/conda-forge/noarch/pytest-xdist-3.9.0-pyhd8ed1ab_0.conda
   hash:
-    md5: 8375cfbda7c57fbceeda18229be10417
-    sha256: b7b58a5be090883198411337b99afb6404127809c3d1c9f96e99b59f36177a96
+    md5: a198660b650c59becd47d47540c23bf0
+    sha256: d7ab6dc5b02f3989b56a86678a148bed8585528fa9f04afbd404ab7de10e7949
   category: main
   optional: false
 - name: pytest-xprocess
