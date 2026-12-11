@@ -14,7 +14,6 @@ from collections.abc import Collection
 from os.path import commonprefix
 from typing import Any, Literal, TypedDict
 
-import orjson
 import requests
 from packaging.utils import NormalizedName as PypiName
 from packaging.utils import canonicalize_name as canonicalize_pypi_name
@@ -24,6 +23,7 @@ from .lazy_json_backends import (
     CF_TICK_GRAPH_DATA_BACKENDS,
     LazyJson,
     dump,
+    dumps,
     get_all_keys_for_hashmap,
     loads,
 )
@@ -445,11 +445,7 @@ def main() -> None:
     yaml_dump = get_yaml_parser(sort_keys=True).dump
 
     def json_dump(obj, fp):
-        fp.write(
-            orjson.dumps(obj, option=orjson.OPT_SORT_KEYS | orjson.OPT_INDENT_2).decode(
-                "utf-8"
-            )
-        )
+        fp.write(dumps(obj))
 
     # import pdb; pdb.set_trace()
     for dumper, suffix in ((yaml_dump, "yaml"), (json_dump, "json")):

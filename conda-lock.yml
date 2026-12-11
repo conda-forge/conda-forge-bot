@@ -13,7 +13,7 @@
 version: 1
 metadata:
   content_hash:
-    linux-64: d9dec90131f9775d1ea47b7e04ddfe56cb730d3fbcdb13f0b9f64ae3570994d1
+    linux-64: 5d9c20610da15adb5bcbc0d9859bbb8faa31832aeac48e31197ddeebd30d138d
   channels:
   - url: conda-forge
     used_env_vars: []
@@ -3292,21 +3292,6 @@ package:
     sha256: acf8a880ed5bedb00631aa8c3949eb8dde65f421ae37be32e1d83943aa2b70ab
   category: main
   optional: false
-- name: meteorjson
-  version: 3.13.0
-  manager: conda
-  platform: linux-64
-  dependencies:
-    __glibc: '>=2.17,<3.0.a0'
-    libgcc: '>=15'
-    python: ''
-    python_abi: 3.14.*
-  url: https://conda.anaconda.org/conda-forge/linux-64/meteorjson-3.13.0-py314h6c1ebe3_1.conda
-  hash:
-    md5: 59f28b34d4880383ed22e69f81f72cd6
-    sha256: 95239a74c2fc778cc301537227f6ece9e5a6bca2477de34f25c7c998c49475fc
-  category: main
-  optional: false
 - name: more-itertools
   version: 11.2.1
   manager: conda
@@ -3493,20 +3478,6 @@ package:
   hash:
     md5: 53d784dae86af82580c3107b31805d48
     sha256: 3d2f3ebb3f9c3425a2ec5b0932ad50cb68ef1cc3d5c798d05a4fcdabb0273662
-  category: main
-  optional: false
-- name: orjson
-  version: 3.13.0
-  manager: conda
-  platform: linux-64
-  dependencies:
-    meteorjson: ==3.13.0
-    python: ''
-    python_abi: 3.14.*
-  url: https://conda.anaconda.org/conda-forge/linux-64/orjson-3.13.0-py314hb4326b3_1.conda
-  hash:
-    md5: a802d7053aea072f79174e86cc9f1ebd
-    sha256: 05b28f81acb065b6cc0e9e5853716c059e222864f24fc8fb76d383a56f429ccd
   category: main
   optional: false
 - name: packaging

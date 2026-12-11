@@ -10,14 +10,18 @@ from typing import Any, cast
 
 import dateutil.parser
 import networkx as nx
-import orjson
 import requests
 import tqdm
 from conda.models.version import VersionOrder
 from graphviz import Source
 
 from conda_forge_tick.contexts import FeedstockContext, MigratorSessionContext
-from conda_forge_tick.lazy_json_backends import LazyJson, get_all_keys_for_hashmap
+from conda_forge_tick.lazy_json_backends import (
+    LazyJson,
+    dumps,
+    get_all_keys_for_hashmap,
+    loads,
+)
 from conda_forge_tick.make_migrators import load_migrators
 from conda_forge_tick.migrators import (
     ArchRebuild,
@@ -172,12 +176,10 @@ def write_version_migrator_status(migrator, mctx):
                             "attempts": attempts,
                         }
 
-    with open("./status/version_status.v2.json", "wb") as f:
+    with open("./status/version_status.v2.json", "w") as f:
         f.write(
-            orjson.dumps(
+            dumps(
                 out,
-                option=orjson.OPT_SORT_KEYS | orjson.OPT_INDENT_2,
-                default=_sorted_set_json,
             )
         )
 
@@ -469,23 +471,23 @@ def main(migrator_filter: str | list[str] | None = None) -> None:
 
         # cache these for later
         if os.path.exists("status/closed_status.json"):
-            with open("status/closed_status.json", "rb") as fp:
-                old_closed_status = orjson.loads(fp.read())
+            with open("status/closed_status.json") as fp:
+                old_closed_status = loads(fp.read())
         else:
             old_closed_status = None
 
         if os.path.exists("status/total_status.json"):
-            with open("status/total_status.json", "rb") as fp:
-                old_total_status = orjson.loads(fp.read())
+            with open("status/total_status.json") as fp:
+                old_total_status = loads(fp.read())
         else:
             old_total_status = None
 
         smithy_version: str = eval_cmd(["conda", "smithy", "--version"]).strip()
         pinning_version: str = cast(
             str,
-            orjson.loads(eval_cmd(["conda", "list", "conda-forge-pinning", "--json"]))[
-                0
-            ]["version"],
+            loads(eval_cmd(["conda", "list", "conda-forge-pinning", "--json"]))[0][
+                "version"
+            ],
         )
         gx = load_existing_graph()
         mctx = MigratorSessionContext(
@@ -544,13 +546,11 @@ def main(migrator_filter: str | list[str] | None = None) -> None:
             num_viz = status.pop("_num_viz", 0)
             with open(
                 os.path.join(f"./status/migration_json/{migrator_name}.json"),
-                "wb",
+                "w",
             ) as fp:
                 fp.write(
-                    orjson.dumps(
+                    dumps(
                         status,
-                        option=orjson.OPT_SORT_KEYS | orjson.OPT_INDENT_2,
-                        default=_sorted_set_json,
                     )
                 )
 
@@ -582,30 +582,24 @@ def main(migrator_filter: str | list[str] | None = None) -> None:
         print(" ", flush=True)
 
     print("writing data", flush=True)
-    with open("./status/regular_status.json", "wb") as f:
+    with open("./status/regular_status.json", "w") as f:
         f.write(
-            orjson.dumps(
+            dumps(
                 regular_status,
-                option=orjson.OPT_SORT_KEYS | orjson.OPT_INDENT_2,
-                default=_sorted_set_json,
             )
         )
 
-    with open("./status/longterm_status.json", "wb") as f:
+    with open("./status/longterm_status.json", "w") as f:
         f.write(
-            orjson.dumps(
+            dumps(
                 longterm_status,
-                option=orjson.OPT_SORT_KEYS | orjson.OPT_INDENT_2,
-                default=_sorted_set_json,
             )
         )
 
-    with open("./status/paused_status.json", "wb") as f:
+    with open("./status/paused_status.json", "w") as f:
         f.write(
-            orjson.dumps(
+            dumps(
                 paused_status,
-                option=orjson.OPT_SORT_KEYS | orjson.OPT_INDENT_2,
-                default=_sorted_set_json,
             )
         )
 
@@ -613,12 +607,10 @@ def main(migrator_filter: str | list[str] | None = None) -> None:
     total_status.update(regular_status)
     total_status.update(longterm_status)
     total_status.update(paused_status)
-    with open("./status/total_status.json", "wb") as f:
+    with open("./status/total_status.json", "w") as f:
         f.write(
-            orjson.dumps(
+            dumps(
                 total_status,
-                option=orjson.OPT_SORT_KEYS | orjson.OPT_INDENT_2,
-                default=_sorted_set_json,
             )
         )
 
@@ -633,12 +625,10 @@ def main(migrator_filter: str | list[str] | None = None) -> None:
     else:
         closed_status = {}
 
-    with open("./status/closed_status.json", "wb") as f:
+    with open("./status/closed_status.json", "w") as f:
         f.write(
-            orjson.dumps(
+            dumps(
                 closed_status,
-                option=orjson.OPT_SORT_KEYS | orjson.OPT_INDENT_2,
-                default=_sorted_set_json,
             )
         )
 

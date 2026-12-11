@@ -13,7 +13,7 @@ dependencies:
   - click
   - conda >=26
   - conda-build >=26
-  - conda-forge-feedstock-ops >=0.21.0
+  - conda-forge-feedstock-ops >=0.22.0
   - conda-forge-metadata >=2026.9.5
   - conda-forge-pinning
   - conda-libmamba-solver
@@ -34,7 +34,6 @@ dependencies:
   - mamba >=0.23,!=2.10.0
   - msgpack-python
   - networkx >=2.8.6
-  - orjson
   - packaging
   - pip >=26.2.2
   - pixi >=0.82.1
@@ -46,6 +45,7 @@ dependencies:
   - pygithub
   - pymongo
   - pynamodb
+  - pysimdjson
   - python-dateutil
   - python-graphviz
   - rattler-build >=0.80,<0.81.0a0

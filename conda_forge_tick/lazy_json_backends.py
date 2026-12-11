@@ -26,8 +26,8 @@ from typing import (
 
 import github
 import networkx as nx
-import orjson
 import requests
+import simdjson
 
 from .executors import lock_git_operation
 from .settings import SPLIT_GITHUB_BACKEND_REPOS, settings
@@ -1034,11 +1034,12 @@ def dumps(
     default: Callable[[Any], Any] = default,
 ) -> str:
     """Return a JSON string from a Python object."""
-    return orjson.dumps(
+    return simdjson.dumps(
         obj,
-        option=orjson.OPT_SORT_KEYS | orjson.OPT_INDENT_2,
+        indent=2,
         default=default,
-    ).decode("utf-8")
+        sort_keys=True,
+    )
 
 
 def dump(
@@ -1066,7 +1067,7 @@ def _call_object_hook(
 
 def loads(s: str, object_hook: Callable[[dict], Any] = object_hook) -> dict:
     """Load a string as JSON, with appropriate object hooks."""
-    data = orjson.loads(s)
+    data = simdjson.loads(s)
     if object_hook is not None:
         data = _call_object_hook(data, object_hook)
     return data

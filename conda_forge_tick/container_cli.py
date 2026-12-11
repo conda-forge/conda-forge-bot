@@ -23,7 +23,6 @@ import traceback
 from contextlib import contextmanager, redirect_stdout
 
 import click
-import orjson
 
 existing_feedstock_node_attrs_option = click.option(
     "--existing-feedstock-node-attrs",
@@ -212,8 +211,8 @@ def _migrate_feedstock(*, feedstock_name, default_branch, attrs, input_kwargs):
             "/cf_feedstock_ops_dir",
             f"permissions-{os.path.basename(input_fs_dir)}.json",
         )
-        with open(input_permissions, "rb") as f:
-            input_permissions = orjson.loads(f.read())
+        with open(input_permissions) as f:
+            input_permissions = loads(f.read())
 
         fs_dir = os.path.join(tmpdir, os.path.basename(input_fs_dir))
         sync_dirs(input_fs_dir, fs_dir, ignore_dot_git=True, update_git=False)
