@@ -13,7 +13,7 @@ dependencies:
   - click
   - conda >=26
   - conda-build >=26
-  - conda-forge-feedstock-ops >=0.21.0
+  - conda-forge-feedstock-ops >=0.22.0
   - conda-forge-metadata >=2026.9.5
   - conda-forge-pinning
   - conda-libmamba-solver
@@ -38,6 +38,7 @@ dependencies:
   - pip >=26.2.2
   - pixi >=0.82.1
   - psutil
+  - pysimdjson
   - py-rattler>=0.28.0,<0.29.0a0
   - pydantic >=2.13
   - pydantic-extra-types
