@@ -1,4 +1,5 @@
 import base64
+import datetime
 import hashlib
 import json
 import logging
@@ -998,3 +999,28 @@ def test_lazy_json_make_lazy_json_retry_sequence():
     end = time.time()
     assert end - start < 20 * 2
     assert nitr == 20
+
+
+@pytest.mark.parametrize(
+    "in_ts,out_str",
+    [
+        (
+            datetime.datetime.fromisoformat("2025-01-11T18:47:05Z"),
+            "2025-01-11T18:47:05Z",
+        ),
+        (
+            datetime.datetime.fromisoformat("2025-01-11T18:47:05"),
+            "2025-01-11T18:47:05Z",
+        ),
+        (
+            datetime.datetime.fromisoformat("2025-01-11T18:47:05-05:00"),
+            "2025-01-11T18:47:05-05:00",
+        ),
+        (
+            datetime.datetime.fromisoformat("2026-12-07T01:58:27.450415"),
+            "2026-12-07T01:58:27.450415Z",
+        ),
+    ],
+)
+def test_lazj_json_dump_timestamp(in_ts, out_str):
+    assert dumps({"ts": in_ts}) == f'{{\n  "ts": "{out_str}"\n}}'
