@@ -1890,15 +1890,15 @@ package:
   category: main
   optional: false
 - name: idna
-  version: '3.21'
+  version: '3.22'
   manager: conda
   platform: linux-64
   dependencies:
     python: '>=3.11'
-  url: https://conda.anaconda.org/conda-forge/noarch/idna-3.21-pyh5ded981_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/idna-3.22-pyh5ded981_0.conda
   hash:
-    md5: c2d55b698425d36ce568b03a8398ced5
-    sha256: ec6a2dfb061a2a486adf44cf5d1af2dfd80459f2ad55d91c8ce1fe6957f8178f
+    md5: 9fdb75c6615e27bcc9334f8c7d929ee5
+    sha256: 5c3461e06b967cc5c10d44fd8808923e5e69bf8ba4e4c81d8a89035a60a0db05
   category: main
   optional: false
 - name: importlib-metadata
@@ -3814,7 +3814,7 @@ package:
   category: main
   optional: false
 - name: pycryptodome
-  version: 4.4.0
+  version: 4.7.0
   manager: conda
   platform: linux-64
   dependencies:
@@ -3822,10 +3822,10 @@ package:
     libgcc: '>=15'
     python: ''
     python_abi: 3.14.*
-  url: https://conda.anaconda.org/conda-forge/linux-64/pycryptodome-4.4.0-py314hfe1a184_1.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/pycryptodome-4.7.0-py314hfe1a184_0.conda
   hash:
-    md5: d2d52f89a7fab7a6c7ad642f2ca5c04d
-    sha256: 2bbc4ac4fb666a84bbd499cd3c5e88621c83c4cf4b273b5ff9007283817d4a3a
+    md5: 172e46d42ba9bf555b4f3b280b34d808
+    sha256: baeff2c2a15e70eb79206b31afc46110559f13975dd1475cb401e5b0db6e5795
   category: main
   optional: false
 - name: pydantic
@@ -3951,7 +3951,7 @@ package:
   category: main
   optional: false
 - name: pymongo
-  version: 4.20.2
+  version: 4.20.3
   manager: conda
   platform: linux-64
   dependencies:
@@ -3961,10 +3961,10 @@ package:
     libstdcxx: '>=15'
     python: ''
     python_abi: 3.14.*
-  url: https://conda.anaconda.org/conda-forge/linux-64/pymongo-4.20.2-py314h27a2112_0.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/pymongo-4.20.3-py314h27a2112_0.conda
   hash:
-    md5: d6cbc75c20a8104272b64416af113f56
-    sha256: 94346d955a17cdd540d26f7aa5f7682bb40d29f8e21c823f155c23a4bebc8a00
+    md5: 0ae6692191b6fcc8f16cf834d4ab9cb3
+    sha256: 4542851b91f6595dcbb94379c0c71465a6fe4836fddcf570d21999cc30eb6644
   category: main
   optional: false
 - name: pynacl
@@ -4408,10 +4408,10 @@ package:
     __glibc: '>=2.17,<3.0.a0'
     libgcc: '>=15'
     ncurses: '>=6.6,<7.0a0'
-  url: https://conda.anaconda.org/conda-forge/linux-64/readline-8.3-hd6e31c0_1.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/readline-8.3-h45f7bd0_2.conda
   hash:
-    md5: 69c01c781e7c8190bbdaf79e3848c5ca
-    sha256: 01b3fe073a66e321970d09e04b388708f8cbdca5cdfbfcb7c9eeb470ad10383d
+    md5: 2a6fecc9661378a6a5d79e8df9e2ed19
+    sha256: ccbf9d768e84148486f7145aafb4c2ded28c8ce507530b48df17a52a9167a9fb
   category: main
   optional: false
 - name: referencing
