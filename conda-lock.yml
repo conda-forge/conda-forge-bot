@@ -1408,15 +1408,15 @@ package:
   category: main
   optional: false
 - name: filelock
-  version: 4.5.0
+  version: 4.5.1
   manager: conda
   platform: linux-64
   dependencies:
     python: '>=3.11'
-  url: https://conda.anaconda.org/conda-forge/noarch/filelock-4.5.0-pyh5ded981_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/filelock-4.5.1-pyh5ded981_0.conda
   hash:
-    md5: 3ab6a85117097e3211c7498261d57d19
-    sha256: 382e1301640af9d4b8726a37539bc0f32379788b0892350e2e0053ef1a8bcc6f
+    md5: 8298d75058feb9142176f7a69a5dd0d6
+    sha256: 9c703526833387e3b785f3f4b5a5bf065b43dd92dbd235c71a71592b23748277
   category: main
   optional: false
 - name: fmt
@@ -2357,10 +2357,10 @@ package:
   dependencies:
     __glibc: '>=2.17,<3.0.a0'
     _openmp_mutex: '>=4.5'
-  url: https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_7.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_8.conda
   hash:
-    md5: 735629b400b70eeab21a2ba8f5b1c2ce
-    sha256: e031634c3a928f9594eba868bc46ef5230d6571a364a0c63215b06c4563bfcea
+    md5: 0301913580532546d44d35f917044f76
+    sha256: 95d27d2942f5fc6e381bfd5e3113476aa67e92a79f74c482685fb423cc114618
   category: main
   optional: false
 - name: libgcc-ng
@@ -2369,10 +2369,10 @@ package:
   platform: linux-64
   dependencies:
     libgcc: 16.2.0
-  url: https://conda.anaconda.org/conda-forge/linux-64/libgcc-ng-16.2.0-h69a702a_7.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/libgcc-ng-16.2.0-h69a702a_8.conda
   hash:
-    md5: 2005515ac9340f816fb2ac7e83afe553
-    sha256: 03b54d7008de080a17cc2174b0e4acd6d06e1c981b2eb19846f46d8f59966034
+    md5: c83489011b87d840f3879e64a98b1396
+    sha256: d45c4de71f45a5b423c642c2e3ab0aea1d60979e8c0b18c89b93fa26d69df0ea
   category: main
   optional: false
 - name: libgd
@@ -2405,10 +2405,10 @@ package:
   platform: linux-64
   dependencies:
     libgfortran5: 16.2.0
-  url: https://conda.anaconda.org/conda-forge/linux-64/libgfortran-16.2.0-h69a702a_7.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/libgfortran-16.2.0-h69a702a_8.conda
   hash:
-    md5: 3a8d285f5f22138ef826ad54cf267e73
-    sha256: 9682ae4dd11487e10b904b3cb3ab6379cad25233d45fdfdf90d54349df244494
+    md5: 57cf1f7b39cc78a32d8df6d87d925cb9
+    sha256: 9c0ced9f3957d7ca8da2990e8245ec3ef2284f52e8ee8390736f0a5a838c4617
   category: main
   optional: false
 - name: libgfortran5
@@ -2418,10 +2418,10 @@ package:
   dependencies:
     __glibc: '>=2.17,<3.0.a0'
     libgcc: '>=16.2.0'
-  url: https://conda.anaconda.org/conda-forge/linux-64/libgfortran5-16.2.0-h6b99dfc_7.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/libgfortran5-16.2.0-h6b99dfc_8.conda
   hash:
-    md5: 7719ed7be38ad8c492c4bd5cc2bce0c4
-    sha256: 04dbab12c925b92977bb835dd2f5eda413607afa79f95a554e5a04b07a380322
+    md5: eefc399d747824569d876b1636e9a49f
+    sha256: e9a8cc72a0e8db37333c02db10a883b050d92e02b008b2902c1dcca2276048c1
   category: main
   optional: false
 - name: libgit2
@@ -2534,10 +2534,10 @@ package:
   platform: linux-64
   dependencies:
     __glibc: '>=2.17,<3.0.a0'
-  url: https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_7.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_8.conda
   hash:
-    md5: d904c7ddd95e026254b4b80808ee9e12
-    sha256: 92a0bb350c7be6a4eedcb4e111c60aefd176018e6b1c009a6e025dbe9bbcd758
+    md5: 67bdb8e76d3bec81156cb2c710969894
+    sha256: 66aa3729152f1bad108959d3000dd2bdb21115cf0a126a74c8b063acc8af5edd
   category: main
   optional: false
 - name: libharfbuzz
@@ -2982,10 +2982,10 @@ package:
   dependencies:
     __glibc: '>=2.17,<3.0.a0'
     libgcc: 16.2.0
-  url: https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-16.2.0-h934c35e_7.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-16.2.0-h934c35e_8.conda
   hash:
-    md5: 9b6707e0caca917fa6ea9ee473f37a5d
-    sha256: fa7018298629fc429971fffd6ecba3d27a7b02e4e890d6a93ea01ffebe8cb745
+    md5: bff637e9c25b6ebc1e67bbe5eddc8ef1
+    sha256: c5b1574a8f1a09ef5bd949726861969e096cd6196e28bb423776156c4dc2a399
   category: main
   optional: false
 - name: libtiff
@@ -4065,17 +4065,17 @@ package:
   category: main
   optional: false
 - name: pytest-env
-  version: 1.10.0
+  version: 1.10.1
   manager: conda
   platform: linux-64
   dependencies:
     pytest: '>=9.1.1'
     python: '>=3.11'
     python-dotenv: '>=1.2.4'
-  url: https://conda.anaconda.org/conda-forge/noarch/pytest-env-1.10.0-pyhd8ed1ab_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/pytest-env-1.10.1-pyhd8ed1ab_0.conda
   hash:
-    md5: 2506c89614c614a08ce348c108666852
-    sha256: bcbc3b6756812f3e3b293f736d1ab4f60ac99670a77b85ea2ffc2bd7b7433e30
+    md5: 7c0223b9c263cf0d1c4d70d93d4564f7
+    sha256: 1a1e63c08020aa626946c60cad27416f0553a61f1e2aaf3f9d785e32e3923790
   category: main
   optional: false
 - name: pytest-retry
@@ -5152,7 +5152,7 @@ package:
   category: main
   optional: false
 - name: virtualenv
-  version: 21.17.3
+  version: 21.17.4
   manager: conda
   platform: linux-64
   dependencies:
@@ -5162,10 +5162,10 @@ package:
     platformdirs: '>=4.4,<5'
     python: '>=3.11'
     python-discovery: '>=1.6.1'
-  url: https://conda.anaconda.org/conda-forge/noarch/virtualenv-21.17.3-pyh5ded981_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/virtualenv-21.17.4-pyh5ded981_0.conda
   hash:
-    md5: 2c16542278a3d96ebf189014516b10c1
-    sha256: de48c721534c92dcbada3929ba53a0b214ccf18058102ba11b64f842e9197f6d
+    md5: c24f0ccbbe90172ba4204d575072b66e
+    sha256: ee280e751b45903b0462b0a96c93182c6fc252d5b9553a33b2d9f23b371124dd
   category: main
   optional: false
 - name: vsts-python-api
