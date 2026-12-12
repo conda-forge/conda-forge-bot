@@ -318,6 +318,8 @@ def populate_feedstock_attributes(
     ValueError
         If both `meta_yaml` and `recipe_yaml` are provided.
         If neither `meta_yaml` nor `recipe_yaml` are provided.
+    RuntimeError
+        If a variant of the recipe does not render.
     """
     from conda_forge_tick.chaindb import ChainDB, _convert_to_dict
 
@@ -373,6 +375,7 @@ def populate_feedstock_attributes(
         )
 
     # these might get set below
+    cbc_path = None
     saved_cbc_key = None
     saved_cbc_value = None
     version_independent = None
@@ -511,12 +514,8 @@ def populate_feedstock_attributes(
                     "recipe_yaml generic parsing not implemented yet! Ensure the feedstock has .ci_support files."
                 )
     except Exception as e:
-        import traceback
-
-        trb = traceback.format_exc()
-        node_attrs["parsing_error"] = sanitize_string(
-            f"feedstock parsing error: cannot rendering recipe: {e}\n{trb}"
-        )
+        if cbc_path is not None:
+            raise RuntimeError(f"cannot render recipe for {cbc_path.name}: {e}") from e
         raise
 
     logger.debug("platforms: %s", plat_archs)

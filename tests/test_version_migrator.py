@@ -337,3 +337,13 @@ def test_version_rand_frac(tmp_path, caplog):
         tmp_path=tmp_path,
     )
     assert "random_fraction_to_keep: 0.1" in caplog.text
+
+
+def test_filter_skips_never_parsed_node():
+    # a feedstock whose first parse failed has none of its recipe in its attrs,
+    # which the version migrator would otherwise try to read
+    attrs = {
+        "parsing_error": "feedstock parsing error",
+        "version_pr_info": {"new_version": "1.0"},
+    }
+    assert VERSION.filter_not_in_migration(attrs)
