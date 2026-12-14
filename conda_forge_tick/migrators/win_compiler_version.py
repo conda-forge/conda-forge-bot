@@ -47,7 +47,7 @@ _DEFAULT_VS_YEAR = "2022"
 
 
 @lru_cache(maxsize=None)
-def _namespace(platform: str, arch: str) -> dict[str, Any]:
+def _selector_namespace(platform: str, arch: str) -> dict[str, Any]:
     from conda_build.config import Config
     from conda_build.metadata import get_selectors
 
@@ -60,7 +60,9 @@ def _selected(selector: str, platform: str, arch: str) -> bool:
     try:
         # like conda-build, unknown names (e.g. other variant keys) count as False
         return bool(
-            eval_selector(selector, _namespace(platform, arch), variants_in_place=False)
+            eval_selector(
+                selector, _selector_namespace(platform, arch), variants_in_place=False
+            )
         )
     except Exception:
         return False
@@ -79,7 +81,7 @@ def _applies_to_win(selector: str | None) -> bool:
 
 
 @lru_cache(maxsize=1)
-def _global_pinning() -> dict[str, Any]:
+def _global_pinning_win_64() -> dict[str, Any]:
     """Load the global pinning installed with the bot, with Windows selectors applied."""
     from conda_build.config import Config
     from conda_build.variants import parse_config_file
@@ -120,7 +122,7 @@ def _with_comment(text: str, selector: str, column: int | None) -> str:
     return f"{text}{' ' * pad}# [{selector}]\n"
 
 
-def _migrate_cbc(text: str) -> str:
+def _migrate_win_compilers(text: str) -> str:
     lines = text.splitlines(keepends=True)
     missing_final_newline = bool(lines) and not lines[-1].endswith("\n")
     if missing_final_newline:
@@ -189,7 +191,7 @@ def _migrate_cbc(text: str) -> str:
                     new_versions.append((vs.group("year"), selector, column))
                 elif value == "clang-cl":
                     clang = "clangxx" if key == "cxx_compiler" else "clang"
-                    if clang_version := _global_pinning().get(
+                    if clang_version := _global_pinning_win_64().get(
                         f"{clang}_compiler_version"
                     ):
                         new_versions.append((str(clang_version[0]), selector, column))
@@ -260,7 +262,7 @@ class WinCompilerVersionMigrator(MiniMigrator):
             return
         with open(fname) as fp:
             text = fp.read()
-        new_text = _migrate_cbc(text)
+        new_text = _migrate_win_compilers(text)
         if new_text != text:
             with open(fname, "w") as fp:
                 fp.write(new_text)

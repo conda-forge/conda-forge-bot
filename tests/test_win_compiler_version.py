@@ -3,7 +3,7 @@ import textwrap
 import pytest
 
 from conda_forge_tick.migrators import WinCompilerVersionMigrator
-from conda_forge_tick.migrators.win_compiler_version import _migrate_cbc
+from conda_forge_tick.migrators.win_compiler_version import _migrate_win_compilers
 
 PINNING = {"clang_compiler_version": ["22"], "clangxx_compiler_version": ["22"]}
 
@@ -11,7 +11,7 @@ PINNING = {"clang_compiler_version": ["22"], "clangxx_compiler_version": ["22"]}
 @pytest.fixture(autouse=True)
 def global_pinning(monkeypatch):
     monkeypatch.setattr(
-        "conda_forge_tick.migrators.win_compiler_version._global_pinning",
+        "conda_forge_tick.migrators.win_compiler_version._global_pinning_win_64",
         lambda: PINNING,
     )
 
@@ -142,12 +142,12 @@ def global_pinning(monkeypatch):
     ],
 )
 def test_win_compiler_version_rewrites(before, after):
-    assert _migrate_cbc(textwrap.dedent(before)) == textwrap.dedent(after)
+    assert _migrate_win_compilers(textwrap.dedent(before)) == textwrap.dedent(after)
 
 
 def test_win_compiler_version_keeps_missing_final_newline():
     before = "c_compiler:\n  - gcc     # [linux]\n  - vs2022  # [win]"
-    assert _migrate_cbc(before) == "c_compiler:\n  - gcc     # [linux]"
+    assert _migrate_win_compilers(before) == "c_compiler:\n  - gcc     # [linux]"
 
 
 @pytest.mark.parametrize(
@@ -225,12 +225,12 @@ def test_win_compiler_version_keeps_missing_final_newline():
 )
 def test_win_compiler_version_leaves_alone(cbc):
     cbc = textwrap.dedent(cbc)
-    assert _migrate_cbc(cbc) == cbc
+    assert _migrate_win_compilers(cbc) == cbc
 
 
 def test_win_compiler_version_clang_cl_without_pinning(monkeypatch):
     monkeypatch.setattr(
-        "conda_forge_tick.migrators.win_compiler_version._global_pinning",
+        "conda_forge_tick.migrators.win_compiler_version._global_pinning_win_64",
         lambda: {},
     )
     cbc = textwrap.dedent(
@@ -239,7 +239,7 @@ def test_win_compiler_version_clang_cl_without_pinning(monkeypatch):
           - clang-cl   # [win]
         """
     )
-    assert _migrate_cbc(cbc) == cbc
+    assert _migrate_win_compilers(cbc) == cbc
 
 
 def test_win_compiler_version_migrate(tmp_path):
