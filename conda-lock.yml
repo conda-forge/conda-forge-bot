@@ -982,16 +982,15 @@ package:
   category: main
   optional: false
 - name: conda-self
-  version: 0.3.0
+  version: 0.4.0
   manager: conda
   platform: linux-64
   dependencies:
-    conda: '>=26.1.1'
     python: '>=3.11'
-  url: https://conda.anaconda.org/conda-forge/noarch/conda-self-0.3.0-pyhd8ed1ab_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/conda-self-0.4.0-pyhd8ed1ab_0.conda
   hash:
-    md5: f041b3104d0b01d187d72b1a71af79d3
-    sha256: ba6e0a634471934a5d2e4ef264c0ff012c8be9c4d0e9dafb5ad7abdf57fa199a
+    md5: 5dc459b5ad91a226c766860a66464ea2
+    sha256: 1fa09af4f2590d54e29407c30d4ff99f0931ed465e9ea57a2e4c0022a2a11fb2
   category: main
   optional: false
 - name: conda-smithy
@@ -1057,10 +1056,10 @@ package:
     libgcc: '>=15'
     python: ''
     python_abi: 3.14.*
-  url: https://conda.anaconda.org/conda-forge/linux-64/coverage-7.18.0-py314h93e9acf_0.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/coverage-7.18.0-py314h93e9acf_1.conda
   hash:
-    md5: dd416ef3537b29e0db6b6c24cde555cd
-    sha256: ca29a9792b054c52541e3e40f5dea3681e2b5e7720da92b1866005e0a8d0bc99
+    md5: 988ce474d4047eff2dc49df40e64ef98
+    sha256: 854f41df77d6da1d04e85ce36d2a611a5e0f263c9d56d7ec85a9ba98c41317b1
   category: main
   optional: false
 - name: cpp-expected
@@ -1326,35 +1325,35 @@ package:
   platform: linux-64
   dependencies:
     __glibc: '>=2.17,<3.0.a0'
-    libdrm: '>=2.4.125,<2.5.0a0'
-    libegl: '>=1.7.0,<2.0a0'
+    libdrm: '>=2.4.134,<2.5.0a0'
+    libegl: '>=1.7.1,<2.0a0'
     libegl-devel: ''
-    libgcc: '>=14'
-    libgl: '>=1.7.0,<2.0a0'
+    libgcc: '>=15'
+    libgl: '>=1.7.1,<2.0a0'
     libgl-devel: ''
-    libglx: '>=1.7.0,<2.0a0'
+    libglx: '>=1.7.1,<2.0a0'
     libglx-devel: ''
-    xorg-libx11: '>=1.8.12,<2.0a0'
+    xorg-libx11: '>=1.8.14,<2.0a0'
     xorg-libxdamage: '>=1.1.6,<2.0a0'
-    xorg-libxext: '>=1.3.6,<2.0a0'
-    xorg-libxfixes: '>=6.0.1,<7.0a0'
-    xorg-libxxf86vm: '>=1.1.6,<2.0a0'
-  url: https://conda.anaconda.org/conda-forge/linux-64/epoxy-1.5.10-hb03c661_2.conda
+    xorg-libxext: '>=1.3.7,<2.0a0'
+    xorg-libxfixes: '>=6.0.2,<7.0a0'
+    xorg-libxxf86vm: '>=1.1.7,<2.0a0'
+  url: https://conda.anaconda.org/conda-forge/linux-64/epoxy-1.5.10-h7cc23a3_3.conda
   hash:
-    md5: 057083b06ccf1c2778344b6dabace38b
-    sha256: a5b51e491fec22bcc1765f5b2c8fff8a97428e9a5a7ee6730095fb9d091b0747
+    md5: 273636db54a728168488f915ae85e683
+    sha256: 7e490d7a18812b23108d9dcc6083b8dd6cdab18702448a4f0c0baa5bc471a835
   category: main
   optional: false
 - name: evalidate
-  version: 2.1.9
+  version: 2.2.0
   manager: conda
   platform: linux-64
   dependencies:
     python: '>=3.11'
-  url: https://conda.anaconda.org/conda-forge/noarch/evalidate-2.1.9-pyh5ded981_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/evalidate-2.2.0-pyh5ded981_0.conda
   hash:
-    md5: 292fd9cecf972db4ff11e0f5ca8ee967
-    sha256: d06ed763eec500616089dfb9e2d11cd650971b492776ae6600244461c5ab85d3
+    md5: b24d1b27e6418b6d8c8b7a88304332a1
+    sha256: 7940d60ab223c0f5b1ad8f8a23a7df00c327ae045f3f21187eca5b991e505ecb
   category: main
   optional: false
 - name: exceptiongroup
@@ -1549,15 +1548,15 @@ package:
   category: main
   optional: false
 - name: frozendict
-  version: 2.5.0
+  version: 2.5.1
   manager: conda
   platform: linux-64
   dependencies:
     python: '>=3.11'
-  url: https://conda.anaconda.org/conda-forge/noarch/frozendict-2.5.0-pyhb5810a6_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/frozendict-2.5.1-pyhb5810a6_0.conda
   hash:
-    md5: fc0cbbf1c37e7641fb0b2fc6da62cb9d
-    sha256: dfe16188d0d54c1f0ea36131a08d771e043d07eb06b73b59a80b048ddf1c642e
+    md5: acf5a537d02fd10feb83c5170d59f39c
+    sha256: 6099c7256ed8ab184a375f8331edea7335606377084a8828969f0980b5d58ee8
   category: main
   optional: false
 - name: fsspec
