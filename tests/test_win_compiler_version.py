@@ -1,3 +1,5 @@
+import textwrap
+
 import pytest
 
 from conda_forge_tick.migrators import WinCompilerVersionMigrator
@@ -18,98 +20,171 @@ def global_pinning(monkeypatch):
     "before, after",
     [
         pytest.param(
-            "cxx_compiler:         # [win]\n  - clang-cl          # [win]\n",
-            "cxx_compiler:         # [win]\n"
-            "  - clang-cl          # [win]\n"
-            "cxx_compiler_version: # [win]\n"
-            "  - 22                # [win]\n",
+            """\
+            cxx_compiler:         # [win]
+              - clang-cl          # [win]
+            """,
+            """\
+            cxx_compiler:         # [win]
+              - clang-cl          # [win]
+            cxx_compiler_version: # [win]
+              - 22                # [win]
+            """,
             id="clang-cl",
         ),
         pytest.param(
-            "c_compiler:    # [win]\n"
-            "  - vs2019     # [win]\n"
-            "cxx_compiler:  # [win]\n"
-            "  - vs2019     # [win]\n",
-            "c_compiler:    # [win]\n"
-            "  - vs         # [win]\n"
-            "c_compiler_version: # [win]\n"
-            "  - 2019       # [win]\n"
-            "cxx_compiler:  # [win]\n"
-            "  - vs         # [win]\n"
-            "cxx_compiler_version: # [win]\n"
-            "  - 2019       # [win]\n",
+            """\
+            c_compiler:    # [win]
+              - vs2019     # [win]
+            cxx_compiler:  # [win]
+              - vs2019     # [win]
+            """,
+            """\
+            c_compiler:    # [win]
+              - vs         # [win]
+            c_compiler_version: # [win]
+              - 2019       # [win]
+            cxx_compiler:  # [win]
+              - vs         # [win]
+            cxx_compiler_version: # [win]
+              - 2019       # [win]
+            """,
             id="vs2019",
         ),
         pytest.param(
-            "c_compiler:                # [win]\n"
-            "  - vs2022                 # [win]\n"
-            "cxx_compiler:              # [win]\n"
-            "  - vs2022                 # [win]\n"
-            "python_min:\n"
-            "  - '3.10'\n",
-            "python_min:\n  - '3.10'\n",
+            """\
+            c_compiler:                # [win]
+              - vs2022                 # [win]
+            cxx_compiler:              # [win]
+              - vs2022                 # [win]
+            python_min:
+              - '3.10'
+            """,
+            """\
+            python_min:
+              - '3.10'
+            """,
             id="vs2022-removed",
         ),
         pytest.param(
-            "c_compiler:\n"
-            "  - clang       # [unix]\n"
-            "  - vs2019      # [win]\n"
-            "c_compiler_version:\n"
-            "  - 18          # [unix]\n",
-            "c_compiler:\n"
-            "  - clang       # [unix]\n"
-            "  - vs          # [win]\n"
-            "c_compiler_version:\n"
-            "  - 18          # [unix]\n"
-            "  - 2019        # [win]\n",
+            """\
+            c_compiler:
+              - clang       # [unix]
+              - vs2019      # [win]
+            c_compiler_version:
+              - 18          # [unix]
+            """,
+            """\
+            c_compiler:
+              - clang       # [unix]
+              - vs          # [win]
+            c_compiler_version:
+              - 18          # [unix]
+              - 2019        # [win]
+            """,
             id="append-to-existing-version",
         ),
         pytest.param(
-            "c_compiler:            # [win]\n"
-            "  - vs2019             # [win]\n"
-            "c_compiler_version:    # [osx]\n"
-            "  - 18                 # [osx]\n",
-            "c_compiler:            # [win]\n"
-            "  - vs                 # [win]\n"
-            "c_compiler_version:    # [win]\n"
-            "  - 2019               # [win]\n"
-            "c_compiler_version:    # [osx]\n"
-            "  - 18                 # [osx]\n",
+            """\
+            c_compiler:            # [win]
+              - vs2019             # [win]
+            c_compiler_version:    # [osx]
+              - 18                 # [osx]
+            """,
+            """\
+            c_compiler:            # [win]
+              - vs                 # [win]
+            c_compiler_version:    # [win]
+              - 2019               # [win]
+            c_compiler_version:    # [osx]
+              - 18                 # [osx]
+            """,
             id="version-only-for-osx",
         ),
         pytest.param(
-            "c_compiler:\n  - gcc   # [linux]\n  - vs2022  # [win]",
-            "c_compiler:\n  - gcc   # [linux]",
-            id="vs2022-keep-other-platforms-and-missing-newline",
+            """\
+            c_compiler:
+              - gcc     # [linux]
+              - vs2022  # [win]
+            """,
+            """\
+            c_compiler:
+              - gcc     # [linux]
+            """,
+            id="vs2022-keep-other-platforms",
         ),
     ],
 )
 def test_win_compiler_version_rewrites(before, after):
-    assert _migrate_cbc(before) == after
+    assert _migrate_cbc(textwrap.dedent(before)) == textwrap.dedent(after)
+
+
+def test_win_compiler_version_keeps_missing_final_newline():
+    before = "c_compiler:\n  - gcc     # [linux]\n  - vs2022  # [win]"
+    assert _migrate_cbc(before) == "c_compiler:\n  - gcc     # [linux]"
 
 
 @pytest.mark.parametrize(
     "cbc",
     [
-        # version already set for Windows
-        "cxx_compiler:  # [win]\n  - clang-cl  # [win]\n"
-        "cxx_compiler_version:  # [win]\n  - 19  # [win]\n",
-        # plain vs is the global default
-        "c_compiler:  # [win]\n  - vs  # [win]\n",
-        # other compilers on Windows are not ours to fix
-        "c_compiler:  # [win]\n  - gcc  # [win]\n",
-        # `arm64` also matches osx-arm64
-        "c_compiler:\n  - vs2022  # [arm64]\n",
-        # no selector at all
-        "c_compiler:\n  - vs2019\n",
-        # compiler versions are zipped locally
-        "c_compiler:  # [win]\n  - vs2019  # [win]\n"
-        "zip_keys:\n  - - c_compiler_version\n    - cuda_compiler_version\n",
-        # nothing to do
-        "python_min:\n  - '3.10'\n",
+        pytest.param(
+            """\
+            cxx_compiler:          # [win]
+              - clang-cl           # [win]
+            cxx_compiler_version:  # [win]
+              - 19                 # [win]
+            """,
+            id="version-already-set",
+        ),
+        pytest.param(
+            """\
+            c_compiler:  # [win]
+              - vs       # [win]
+            """,
+            id="plain-vs-is-the-default",
+        ),
+        pytest.param(
+            """\
+            c_compiler:  # [win]
+              - gcc      # [win]
+            """,
+            id="other-compiler",
+        ),
+        pytest.param(
+            """\
+            c_compiler:
+              - vs2022  # [arm64]
+            """,
+            id="arm64-also-matches-osx",
+        ),
+        pytest.param(
+            """\
+            c_compiler:
+              - vs2019
+            """,
+            id="no-selector",
+        ),
+        pytest.param(
+            """\
+            c_compiler:  # [win]
+              - vs2019   # [win]
+            zip_keys:
+              - - c_compiler_version
+                - cuda_compiler_version
+            """,
+            id="compiler-in-zip-keys",
+        ),
+        pytest.param(
+            """\
+            python_min:
+              - '3.10'
+            """,
+            id="nothing-to-do",
+        ),
     ],
 )
 def test_win_compiler_version_leaves_alone(cbc):
+    cbc = textwrap.dedent(cbc)
     assert _migrate_cbc(cbc) == cbc
 
 
@@ -118,7 +193,12 @@ def test_win_compiler_version_clang_cl_without_pinning(monkeypatch):
         "conda_forge_tick.migrators.win_compiler_version._global_pinning",
         lambda: {},
     )
-    cbc = "cxx_compiler:  # [win]\n  - clang-cl  # [win]\n"
+    cbc = textwrap.dedent(
+        """\
+        cxx_compiler:  # [win]
+          - clang-cl   # [win]
+        """
+    )
     assert _migrate_cbc(cbc) == cbc
 
 
@@ -126,15 +206,24 @@ def test_win_compiler_version_migrate(tmp_path):
     recipe_dir = tmp_path / "recipe"
     recipe_dir.mkdir()
     cbc = recipe_dir / "conda_build_config.yaml"
-    cbc.write_text("cxx_compiler:  # [win]\n  - clang-cl  # [win]\n")
+    cbc.write_text(
+        textwrap.dedent(
+            """\
+            cxx_compiler:  # [win]
+              - clang-cl   # [win]
+            """
+        )
+    )
 
     WinCompilerVersionMigrator().migrate(str(recipe_dir), {})
 
-    assert cbc.read_text() == (
-        "cxx_compiler:  # [win]\n"
-        "  - clang-cl  # [win]\n"
-        "cxx_compiler_version: # [win]\n"
-        "  - 22        # [win]\n"
+    assert cbc.read_text() == textwrap.dedent(
+        """\
+        cxx_compiler:  # [win]
+          - clang-cl   # [win]
+        cxx_compiler_version: # [win]
+          - 22         # [win]
+        """
     )
 
 
