@@ -4064,17 +4064,17 @@ package:
   category: main
   optional: false
 - name: pytest-env
-  version: 1.10.2
+  version: 1.11.0
   manager: conda
   platform: linux-64
   dependencies:
     pytest: '>=9.1.1'
     python: '>=3.11'
     python-dotenv: '>=1.2.4'
-  url: https://conda.anaconda.org/conda-forge/noarch/pytest-env-1.10.2-pyhd8ed1ab_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/pytest-env-1.11.0-pyhd8ed1ab_0.conda
   hash:
-    md5: 57cc315b0c1fa115cfaf616f84820fdd
-    sha256: 4a7ad8d138bc4648b38e976d1eb8c7f2041c0f2a79a31a7f573ef767c4663684
+    md5: d8d12b7aed768da525278577af02f5c8
+    sha256: b6c7d266a5d805a4ff638ba0d997cfc4165743533fecae0164de130094d8a237
   category: main
   optional: false
 - name: pytest-retry
