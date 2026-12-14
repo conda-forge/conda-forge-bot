@@ -44,7 +44,16 @@ VERY_FLAKY_TEST = "This test case is more flaky than usual."
         ("docker-py", "6.0.1", None),
         ("allennlp", "2.10.1", None),
         ("dbt", "1.2.0", None),
-        ("jinja2expr", "1.1.1", None),
+        (
+            "jinja2expr",
+            "1.1.1",
+            [
+                # GitHub's archive for this tag alternates between two hashes
+                {
+                    "222b79892c74f0ebc53e719ceebce822b7125bb5015ead4bbe813ce1174d01b2": "bd296ae1a763c3971a2064e95eca4e8f391e7600e844c4ea143e80a54648f677",
+                }
+            ],
+        ),
         ("weird", "1.6.0", None),
         ("compress", "0.9", None),
         ("onesrc", "2.4.1", None),
