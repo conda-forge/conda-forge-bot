@@ -113,6 +113,32 @@ def global_pinning(monkeypatch):
             """,
             id="vs2022-keep-other-platforms",
         ),
+        pytest.param(
+            """\
+            c_compiler:    # [not unix]
+              - vs2019     # [not unix]
+            """,
+            """\
+            c_compiler:    # [not unix]
+              - vs         # [not unix]
+            c_compiler_version: # [not unix]
+              - 2019       # [not unix]
+            """,
+            id="negated-selector",
+        ),
+        pytest.param(
+            """\
+            cxx_compiler:  # [win and not arm64]
+              - clang-cl   # [win and not arm64]
+            """,
+            """\
+            cxx_compiler:  # [win and not arm64]
+              - clang-cl   # [win and not arm64]
+            cxx_compiler_version: # [win and not arm64]
+              - 22         # [win and not arm64]
+            """,
+            id="combined-selector",
+        ),
     ],
 )
 def test_win_compiler_version_rewrites(before, after):
@@ -156,6 +182,20 @@ def test_win_compiler_version_keeps_missing_final_newline():
               - vs2022  # [arm64]
             """,
             id="arm64-also-matches-osx",
+        ),
+        pytest.param(
+            """\
+            c_compiler:  # [not linux]
+              - vs2019   # [not linux]
+            """,
+            id="negated-selector-also-matches-osx",
+        ),
+        pytest.param(
+            """\
+            c_compiler:
+              - vs2022  # [win64 or arm64]
+            """,
+            id="combined-selector-also-matches-osx",
         ),
         pytest.param(
             """\
