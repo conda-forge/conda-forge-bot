@@ -79,21 +79,15 @@ def _applies_to_win(selector: str | None) -> bool:
 
 
 @lru_cache(maxsize=1)
-def _global_clang_versions() -> dict[str, str]:
-    """Clang versions from the global pinning installed with the bot."""
+def _global_pinning() -> dict[str, Any]:
+    """Load the global pinning installed with the bot, with Windows selectors applied."""
     from conda_build.config import Config
     from conda_build.variants import parse_config_file
 
     path = os.path.join(os.environ.get("CONDA_PREFIX", ""), "conda_build_config.yaml")
     if not os.path.exists(path):
         return {}
-    pinning = parse_config_file(path, Config(host_platform="win", host_arch="64"))
-    versions = {}
-    for key, clang_key in [("c_compiler", "clang"), ("cxx_compiler", "clangxx")]:
-        value = pinning.get(f"{clang_key}_compiler_version")
-        if value:
-            versions[key] = str(value[0])
-    return versions
+    return parse_config_file(path, Config(host_platform="win", host_arch="64"))
 
 
 def _split_blocks(lines: list[str]) -> list[tuple[str, str | None, int, int]]:
@@ -126,7 +120,7 @@ def _with_comment(text: str, selector: str, column: int | None) -> str:
     return f"{text}{' ' * pad}# [{selector}]\n"
 
 
-def _migrate_cbc(text: str, clang_versions: dict[str, str]) -> str:
+def _migrate_cbc(text: str) -> str:
     lines = text.splitlines(keepends=True)
     missing_final_newline = bool(lines) and not lines[-1].endswith("\n")
     if missing_final_newline:
@@ -193,8 +187,12 @@ def _migrate_cbc(text: str, clang_versions: dict[str, str]) -> str:
                             1,
                         )
                     new_versions.append((vs.group("year"), selector, column))
-                elif value == "clang-cl" and key in clang_versions:
-                    new_versions.append((clang_versions[key], selector, column))
+                elif value == "clang-cl":
+                    clang = "clangxx" if key == "cxx_compiler" else "clang"
+                    if clang_version := _global_pinning().get(
+                        f"{clang}_compiler_version"
+                    ):
+                        new_versions.append((str(clang_version[0]), selector, column))
 
             if removed:
                 deletions.update(removed)
@@ -262,7 +260,7 @@ class WinCompilerVersionMigrator(MiniMigrator):
             return
         with open(fname) as fp:
             text = fp.read()
-        new_text = _migrate_cbc(text, _global_clang_versions())
+        new_text = _migrate_cbc(text)
         if new_text != text:
             with open(fname, "w") as fp:
                 fp.write(new_text)

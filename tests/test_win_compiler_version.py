@@ -3,7 +3,15 @@ import pytest
 from conda_forge_tick.migrators import WinCompilerVersionMigrator
 from conda_forge_tick.migrators.win_compiler_version import _migrate_cbc
 
-CLANG = {"c_compiler": "22", "cxx_compiler": "22"}
+PINNING = {"clang_compiler_version": ["22"], "clangxx_compiler_version": ["22"]}
+
+
+@pytest.fixture(autouse=True)
+def global_pinning(monkeypatch):
+    monkeypatch.setattr(
+        "conda_forge_tick.migrators.win_compiler_version._global_pinning",
+        lambda: PINNING,
+    )
 
 
 @pytest.mark.parametrize(
@@ -77,7 +85,7 @@ CLANG = {"c_compiler": "22", "cxx_compiler": "22"}
     ],
 )
 def test_win_compiler_version_rewrites(before, after):
-    assert _migrate_cbc(before, CLANG) == after
+    assert _migrate_cbc(before) == after
 
 
 @pytest.mark.parametrize(
@@ -102,19 +110,19 @@ def test_win_compiler_version_rewrites(before, after):
     ],
 )
 def test_win_compiler_version_leaves_alone(cbc):
-    assert _migrate_cbc(cbc, CLANG) == cbc
+    assert _migrate_cbc(cbc) == cbc
 
 
-def test_win_compiler_version_clang_cl_without_pinning():
-    cbc = "cxx_compiler:  # [win]\n  - clang-cl  # [win]\n"
-    assert _migrate_cbc(cbc, {}) == cbc
-
-
-def test_win_compiler_version_migrate(tmp_path, monkeypatch):
+def test_win_compiler_version_clang_cl_without_pinning(monkeypatch):
     monkeypatch.setattr(
-        "conda_forge_tick.migrators.win_compiler_version._global_clang_versions",
-        lambda: CLANG,
+        "conda_forge_tick.migrators.win_compiler_version._global_pinning",
+        lambda: {},
     )
+    cbc = "cxx_compiler:  # [win]\n  - clang-cl  # [win]\n"
+    assert _migrate_cbc(cbc) == cbc
+
+
+def test_win_compiler_version_migrate(tmp_path):
     recipe_dir = tmp_path / "recipe"
     recipe_dir.mkdir()
     cbc = recipe_dir / "conda_build_config.yaml"
