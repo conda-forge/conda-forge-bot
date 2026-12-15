@@ -202,6 +202,7 @@ class VersionFromFeed(AbstractSource, abc.ABC):
         "dev",
         "a",
         "b",
+        "m",
         "init",
         "testing",
         "test",
