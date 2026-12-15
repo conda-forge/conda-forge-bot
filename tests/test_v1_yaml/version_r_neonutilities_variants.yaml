@@ -1,0 +1,4 @@
+cran_mirror:
+- https://cloud.r-project.org
+target_platform:
+- linux-64
