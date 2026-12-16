@@ -13,7 +13,7 @@
 version: 1
 metadata:
   content_hash:
-    linux-64: 64af7638745fc93431444aa5e4ac2fd482d70f22798f4e36e4a1f3cf125fc7ef
+    linux-64: aea04594ad240b3d3558358fb96e100aec1cfadbf6a4592d4c905414d33e0367
   channels:
   - url: conda-forge
     used_env_vars: []
@@ -929,7 +929,7 @@ package:
   category: main
   optional: false
 - name: conda-pypi
-  version: 0.13.0
+  version: 26.12.0
   manager: conda
   platform: linux-64
   dependencies:
@@ -940,11 +940,11 @@ package:
     python: '>=3.11'
     python-build: ''
     python-installer: '>=1.0'
-    unearth: ''
-  url: https://conda.anaconda.org/conda-forge/noarch/conda-pypi-0.13.0-pyh5ded981_1.conda
+    unearth: '>=0.19'
+  url: https://conda.anaconda.org/conda-forge/noarch/conda-pypi-26.12.0-pyh5ded981_0.conda
   hash:
-    md5: 4c0a712cde065bac88caea93eb6aea88
-    sha256: 43351ec8257e7add2e5b852f6e44af2e8f08251cd223823f238063908438040d
+    md5: 25481d816767dbf268fad1b871363147
+    sha256: 9fb8fb947df2de9bb058c28a6bec900ecf22da5c5c23ec48198a959f575fda50
   category: main
   optional: false
 - name: conda-rattler-solver
@@ -1889,16 +1889,17 @@ package:
   category: main
   optional: false
 - name: importlib-metadata
-  version: 10.0.0
+  version: 10.2.0
   manager: conda
   platform: linux-64
   dependencies:
+    lazy-importer: '>=0.1'
     python: '>=3.11'
     zipp: '>=3.20'
-  url: https://conda.anaconda.org/conda-forge/noarch/importlib-metadata-10.0.0-pyh5ded981_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/importlib-metadata-10.2.0-pyh5ded981_0.conda
   hash:
-    md5: 8401f0ee3de84b5a549c47cf3038909b
-    sha256: 43151c94c02fa67e8105cfe64c8c27a1b260b22bae6ddbe9c33b56a9c302e459
+    md5: 77a7e23d5556d3d4c2e56e7bc19858b6
+    sha256: 4670f36095cdff467bb855d0f63380aa70ce477dee7e658c325f607f5c361aa2
   category: main
   optional: false
 - name: importlib_resources
@@ -2091,6 +2092,18 @@ package:
   hash:
     md5: 1c60d3c1eda82d42db9b68ea6225b1e0
     sha256: 371de7877c5bd7298e7aa4c541b8d401166e142de7c21baef8b631e1c53647b5
+  category: main
+  optional: false
+- name: lazy-importer
+  version: 0.1.0
+  manager: conda
+  platform: linux-64
+  dependencies:
+    python: '>=3.11'
+  url: https://conda.anaconda.org/conda-forge/noarch/lazy-importer-0.1.0-pyh5ded981_0.conda
+  hash:
+    md5: 05d6acc9def14812494e00904d79639d
+    sha256: cb9ec600b91232c3025d1660454cd923596f04a656fd8717cc9da1e0caf4053e
   category: main
   optional: false
 - name: ld_impl_linux-64
@@ -2413,7 +2426,7 @@ package:
   category: main
   optional: false
 - name: libgit2
-  version: 1.9.7
+  version: 1.9.8
   manager: conda
   platform: linux-64
   dependencies:
@@ -2422,12 +2435,12 @@ package:
     libssh2: '>=1.11.1,<2.0a0'
     libstdcxx: '>=15'
     libzlib: '>=1.3.2,<2.0a0'
-    openssl: '>=3.5.9,<4.0a0'
+    openssl: '>=3.5.10,<4.0a0'
     pcre2: '>=10.49,<10.50.0a0'
-  url: https://conda.anaconda.org/conda-forge/linux-64/libgit2-1.9.7-h07f4bfd_2.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/libgit2-1.9.8-h07f4bfd_0.conda
   hash:
-    md5: 105d80b71f42eb3116cae619d5db9e83
-    sha256: 02be8bca68ec2c1bde38b741830d9cdbddaa85aa3c25f330eafe87771575ef0c
+    md5: 8ed27429d5748740121660ac769014d0
+    sha256: 5006a48ea821b955ce9d44bdccbac9527f4577edf259247e37c75c3b5edaede1
   category: main
   optional: false
 - name: libgl
@@ -4371,7 +4384,7 @@ package:
   category: main
   optional: false
 - name: rattler-build-conda-compat
-  version: 1.4.24
+  version: 1.4.25
   manager: conda
   platform: linux-64
   dependencies:
@@ -4383,10 +4396,10 @@ package:
     ruamel.yaml: '>=0.18.6'
     tomli: ''
     typing-extensions: '>=4.12.2'
-  url: https://conda.anaconda.org/conda-forge/noarch/rattler-build-conda-compat-1.4.24-pyh5ded981_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/rattler-build-conda-compat-1.4.25-pyh5ded981_0.conda
   hash:
-    md5: fcb46af7933c60f42af6200b9c9e5a05
-    sha256: fd0578d528011a248af34ceff9f3cb08d14a819defc8a571f55640f3e8cfe8c1
+    md5: ce1b60186e6928c03400e490315aab8e
+    sha256: c8d67a72b51c662fbd05f8e543ff1ef387a0818a7fb8aa032279906cc63960f4
   category: main
   optional: false
 - name: readline
