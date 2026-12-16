@@ -200,6 +200,8 @@ def test_version_up(case, new_ver, tmp_path, caplog, atr):
         ),
         ("polars", "1.20.0"),
         ("svcore", "0.2025.40"),
+        # cran_mirror comes from the conda-forge-pinning variants, not the recipe
+        ("r_neonutilities", "4.1.1"),
     ],
 )
 def test_version_up_v1(case, new_ver, tmp_path, caplog):
