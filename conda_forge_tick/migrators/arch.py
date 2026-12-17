@@ -153,7 +153,8 @@ def _filter_stubby_and_ignored_nodes(graph, outputs_lut, ignored_packages):
             or (node in ignored_packages)
         ):
             pluck(graph, node)
-        elif all_noarch(attrs):
+        # abi3 builds are compiled per platform, so they have to stay in the graph
+        elif all_noarch(attrs, version_independent_is_noarch=False):
             _fold_noarch_node(graph, outputs_lut, node)
     # post-plucking cleanup
     graph.remove_edges_from(nx.selfloop_edges(graph))
