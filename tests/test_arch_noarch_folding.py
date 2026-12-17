@@ -1,4 +1,5 @@
 import networkx as nx
+import pytest
 
 from conda_forge_tick.migrators.arch import (
     _filter_stubby_and_ignored_nodes,
@@ -147,3 +148,64 @@ def test_fold_noarch_node_single_output_only_forwards_run_deps():
     assert gx.has_edge("python", "conda")
     # poetry only builds archspec, conda shouldn't depend on it
     assert not gx.has_edge("poetry", "conda")
+
+
+def _compiled_payload(build):
+    return {
+        "meta_yaml": {"build": build},
+        "outputs_names": {"hf-xet"},
+        "requirements": {"host": {"python"}, "run": {"python"}},
+    }
+
+
+@pytest.mark.parametrize(
+    "build, kept",
+    [
+        # abi3 builds are independent of the python version, but still compiled
+        # per platform, so a new architecture needs them
+        ({"python": {"version_independent": True}}, True),
+        ({"python_version_independent": True}, True),
+        ({"noarch": "python"}, False),
+    ],
+)
+def test_filter_stubby_and_ignored_nodes_keeps_abi3(build, kept):
+    # hf-xet (abi3) -> huggingface_hub (noarch) -> consumer (compiled)
+    gx = nx.DiGraph()
+    gx.add_node("python", payload={"meta_yaml": {}, "outputs_names": {"python"}})
+    gx.add_node("hf-xet", payload=_compiled_payload(build))
+    gx.add_node(
+        "huggingface_hub",
+        payload={
+            "meta_yaml": {
+                "package": {"name": "huggingface_hub"},
+                "build": {"noarch": "python"},
+                "requirements": {"run": ["python", "hf-xet"]},
+            },
+            "outputs_names": {"huggingface_hub"},
+            "requirements": {"run": {"python", "hf-xet"}},
+        },
+    )
+    gx.add_node(
+        "consumer",
+        payload={
+            "meta_yaml": {},
+            "outputs_names": {"consumer"},
+            "requirements": {"run": {"python", "huggingface_hub"}},
+        },
+    )
+    gx.add_edges_from(
+        [
+            ("python", "hf-xet"),
+            ("python", "huggingface_hub"),
+            ("hf-xet", "huggingface_hub"),
+            ("python", "consumer"),
+            ("huggingface_hub", "consumer"),
+        ]
+    )
+    outputs_lut = {node: {node} for node in gx.nodes}
+
+    _filter_stubby_and_ignored_nodes(gx, outputs_lut, ignored_packages=set())
+
+    assert "huggingface_hub" not in gx
+    assert ("hf-xet" in gx) is kept
+    assert gx.has_edge("hf-xet", "consumer") is kept
