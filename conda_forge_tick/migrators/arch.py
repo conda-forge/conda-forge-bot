@@ -694,9 +694,15 @@ class LinuxRISCV64(_CrossCompileRebuild):
         "intel-compiler-repack",
         "intel_repack",
     }
-    # CUDA is not available on riscv64; these only enter the graph through the
-    # linux_64 requirements of feedstocks that also have CUDA variants
     nodes_to_prune_incl_ancestors = {
+        # Not needed on riscv64; these only enter the graph through x86_64-only
+        # selectors in linux_64 requirements, or through optional JAX extras
+        "jaxlib",  # mujoco-mjx (noarch, linux_64 only) and gymnasium-jax
+        "libvpl",  # ffmpeg `libvpl  # [linux64]` -> intel-media-driver, intel-gmmlib
+        "tensorstore",  # orbax/flax via gymnasium-jax
+        "xbyak",  # openvino `xbyak  # [x86_64]`
+        # CUDA is not available on riscv64; these only enter the graph through the
+        # linux_64 requirements of feedstocks that also have CUDA variants
         "cuda-cudart",
         "cuda-cuobjdump",
         "cuda-cupti",
