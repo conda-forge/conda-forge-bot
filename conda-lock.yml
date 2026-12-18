@@ -750,14 +750,14 @@ package:
   category: main
   optional: false
 - name: conda-forge-pinning
-  version: 2026.12.18.09.34.34
+  version: 2026.12.18.15.22.40
   manager: conda
   platform: linux-64
   dependencies: {}
-  url: https://conda.anaconda.org/conda-forge/noarch/conda-forge-pinning-2026.12.18.09.34.34-hd8ed1ab_1.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/conda-forge-pinning-2026.12.18.15.22.40-hd8ed1ab_1.conda
   hash:
-    md5: 62b5868575085789e1fc8a224eab10dc
-    sha256: fdd0c1469c142b33e7022002be768db75d0ea83b4aa0072ada642e91d1942c0b
+    md5: 990407ea24b624ff9c4afea2e8964cb6
+    sha256: 435bccd9018effe5f1dfcb121622b0852ac7613d87f3b2486056a785c5b38474
   category: main
   optional: false
 - name: conda-index
@@ -1525,8 +1525,8 @@ package:
   manager: conda
   platform: linux-64
   dependencies:
-    libfreetype: ==2.15.0
-    libfreetype6: ==2.15.0
+    libfreetype: 2.15.0
+    libfreetype6: 2.15.0
   url: https://conda.anaconda.org/conda-forge/linux-64/freetype-2.15.0-h83a4d98_1.conda
   hash:
     md5: 3a4270639906e2b3f2c8bd90991d8a48
@@ -1659,7 +1659,7 @@ package:
     __glibc: '>=2.17,<3.0.a0'
     libffi: ''
     libgcc: '>=15'
-    libglib: ==2.90.2
+    libglib: 2.90.2
   url: https://conda.anaconda.org/conda-forge/linux-64/glib-tools-2.90.2-hd6da7f6_0.conda
   hash:
     md5: 36d6808d6f37dc7c4d9e09adf3f64811
@@ -1838,7 +1838,7 @@ package:
   platform: linux-64
   dependencies:
     anyio: ''
-    httpcore2: ==2.12.0
+    httpcore2: 2.12.0
     idna: '>=3.18'
     python: '>=3.10'
     truststore: '>=0.10'
@@ -2720,8 +2720,8 @@ package:
     __glibc: '>=2.17,<3.0.a0'
     fmt: '>=12.1.0,<12.2.0a0'
     libgcc: '>=15'
-    libmamba: ==2.9.0,>=2.9.0,<2.10.0a0
-    libmamba-spdlog: ==2.9.0
+    libmamba: 2.9.0,>=2.9.0,<2.10.0a0
+    libmamba-spdlog: 2.9.0
     libstdcxx: '>=15'
     nlohmann_json-abi: 3.12.0
     openssl: '>=3.5.9,<4.0a0'
@@ -2835,7 +2835,7 @@ package:
     libglib: '>=2.90.2,<3.0a0'
     libharfbuzz: '>=15.2.0'
     libharfbuzz-devel: ''
-    libpango: ==1.58.3
+    libpango: 1.58.3
   url: https://conda.anaconda.org/conda-forge/linux-64/libpango-devel-1.58.3-h0fe65e7_1.conda
   hash:
     md5: 709e67c2ed6156f565d03f372cad5665
@@ -3215,7 +3215,7 @@ package:
   platform: linux-64
   dependencies:
     __glibc: '>=2.17,<3.0.a0'
-    libmamba: ==2.9.0,>=2.9.0,<2.10.0a0
+    libmamba: 2.9.0,>=2.9.0,<2.10.0a0
     reproc: '>=14.2.8.post0,<14.3.0a0'
     reproc-cpp: '>=14.2.8.post0,<14.3.0a0'
     zstd: '>=1.5.7,<1.6.0a0'
@@ -3498,7 +3498,7 @@ package:
   manager: conda
   platform: linux-64
   dependencies:
-    libpango-devel: ==1.58.3
+    libpango-devel: 1.58.3
   url: https://conda.anaconda.org/conda-forge/linux-64/pango-1.58.3-h486456e_1.conda
   hash:
     md5: 939b49c8f345b74992c0e053f1b4a7cd
@@ -3731,7 +3731,7 @@ package:
     __glibc: '>=2.17,<3.0.a0'
     fmt: '>=12.1.0,<12.2.0a0'
     libgcc: '>=15'
-    liblief: ==1.0.0,>=1.0.0,<1.1.0a0
+    liblief: 1.0.0,>=1.0.0,<1.1.0a0
     libstdcxx: '>=15'
     python: ''
     python_abi: 3.14.*
@@ -4479,7 +4479,7 @@ package:
     __glibc: '>=2.17,<3.0.a0'
     libgcc: '>=15'
     libstdcxx: '>=15'
-    reproc: ==14.2.8.post0,>=14.2.8.post0,<14.3.0a0
+    reproc: 14.2.8.post0,>=14.2.8.post0,<14.3.0a0
   url: https://conda.anaconda.org/conda-forge/linux-64/reproc-cpp-14.2.8.post0-h1c70be6_0.conda
   hash:
     md5: 04afaf7b13f8ac3c947230a24d835c94
@@ -4727,7 +4727,7 @@ package:
   manager: conda
   platform: linux-64
   dependencies:
-    setuptools-scm: ==10.3.4
+    setuptools-scm: 10.3.4
   url: https://conda.anaconda.org/conda-forge/noarch/setuptools_scm-10.3.4-hc3fbee1_0.conda
   hash:
     md5: ff9dcd413b3af5336ba346987270535f
@@ -5038,7 +5038,7 @@ package:
   manager: conda
   platform: linux-64
   dependencies:
-    typing_extensions: ==4.16.0
+    typing_extensions: 4.16.0
   url: https://conda.anaconda.org/conda-forge/noarch/typing-extensions-4.16.0-h69aa097_0.conda
   hash:
     md5: c680b5747e8c4c8f23dca0bb7042a8fc
