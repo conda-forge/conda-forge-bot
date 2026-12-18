@@ -750,14 +750,14 @@ package:
   category: main
   optional: false
 - name: conda-forge-pinning
-  version: 2026.12.18.15.22.40
+  version: 2026.12.18.15.49.57
   manager: conda
   platform: linux-64
   dependencies: {}
-  url: https://conda.anaconda.org/conda-forge/noarch/conda-forge-pinning-2026.12.18.15.22.40-hd8ed1ab_1.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/conda-forge-pinning-2026.12.18.15.49.57-hd8ed1ab_1.conda
   hash:
-    md5: 990407ea24b624ff9c4afea2e8964cb6
-    sha256: 435bccd9018effe5f1dfcb121622b0852ac7613d87f3b2486056a785c5b38474
+    md5: 9d75825f7e506801325f9347ed90d297
+    sha256: e700058d5ab59fa2bca5dbbe46767d4afa9ca987657385088c0f796ede0fe78d
   category: main
   optional: false
 - name: conda-index
