@@ -9,6 +9,7 @@ import re
 import subprocess
 from collections import defaultdict
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
@@ -35,6 +36,26 @@ DepComparison = dict[Literal["host", "run"], EnvDepComparison]
 CF_PACKAGES_TO_IGNORE = ["cross-python", "openssl", "python-abi3"]
 SECTIONS_TO_PARSE = ["host", "run"]
 SECTIONS_TO_UPDATE = ["run"]
+
+
+@lru_cache(maxsize=1)
+def _get_grayskull_pypi_mapping():
+    with open(
+        os.path.join(os.path.dirname(__file__), "grayskull_pypi_mapping.yaml")
+    ) as fp:
+        return yaml_safe_load(fp.read())
+
+
+def _map_pypi_to_conda_forge(reqs: set[str]) -> set[str]:
+    new_reqs = set()
+    name_map = _get_grayskull_pypi_mapping()
+    for req in reqs:
+        req_parts = req.split(" ")
+        if req_parts[0] in name_map:
+            req_parts[0] = name_map[req_parts[0]]["conda_forge"]
+        new_req = " ".join(req_parts)
+        new_reqs.add(new_req)
+    return new_reqs
 
 
 def get_dep_updates_and_hints(
@@ -318,12 +339,12 @@ def get_rattler_build_comparison(attrs, version_key="version"):
                 df_minus_cf.add(req)
 
         d[section] = {}
-        d[section]["cf_minus_df"] = {
-            normalize_conda_build_spec(req) for req in cf_minus_df
-        }
-        d[section]["df_minus_cf"] = {
-            normalize_conda_build_spec(req) for req in df_minus_cf
-        }
+        d[section]["cf_minus_df"] = _map_pypi_to_conda_forge(
+            {normalize_conda_build_spec(req) for req in cf_minus_df}
+        )
+        d[section]["df_minus_cf"] = _map_pypi_to_conda_forge(
+            {normalize_conda_build_spec(req) for req in df_minus_cf}
+        )
 
     return d, rattler_build_recipe
 
