@@ -988,7 +988,7 @@ def test_update_deps_version_v1(
 
 
 def test_jsii_package_name_resolution():
-    """Test that we get the PyPI name instead of feedstock package name for Grayskull.
+    """Test that we get the PyPI name instead of feedstock package name for rattler-build.
 
     The error was mentioned in:
     https://github.com/conda-forge/python-jsii-feedstock/pull/73#issuecomment-3569793931
