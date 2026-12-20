@@ -55,6 +55,12 @@ def test_version_cfyaml_cleanup(cases, recipe_version, tmp_path):
     for case in cases:
         cf_yml[case] = "10"
     cf_yml["foo"] = "bar"
+    if len(cases) > 1:
+        cf_yml["bot"] = {"inspection": "update-all"}
+    elif len(cases) == 1:
+        cf_yml["bot"] = {"inspection": "hint-all"}
+    else:
+        cf_yml["bot"] = {"inspection": "disabled"}
 
     cf_yml_pth = tmp_path / "conda-forge.yml"
     with open(cf_yml_pth, "w") as fp:
@@ -91,7 +97,14 @@ def test_version_cfyaml_cleanup(cases, recipe_version, tmp_path):
     assert "max_r_ver" not in new_cf_yml
     assert "max_py_ver" not in new_cf_yml
     assert "compiler_stack" not in new_cf_yml
+    assert new_cf_yml["foo"] == "bar"
     assert cf_yml["foo"] == "bar"
+    if len(cases) > 1:
+        assert new_cf_yml["bot"]["inspection"] == "update"
+    elif len(cases) == 1:
+        assert new_cf_yml["bot"]["inspection"] == "hint"
+    else:
+        assert new_cf_yml["bot"]["inspection"] == "disabled"
 
 
 @pytest.mark.parametrize(
