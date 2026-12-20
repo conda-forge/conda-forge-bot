@@ -15,6 +15,7 @@ from conda_forge_tick.migrators import DependencyUpdateMigrator, Version
 from conda_forge_tick.update_deps import (
     DepComparison,
     _check_if_package_is_from_pypi_and_munge_name,
+    _map_pypi_to_conda_forge,
     _update_sec_deps,
     apply_dep_update,
     generate_dep_hint,
@@ -1110,3 +1111,7 @@ extra:
     # If we get here, the comparison should have valid results
     assert "run" in dep_comparison
     assert recipe != ""
+
+
+def test_map_pypi_to_conda_forge():
+    assert _map_pypi_to_conda_forge({"matplotlib"}) == {"matplotlib-base"}

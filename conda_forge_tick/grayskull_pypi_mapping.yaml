@@ -1,0 +1,784 @@
+# from https://github.com/conda/grayskull/blob/main/grayskull/strategy/config.yaml
+# under license
+#                                Apache License
+#                          Version 2.0, January 2004
+#                       http://www.apache.org/licenses/
+
+#  TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+#  1. Definitions.
+
+#     "License" shall mean the terms and conditions for use, reproduction,
+#     and distribution as defined by Sections 1 through 9 of this document.
+
+#     "Licensor" shall mean the copyright owner or entity authorized by
+#     the copyright owner that is granting the License.
+
+#     "Legal Entity" shall mean the union of the acting entity and all
+#     other entities that control, are controlled by, or are under common
+#     control with that entity. For the purposes of this definition,
+#     "control" means (i) the power, direct or indirect, to cause the
+#     direction or management of such entity, whether by contract or
+#     otherwise, or (ii) ownership of fifty percent (50%) or more of the
+#     outstanding shares, or (iii) beneficial ownership of such entity.
+
+#     "You" (or "Your") shall mean an individual or Legal Entity
+#     exercising permissions granted by this License.
+
+#     "Source" form shall mean the preferred form for making modifications,
+#     including but not limited to software source code, documentation
+#     source, and configuration files.
+
+#     "Object" form shall mean any form resulting from mechanical
+#     transformation or translation of a Source form, including but
+#     not limited to compiled object code, generated documentation,
+#     and conversions to other media types.
+
+#     "Work" shall mean the work of authorship, whether in Source or
+#     Object form, made available under the License, as indicated by a
+#     copyright notice that is included in or attached to the work
+#     (an example is provided in the Appendix below).
+
+#     "Derivative Works" shall mean any work, whether in Source or Object
+#     form, that is based on (or derived from) the Work and for which the
+#     editorial revisions, annotations, elaborations, or other modifications
+#     represent, as a whole, an original work of authorship. For the purposes
+#     of this License, Derivative Works shall not include works that remain
+#     separable from, or merely link (or bind by name) to the interfaces of,
+#     the Work and Derivative Works thereof.
+
+#     "Contribution" shall mean any work of authorship, including
+#     the original version of the Work and any modifications or additions
+#     to that Work or Derivative Works thereof, that is intentionally
+#     submitted to Licensor for inclusion in the Work by the copyright owner
+#     or by an individual or Legal Entity authorized to submit on behalf of
+#     the copyright owner. For the purposes of this definition, "submitted"
+#     means any form of electronic, verbal, or written communication sent
+#     to the Licensor or its representatives, including but not limited to
+#     communication on electronic mailing lists, source code control systems,
+#     and issue tracking systems that are managed by, or on behalf of, the
+#     Licensor for the purpose of discussing and improving the Work, but
+#     excluding communication that is conspicuously marked or otherwise
+#     designated in writing by the copyright owner as "Not a Contribution."
+
+#     "Contributor" shall mean Licensor and any individual or Legal Entity
+#     on behalf of whom a Contribution has been received by Licensor and
+#     subsequently incorporated within the Work.
+
+#  2. Grant of Copyright License. Subject to the terms and conditions of
+#     this License, each Contributor hereby grants to You a perpetual,
+#     worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+#     copyright license to reproduce, prepare Derivative Works of,
+#     publicly display, publicly perform, sublicense, and distribute the
+#     Work and such Derivative Works in Source or Object form.
+
+#  3. Grant of Patent License. Subject to the terms and conditions of
+#     this License, each Contributor hereby grants to You a perpetual,
+#     worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+#     (except as stated in this section) patent license to make, have made,
+#     use, offer to sell, sell, import, and otherwise transfer the Work,
+#     where such license applies only to those patent claims licensable
+#     by such Contributor that are necessarily infringed by their
+#     Contribution(s) alone or by combination of their Contribution(s)
+#     with the Work to which such Contribution(s) was submitted. If You
+#     institute patent litigation against any entity (including a
+#     cross-claim or counterclaim in a lawsuit) alleging that the Work
+#     or a Contribution incorporated within the Work constitutes direct
+#     or contributory patent infringement, then any patent licenses
+#     granted to You under this License for that Work shall terminate
+#     as of the date such litigation is filed.
+
+#  4. Redistribution. You may reproduce and distribute copies of the
+#     Work or Derivative Works thereof in any medium, with or without
+#     modifications, and in Source or Object form, provided that You
+#     meet the following conditions:
+
+#     (a) You must give any other recipients of the Work or
+#         Derivative Works a copy of this License; and
+
+#     (b) You must cause any modified files to carry prominent notices
+#         stating that You changed the files; and
+
+#     (c) You must retain, in the Source form of any Derivative Works
+#         that You distribute, all copyright, patent, trademark, and
+#         attribution notices from the Source form of the Work,
+#         excluding those notices that do not pertain to any part of
+#         the Derivative Works; and
+
+#     (d) If the Work includes a "NOTICE" text file as part of its
+#         distribution, then any Derivative Works that You distribute must
+#         include a readable copy of the attribution notices contained
+#         within such NOTICE file, excluding those notices that do not
+#         pertain to any part of the Derivative Works, in at least one
+#         of the following places: within a NOTICE text file distributed
+#         as part of the Derivative Works; within the Source form or
+#         documentation, if provided along with the Derivative Works; or,
+#         within a display generated by the Derivative Works, if and
+#         wherever such third-party notices normally appear. The contents
+#         of the NOTICE file are for informational purposes only and
+#         do not modify the License. You may add Your own attribution
+#         notices within Derivative Works that You distribute, alongside
+#         or as an addendum to the NOTICE text from the Work, provided
+#         that such additional attribution notices cannot be construed
+#         as modifying the License.
+
+#     You may add Your own copyright statement to Your modifications and
+#     may provide additional or different license terms and conditions
+#     for use, reproduction, or distribution of Your modifications, or
+#     for any such Derivative Works as a whole, provided Your use,
+#     reproduction, and distribution of the Work otherwise complies with
+#     the conditions stated in this License.
+
+#  5. Submission of Contributions. Unless You explicitly state otherwise,
+#     any Contribution intentionally submitted for inclusion in the Work
+#     by You to the Licensor shall be under the terms and conditions of
+#     this License, without any additional terms or conditions.
+#     Notwithstanding the above, nothing herein shall supersede or modify
+#     the terms of any separate license agreement you may have executed
+#     with Licensor regarding such Contributions.
+
+#  6. Trademarks. This License does not grant permission to use the trade
+#     names, trademarks, service marks, or product names of the Licensor,
+#     except as required for reasonable and customary use in describing the
+#     origin of the Work and reproducing the content of the NOTICE file.
+
+#  7. Disclaimer of Warranty. Unless required by applicable law or
+#     agreed to in writing, Licensor provides the Work (and each
+#     Contributor provides its Contributions) on an "AS IS" BASIS,
+#     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+#     implied, including, without limitation, any warranties or conditions
+#     of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+#     PARTICULAR PURPOSE. You are solely responsible for determining the
+#     appropriateness of using or redistributing the Work and assume any
+#     risks associated with Your exercise of permissions under this License.
+
+#  8. Limitation of Liability. In no event and under no legal theory,
+#     whether in tort (including negligence), contract, or otherwise,
+#     unless required by applicable law (such as deliberate and grossly
+#     negligent acts) or agreed to in writing, shall any Contributor be
+#     liable to You for damages, including any direct, indirect, special,
+#     incidental, or consequential damages of any character arising as a
+#     result of this License or out of the use or inability to use the
+#     Work (including but not limited to damages for loss of goodwill,
+#     work stoppage, computer failure or malfunction, or any and all
+#     other commercial damages or losses), even if such Contributor
+#     has been advised of the possibility of such damages.
+
+#  9. Accepting Warranty or Additional Liability. While redistributing
+#     the Work or Derivative Works thereof, You may choose to offer,
+#     and charge a fee for, acceptance of support, warranty, indemnity,
+#     or other liability obligations and/or rights consistent with this
+#     License. However, in accepting such obligations, You may act only
+#     on Your own behalf and on Your sole responsibility, not on behalf
+#     of any other Contributor, and only if You agree to indemnify,
+#     defend, and hold each Contributor harmless for any liability
+#     incurred by, or claims asserted against, such Contributor by reason
+#     of your accepting any such warranty or additional liability.
+
+#  END OF TERMS AND CONDITIONS
+
+#  APPENDIX: How to apply the Apache License to your work.
+
+#     To apply the Apache License to your work, attach the following
+#     boilerplate notice, with the fields enclosed by brackets "[]"
+#     replaced with your own identifying information. (Don't include
+#     the brackets!)  The text should be enclosed in the appropriate
+#     comment syntax for the file format. We also recommend that a
+#     file or class name and description of purpose be included on the
+#     same "printed page" as the copyright notice for easier
+#     identification within third-party archives.
+
+#  Copyright 2023 Marcelo Duarte Trevisani
+
+#  Licensed under the Apache License, Version 2.0 (the "License");
+#  you may not use this file except in compliance with the License.
+#  You may obtain a copy of the License at
+
+#      http://www.apache.org/licenses/LICENSE-2.0
+
+#  Unless required by applicable law or agreed to in writing, software
+#  distributed under the License is distributed on an "AS IS" BASIS,
+#  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#  See the License for the specific language governing permissions and
+#  limitations under the License.
+
+# The top-level key is the normalized PyPI name, defined in
+# <https://packaging.python.org/en/latest/specifications/name-normalization/>.
+# It contains only lowercase, numbers, and dashes, and can be computed via the
+# `canonicalize_name` function from `packaging.utils`.
+
+aiohttp-cors:
+  conda_forge: aiohttp-cors
+  import_name: aiohttp_cors
+
+annoy:
+  conda_forge: python-annoy
+  import_name: annoy
+
+arrakis:
+  conda_forge: arrakis-python
+  import_name: arrakis
+
+art:
+  conda_forge: ascii-art
+  import_name: art
+
+asana:
+  conda_forge: python-asana
+  import_name: asana
+
+backtrace:
+  conda_forge: python-backtrace
+  import_name: backtrace
+
+bash-completion:
+  conda_forge: py-bash-completion
+  import_name: bash_completion
+
+bilby-pipe:
+  conda_forge: bilby_pipe
+  import_name: bilby_pipe
+
+blis:
+  conda_forge: cython-blis
+  import_name: blis
+
+boruta:
+  conda_forge: boruta_py
+  import_name: boruta
+
+build:
+  conda_forge: python-build
+  import_name: build
+
+captest:
+  conda_forge: pvcaptest
+  import_name: captest
+
+cdo:
+  conda_forge: python-cdo
+  import_name: cdo
+
+click-config-file:
+  conda_forge: click-config-file
+  import_name: click_config_file
+
+cockroachdb:
+  conda_forge: cockroachdb-python
+  import_name: cockroachdb
+
+conda-lock:
+  conda_forge: conda-lock
+  import_name: conda_lock
+
+conda-mirror:
+  conda_forge: conda-mirror
+  import_name: conda_mirror
+
+confluent-kafka:
+  conda_forge: python-confluent-kafka
+  import_name: confluent_kafka
+
+coreapi:
+  conda_forge: python-coreapi
+  import_name: coreapi
+
+coreschema:
+  conda_forge: python-coreschema
+  import_name: coreschema
+
+cryptography-vectors:
+  conda_forge: cryptography-vectors
+  import_name: cryptography_vectors
+
+cufflinks:
+  conda_forge: python-cufflinks
+  import_name: cufflinks
+
+dashing:
+  conda_forge: python-dashing
+  import_name: dashing
+
+dask:
+  conda_forge: dask-core
+  import_name: dask
+
+data-morph-ai:
+  conda_forge: data-morph-ai
+  import_name: data_morph
+
+dataclasses:
+  conda_forge: dataclasses
+  import_name: dataclasses
+  avoid_selector: true
+
+datadotworld:
+  conda_forge: datadotworld-py
+  import_name: datadotworld
+
+datalad-container:
+  conda_forge: datalad-container
+  import_name: datalad_container
+
+delegator-py:
+  conda_forge: delegator
+  import_name: delegator
+
+dftd3:
+  conda_forge: dftd3-python
+  import_name: dftd3
+
+dftd4:
+  conda_forge: dftd4-python
+  import_name: dftd4
+
+dials-data:
+  conda_forge: dials-data
+  import_name: dials_data
+
+docker:
+  import_name: docker
+  conda_forge: docker-py
+
+duckdb:
+  import_name: duckdb
+  conda_forge: python-duckdb
+
+dye-score:
+  conda_forge: dye-score
+  import_name: dye_score
+
+eccodes:
+  conda_forge: python-eccodes
+  import_name: eccodes
+
+empyrical-dist:
+  conda_forge: empyrical-dist
+  import_name: empyrical_dist
+
+enum34:
+  conda_forge: enum34
+  import_name: enum
+  avoid_selector: true
+
+esprima:
+  conda_forge: esprima-python
+  import_name: esprima
+
+et-xmlfile:
+  conda_forge: et-xmlfile
+  import_name: et_xmlfile
+
+evalml:
+  conda_forge: evaml-core
+  import_name: evalml
+
+exceptiongroup:
+  conda_forge: exceptiongroup
+  import_name: exceptiongroup
+  avoid_selector: true
+
+extract-msg:
+  conda_forge: msg-extractor
+  import_name: extract_msg
+
+fastjsonschema:
+  conda_forge: python-fastjsonschema
+  import_name: fastjsonschema
+
+flair:
+  conda_forge: python-flair
+  import_name: flair
+
+flake8-nb:
+  conda_forge: flake8-nb
+  import_name: flake8_nb
+
+flask-cors:
+  conda_forge: flask_cors
+  import_name: flask_cors
+
+flask-json:
+  conda_forge: flask_json
+  import_name: flask_json
+
+flatbuffers:
+  conda_forge: python-flatbuffers
+  import_name: flatbuffers
+
+flex:
+  conda_forge: flex-swagger
+  import_name: flex
+
+flit-core:
+  conda_forge: flit-core
+  import_name: flit-core
+
+gnupg:
+  conda_forge: gnupg-py
+  import_name: gnupg
+
+google-cloud-bigquery:
+  conda_forge: google-cloud-bigquery-core
+  import_name: google.cloud.bigquery
+
+google:
+  conda_forge: googlesearch
+  import_name: googlesearch
+
+graphviz:
+  import_name: graphviz
+  conda_forge: python-graphviz
+
+gssapi:
+  conda_forge: python-gssapi
+  import_name: gssapi
+
+h2o:
+  conda_forge: h2o-py
+  import_name: h2o
+
+h3:
+  conda_forge: h3-py
+  import_name: h3
+
+hdfs:
+  conda_forge: python-hdfs
+  import_name: hdfs
+
+hjson:
+  conda_forge: hjson-py
+  import_name: hjson
+
+htcondor:
+  conda_forge: python-htcondor
+  import_name: htcondor
+
+iam-units:
+  conda_forge: iam-units
+  import_name: iam_units
+
+ib-insync:
+  conda_forge: ib-insync
+  import_name: ib_insync
+
+import-metadata:
+  conda_forge: import_metadata
+  import_name: import_metadata
+  avoid_selector: true
+
+importlib-metadata:
+  conda_forge: importlib-metadata
+  import_name: importlib-metadata
+  avoid_selector: true
+
+installer:
+  conda_forge: python-installer
+  import_name: installer
+
+intake-astro:
+  conda_forge: intake-accumulo
+  import_name: intake_astro
+
+intake-geopandas:
+  conda_forge: intake-geopandas
+  import_name: intake_geopandas
+
+ioos-tools:
+  conda_forge: ioos-tools
+  import_name: ioos_tools
+
+jsii:
+  conda_forge: python-jsii
+  import_name: jsii
+
+jupyter-client:
+  conda_forge: jupyter_client
+  import_name: jupyter_client
+
+jupyter-jaeger:
+  conda_forge: jupyter-jaeger
+  import_name: jupyter_jaeger
+
+jupyterlab-git:
+  conda_forge: jupyterlab-git
+  import_name: jupyterlab_git
+
+jupyterlab-latex:
+  conda_forge: jupyterlab-latex
+  import_name: jupyterlab_latex
+
+kaleido:
+  conda_forge: python-kaleido
+  import_name: kaleido
+
+kubernetes:
+  conda_forge: python-kubernetes
+  import_name: kubernetes
+
+libaio:
+  conda_forge: python-libaio
+  import_name: libaio
+
+libnacl:
+  conda_forge: libnacl-python-bindings
+  import_name: libnacl
+
+lmdb:
+  conda_forge: python-lmdb
+  import_name: lmdb
+
+matplotlib:
+  import_name: matplotlib
+  conda_forge: matplotlib-base
+
+md-toc:
+  conda_forge: md-toc
+  import_name: md_toc
+
+message-ix:
+  conda_forge: message-ix
+  import_name: message_ix
+
+msgpack:
+  conda_forge: msgpack-python
+  import_name: msgpack
+
+mss:
+  conda_forge: python-mss
+  import_name: mss
+
+nbconvert-utils:
+  conda_forge: nbconvert-utils
+  import_name: nbconvert_utils
+
+ndarray-listener:
+  conda_forge: ndarray-listener
+  import_name: ndarray_listener
+
+neo4j:
+  conda_forge: neo4j-python-driver
+  import_name: neo4j
+
+neo:
+  conda_forge: python-neo
+  import_name: neo
+
+nest-asyncio:
+  conda_forge: nest-asyncio
+  import_name: nest_asyncio
+
+node-semver:
+  conda_forge: python-node-semver
+  import_name: semver
+
+nvidia-ml-py3:
+  conda_forge: nvidia-ml
+  import_name: pynvml
+
+opencv-python-headless:
+  import_name: cv2
+  conda_forge: opencv
+
+opencv-python:
+  import_name: cv2
+  conda_forge: opencv
+
+ortools:
+  conda_forge: ortools-python
+  import_name: ortools
+
+p-astro:
+  conda_forge: p_astro
+  import_name: ligo.p_astro
+
+pandas-flavor:
+  conda_forge: pandas-flavor
+  import_name: pandas_flavor
+
+paragraph:
+  conda_forge: python-paragraph
+  import_name: paragraph
+
+prince:
+  conda_forge: prince-factor-analysis
+  import_name: prince
+
+pvlib:
+  conda_forge: pvlib-python
+  import_name: pvlib
+
+pyqt4:
+  import_name: pyqt4
+  conda_forge: pyqt
+  delimiter_min: "4.0.0"
+  delimiter_max: "5.0.0"
+
+pyqt5:
+  import_name: pyqt5
+  conda_forge: pyqt
+  delimiter_min: "5.0.0"
+  delimiter_max: "6.0.0"
+
+pytest-check-links:
+  conda_forge: pytest-check-links
+  import_name: pytest_check_links
+
+python-datamatrix:
+  conda_forge: datamatrix
+  import_name: datamatrix
+
+python-fileinspector:
+  conda_forge: fileinspector
+  import_name: fileinspector
+
+python-opencv:
+  import_name: cv2
+  conda_forge: opencv
+
+python-pseudorandom:
+  conda_forge: pseudorandom
+  import_name: pseudorandom
+
+python-pygaze:
+  conda_forge: pygaze
+  import_name: pygaze
+
+python-qdatamatrix:
+  conda_forge: qdatamatrix
+  import_name: qdatamatrix
+
+python-qnotifications:
+  conda_forge: qnotifications
+  import_name: QNotifications
+
+pywin32:
+  conda_forge: pywin32-on-windows
+  import_name: pywin
+  avoid_selector: true
+
+quantum-grove:
+  conda_forge: grove
+  import_name: grove
+
+radio-beam:
+  conda_forge: radio-beam
+  import_name: radio_beam
+
+redis:
+  conda_forge: redis-py
+  import_name: redis
+
+rocketpyalpha:
+  conda_forge: rocketpy
+  import_name: rocketpy
+
+sage-flatsurf:
+  conda_forge: sage-flatsurf
+  import_name: flatsurf
+
+sagemaker-inference:
+  conda_forge: sagemaker-inference-toolkit
+  import_name: sagemaker_inference
+
+sagemaker-mxnet-training:
+  conda_forge: sagemaker_mxnet_container
+  import_name: sagemaker_mxnet_container
+
+scikit-build:
+  conda_forge: scikit-build
+  import_name: skbuild
+
+scikit-learn:
+  conda_forge: scikit-learn
+  import_name: sklearn
+
+setuptools-scm:
+  conda_forge: setuptools-scm
+  import_name: setuptools_scm
+
+sounddevice:
+  conda_forge: python-sounddevice
+  import_name: sounddevice
+
+soundfile:
+  conda_forge: pysoundfile
+  import_name: soundfile
+
+spherical-functions:
+  conda_forge: spherical_functions
+  import_name: spherical_functions
+
+sphinx-rtd-theme:
+  conda_forge: sphinx_rtd_theme
+  import_name: sphinx_rtd_theme
+
+stjudecloud-oliver:
+  conda_forge: oliver
+  import_name: oliver
+
+symengine:
+  conda_forge: python-symengine
+  import_name: symengine
+
+systemd-python:
+  conda_forge: python-systemd
+  import_name: systemd
+
+tables:
+  import_name: pytables
+  conda_forge: pytables
+
+tblite:
+  conda_forge: tblite-python
+  import_name: tblite
+
+termstyle:
+  conda_forge: python-termstyle
+  import_name: termstyle
+
+torch-cluster:
+  conda_forge: pytorch_cluster
+  import_name: torch_cluster
+
+torch-geometric:
+  conda_forge: pytorch_geometric
+  import_name: torch_geometric
+
+torch-sparse:
+  conda_forge: pytorch_sparse
+  import_name: torch_sparse
+
+torch:
+  conda_forge: pytorch
+  import_name: torch
+
+trino:
+  conda_forge: trino-python-client
+  import_name: trino
+
+typing-extensions:
+  conda_forge: typing_extensions
+  import_name: typing_extensions
+  avoid_selector: true
+
+typing:
+  conda_forge: typing
+  import_name: typing
+  avoid_selector: true
+
+usedave:
+  conda_forge: dave
+  import_name: numpy
+
+vsts:
+  conda_forge: vsts-python-api
+  import_name: vsts
+
+xtb:
+  conda_forge: xtb-python
+  import_name: xtb
+
+xxhash:
+  import_name: xxhash
+  conda_forge: python-xxhash
