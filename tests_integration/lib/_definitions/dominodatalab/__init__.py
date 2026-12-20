@@ -19,7 +19,7 @@ class VersionUpdate(TestCase):
 
         @router.get("/pypi.org/pypi/dominodatalab/json")
         def handle_pypi_json_api():
-            # Must include 'urls' with sdist info for grayskull to find the package
+            # Must include 'urls' with sdist info for rattler-build to find the package
             return {
                 "info": {"name": "dominodatalab", "version": "2.0.0"},
                 "urls": [
@@ -53,13 +53,13 @@ class VersionUpdate(TestCase):
             old_hash="d016b285eba676147b2e4b0c7cc235b71b5a2009e7421281f7246a6ec619342c",
         )
         # Assert that the dep_updates migrator didn't fail silently
-        # If grayskull fails to generate a valid recipe for dependency analysis,
+        # If rsttler-build fails to generate a valid recipe for dependency analysis,
         # the PR body will contain this error message
         helper.assert_pr_body_not_contains(
             "dominodatalab",
             new_version="2.0.0",
             not_included=[
-                "We couldn't run dependency analysis due to an internal error in the bot, depfinder, or grayskull."
+                "We couldn't run dependency analysis due to an internal error in the bot or rattler-build."
             ],
         )
 

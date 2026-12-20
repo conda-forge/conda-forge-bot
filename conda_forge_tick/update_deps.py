@@ -6,31 +6,26 @@ import logging
 import os
 import pprint
 import re
-import tempfile
+import subprocess
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Literal
+from typing import Literal
 
 import wurlitzer
 from conda_forge_feedstock_ops.recipe_parser import CONDA_SELECTOR, CondaMetaYAML
-from ruamel.yaml import YAML
-from souschef.recipe import Recipe
 
 from conda_forge_tick.feedstock_parser import load_feedstock
 from conda_forge_tick.utils import (
     get_keys_default,
     get_recipe_schema_version,
+    get_yaml_parser,
+    normalize_conda_build_spec,
     version_specs_are_equiv,
+    yaml_safe_load,
 )
 
 logger = logging.getLogger(__name__)
-
-yaml = YAML()
-yaml.default_flow_style = False
-yaml.block_seq_indent = True
-yaml.indent(mapping=2, sequence=4, offset=2)
-yaml.width = 4096
 
 EnvDepComparison = dict[Literal["df_minus_cf", "cf_minus_df"], set[str]]
 DepComparison = dict[Literal["host", "run"], EnvDepComparison]
@@ -62,7 +57,7 @@ def get_dep_updates_and_hints(
     python_nodes : set-like
         A set of all bot python nodes.
     version_key : str
-        The version key in the node attrs to use for grayskull.
+        The version key in the node attrs to use for rattler-build.
 
     Returns
     -------
@@ -72,29 +67,24 @@ def get_dep_updates_and_hints(
     hint : str
         The dependency update hint.
 
-
     Raises
     ------
     ValueError
         If the update kind is not supported.
     """
-    # if update_deps == "disabled":
-    # no dependency updates or hinting
-    return {}, ""
+    if update_deps == "disabled":
+        return {}, ""
 
-    if update_deps in [  # type: ignore[unreachable]
+    if update_deps in [
         "hint",
-        "hint-grayskull",
-        "update-grayskull",
-        "hint-all",
-        "update-all",
+        "update",
     ]:
-        dep_comparison, _ = get_grayskull_comparison(
+        dep_comparison, _ = get_rattler_build_comparison(
             attrs,
             version_key=version_key,
         )
-        logger.info("grayskull dep. comp: %s", pprint.pformat(dep_comparison))
-        kind = "grayskull"
+        logger.info("rattler-build dep. comp: %s", pprint.pformat(dep_comparison))
+        kind = "rattler-build"
         hint = generate_dep_hint(dep_comparison, kind)
         return dep_comparison, hint
 
@@ -108,9 +98,8 @@ def _is_list_like(obj):
     )
 
 
-def _modify_package_name_from_github(orig_name, src):
-    # if a package source comes from github, adjust the package name
-    # for sending to create_python_recipe, so grayskull can find metadata
+def _check_if_package_is_from_pypi_and_munge_name(orig_name, src):
+    # check if a package source comes from pypi
     all_urls = set()
     if isinstance(src, dict):
         src = [src]
@@ -144,10 +133,6 @@ def _modify_package_name_from_github(orig_name, src):
                 github_url = url
                 break
 
-    # we don't know so assume pypi
-    if not is_pypi and not is_github:
-        is_pypi = True
-
     if is_pypi:
         for url in all_urls:
             match = re.search(r"/packages/source/[a-z0-9]/([^/]+)/", url)
@@ -158,16 +143,16 @@ def _modify_package_name_from_github(orig_name, src):
         url_parts = github_url.split("/")
         if len(url_parts) < 5:
             logger.warning(
-                "github url %s for grayskull dep update is too short! assuming pypi...",
+                "github url %s for rattler-build dep update is too short! assuming pypi...",
                 github_url,
             )
             return orig_name
         else:
-            return "/".join(url_parts[:5])
+            return url_parts[4]
 
 
-def make_grayskull_recipe(attrs, version_key="version"):
-    """Make a grayskull recipe given bot node attrs.
+def make_rattler_build_recipe(attrs, version_key="version"):
+    """Make a v1 recipe using rattler-build.
 
     Parameters
     ----------
@@ -179,119 +164,93 @@ def make_grayskull_recipe(attrs, version_key="version"):
     Returns
     -------
     recipe : str
-        The generated grayskull recipe as a string.
+        The generated rattler-build recipe as a string.
 
     Raises
     ------
-    RuntimeError
-        grayskull is disabled.
+    ValueError
+        If recipe cannot be generated or the recipe has complex requirements with if...else statements.
     """
-    raise RuntimeError("grayskull use is disabled!")
-    try:  # type: ignore[unreachable]
-        from grayskull.main import create_python_recipe
-    except ImportError:
-        from grayskull.__main__ import create_python_recipe
-
-    if version_key not in attrs:
-        pkg_version = attrs.get("version_pr_info", {}).get(version_key)
-    else:
-        pkg_version = attrs[version_key]
-
-    src = attrs["meta_yaml"].get("source", {}) or {}
-    pkg_name = _modify_package_name_from_github(attrs["name"], src)
-
-    is_noarch = "noarch: python" in attrs["raw_meta_yaml"]
-    logger.info(
-        "making grayskull recipe for pkg %s w/ version %s",
-        pkg_name,
-        pkg_version,
-    )
-
-    f = io.StringIO()
-    try:
-        with contextlib.redirect_stdout(f), contextlib.redirect_stderr(f):
-            with wurlitzer.sys_pipes():
-                recipe, _ = create_python_recipe(
-                    pkg_name=pkg_name,
-                    version=pkg_version,
-                    download=False,
-                    is_strict_cf=True,
-                    from_local_sdist=False,
-                    is_arch=not is_noarch,
-                )
-    except Exception:
-        print(f.getvalue(), flush=True)
-        raise
-
-    with tempfile.TemporaryDirectory() as td:
-        pth = os.path.join(td, "meta.yaml")
-        recipe.save(pth)
-        with open(pth) as f:
-            out = f.read()
-
-    # code around a grayskull bug
-    # see https://github.com/conda-incubator/grayskull/issues/295
-    if "[py>=40]" in out:
-        out = out.replace("[py>=40]", "[py>=400]")
-
-    logger.info("grayskull recipe:\n%s", out)
-
-    return out
-
-
-def _generate_grayskull_recipe_v1(recipe: Recipe, configuration: Any) -> str:
-    from grayskull.utils import generate_recipe
-
-    with tempfile.TemporaryDirectory() as temp_dir:
-        generate_recipe(
-            recipe=recipe,
-            config=configuration,
-            folder_path=temp_dir,
-            use_v1_format=True,
+    recipe_schema_version = get_recipe_schema_version(attrs)
+    if recipe_schema_version == 0:
+        src = get_keys_default(attrs, ["meta_yaml", "source"], {}, {})
+        recipe_name = get_keys_default(
+            attrs, ["meta_yaml", "package", "name"], {}, None
         )
-        return (Path(temp_dir) / configuration.name / "recipe.yaml").read_text()
+    elif recipe_schema_version == 1:
+        src = get_keys_default(attrs, ["meta_yaml", "source"], {}, {})
+        recipe_name = get_keys_default(
+            attrs, ["meta_yaml", "package", "name"], {}, None
+        )
+    else:
+        raise ValueError(f"Unknown recipe schema version: '{recipe_schema_version}'.")
 
+    if recipe_name is None or len(src) == 0:
+        raise ValueError(
+            "Cannot generate rattler-build recipe due to missing `recipe.name` or empty `source` section!"
+        )
 
-def _validate_grayskull_recipe_v1(recipe: Recipe):
-    # The new v1 recipe format allows for complex structures as requirements, not just strings.
-    # For example, '{'if': 'linux', 'then': 'numpy'}'.
-    # This is hard to integrate into the remainder of the dependency update process downstream,
-    # so we skip recipes affected by this for now.
-    for environment in ["host", "run"]:
-        for requirement in recipe.yaml["requirements"][environment]:
-            if not isinstance(requirement, str):
-                raise ValueError(
-                    f"Requirement in '{environment}' environment is not a string: '{requirement}'"
-                )
+    package_name = _check_if_package_is_from_pypi_and_munge_name(recipe_name, src)
+    if version_key not in attrs:
+        package_version = attrs.get("version_pr_info", {}).get(version_key)
+    else:
+        package_version = attrs[version_key]
 
-
-def _make_grayskull_recipe_v1(
-    package_name: str, package_version: str, package_is_noarch: bool
-) -> str:
-
-    try:
-        from grayskull.main import create_python_recipe
-    except ImportError:
-        from grayskull.__main__ import create_python_recipe
-
-    recipe, config = create_python_recipe(
-        pkg_name=package_name,
-        version=package_version,
-        download=False,
-        is_strict_cf=True,
-        from_local_sdist=False,
-        is_arch=not package_is_noarch,
+    logger.info(
+        "making rattler-build recipe for package '%s' w/ version '%s'",
+        package_name,
+        package_version,
     )
-    _validate_grayskull_recipe_v1(recipe=recipe)
-    recipe_str = _generate_grayskull_recipe_v1(recipe=recipe, configuration=config)
+    f = io.StringIO()
+    with contextlib.redirect_stdout(f), contextlib.redirect_stderr(f):
+        with wurlitzer.sys_pipes():
+            res = subprocess.run(
+                [
+                    "rattler-build",
+                    "generate-recipe",
+                    "pypi",
+                    "-u",
+                    "--version",
+                    package_version,
+                    package_name,
+                ],
+                check=False,
+                text=True,
+                capture_output=True,
+            )
+    if res.returncode != 0:
+        raise ValueError(
+            f"Could not generate rattler-build recipe!\nstdout: {res.stdout}\nstderr: {res.stderr}\nextra io: {f.getvalue()}"
+        )
 
-    # Grayskull generates `match(python, ...)` for noarch recipes, but v1 recipes
-    # use `python_min` in their variant configs (CFEP-25). Replace to make the
-    # recipe renderable. See: https://github.com/conda/conda-recipe-manager/issues/479
-    if package_is_noarch:
-        recipe_str = recipe_str.replace("match(python,", "match(python_min,")
+    logger.info("rattler-build recipe:\n%s", res.stdout)
 
-    return recipe_str
+    recipe = res.stdout
+    yml = yaml_safe_load(recipe)
+
+    # check for complex requirements
+    if "requirements" in yml:
+        for environment in ["host", "run"]:
+            if environment in yml["requirements"]:
+                for requirement in yml["requirements"][environment]:
+                    if not isinstance(requirement, str):
+                        raise ValueError(
+                            f"Requirement in '{environment}' environment is not a string: '{requirement}'"
+                        )
+
+    # sometimes rattler-build generates an empty homepage and that is an issue
+    if "homepage: ''" in recipe:
+        recipe = recipe.replace(
+            "homepage: ''", "homepage: 'https://www.conda-forge.org'"
+        )
+
+    # we replace the license too since this can come out funny
+    for line in recipe.splitlines():
+        if "license: " in line:
+            recipe = recipe.replace(line.strip(), "license: BSD-3-Clause")
+            break
+
+    return recipe
 
 
 def _reqs_are_equal(r1, r2):
@@ -302,7 +261,11 @@ def _reqs_are_equal(r1, r2):
         p2 = r2.split(" ")
 
         if len(p1) == len(p2) and len(p2) == 2:
-            return p1[0] == p2[0] and version_specs_are_equiv(p1[1], p2[1])
+            return (
+                p1[0] == p2[0]
+                or p1[0].replace("-", "_") == p2[0].replace("-", "_")
+                or p1[0].replace("_", "-") == p2[0].replace("_", "-")
+            ) and version_specs_are_equiv(p1[1], p2[1])
         else:
             return False
 
@@ -311,8 +274,8 @@ def _remove_cf_packages_to_ignore(reqs: set[str]) -> set[str]:
     return {req for req in reqs if req.split(" ")[0] not in CF_PACKAGES_TO_IGNORE}
 
 
-def get_grayskull_comparison(attrs, version_key="version"):
-    """Get the dependency comparison between the recipe and grayskull.
+def get_rattler_build_comparison(attrs, version_key="version"):
+    """Get the dependency comparison between the recipe and rattler-build.
 
     Parameters
     ----------
@@ -325,32 +288,11 @@ def get_grayskull_comparison(attrs, version_key="version"):
     -------
     d : dict
         The dependency comparison with conda-forge.
-
-    Raises
-    ------
-    ValueError
-        When a v1 recipe contains requirements that we are unable to process.
     """
-    recipe_schema_version = get_recipe_schema_version(attrs)
-    if recipe_schema_version == 0:
-        grayskull_recipe = make_grayskull_recipe(attrs, version_key=version_key)
-        new_attrs = load_feedstock(
-            attrs.get("feedstock_name"), {}, meta_yaml=grayskull_recipe
-        )
-    elif recipe_schema_version == 1:
-        recipe = attrs["meta_yaml"]
-        src = recipe.get("source", {}) or {}
-        pkg_name = _modify_package_name_from_github(recipe["package"]["name"], src)
-        grayskull_recipe = _make_grayskull_recipe_v1(
-            package_name=pkg_name,
-            package_version=attrs["version_pr_info"][version_key],
-            package_is_noarch=bool(recipe["build"].get("noarch")),
-        )
-        new_attrs = load_feedstock(
-            attrs.get("feedstock_name"), {}, recipe_yaml=grayskull_recipe
-        )
-    else:
-        raise ValueError(f"Unknown recipe schema version: '{recipe_schema_version}'.")
+    rattler_build_recipe = make_rattler_build_recipe(attrs, version_key=version_key)
+    new_attrs = load_feedstock(
+        attrs.get("feedstock_name"), {}, recipe_yaml=rattler_build_recipe
+    )
 
     # python is difficult so we ignore it
     def _ignore_python(orig_set):
@@ -378,10 +320,14 @@ def get_grayskull_comparison(attrs, version_key="version"):
                 df_minus_cf.add(req)
 
         d[section] = {}
-        d[section]["cf_minus_df"] = cf_minus_df
-        d[section]["df_minus_cf"] = df_minus_cf
+        d[section]["cf_minus_df"] = {
+            normalize_conda_build_spec(req) for req in cf_minus_df
+        }
+        d[section]["df_minus_cf"] = {
+            normalize_conda_build_spec(req) for req in df_minus_cf
+        }
 
-    return d, grayskull_recipe
+    return d, rattler_build_recipe
 
 
 def generate_dep_hint(dep_comparison, kind):
@@ -392,7 +338,7 @@ def generate_dep_hint(dep_comparison, kind):
     dep_comparison : dict
         The dependency comparison.
     kind : str
-        The kind of comparison (e.g., source code, grayskull, etc.)
+        The kind of comparison (e.g., rattler-build, etc.)
 
     Returns
     -------
@@ -422,20 +368,20 @@ def generate_dep_hint(dep_comparison, kind):
     if len(df_cf) > 0 or len(cf_df) > 0:
         hint += (
             f"Analysis by {kind} shows a discrepancy between it and the"
-            " the package's stated requirements in the meta.yaml."
+            " the package's stated requirements in the recipe."
         )
         if df_cf:
             hint += (
-                f"\n\n### Packages found by {kind} but not in the meta.yaml:\n"  # noqa: E501
+                f"\n\n### Packages found by {kind} but not in the recipe:\n"  # noqa: E501
                 f"{df_cf}"
             )
         if cf_df:
             hint += (
-                f"\n\n### Packages found in the meta.yaml but not found by {kind}:\n"  # noqa: E501
+                f"\n\n### Packages found in the recipe but not found by {kind}:\n"  # noqa: E501
                 f"{cf_df}"
             )
     else:
-        hint += f"Analysis by {kind} shows **no discrepancy** with the stated requirements in the meta.yaml."  # noqa: E501
+        hint += f"Analysis by {kind} shows **no discrepancy** with the stated requirements in the recipe."  # noqa: E501
     return hint
 
 
@@ -593,6 +539,7 @@ def apply_dep_update(recipe_dir, dep_comparison):
     dep_comparison : dict
         The dependency comparison.
     """
+    yaml = get_yaml_parser()
     if recipe_file := _get_v1_recipe_file_if_exists(recipe_dir):
         recipe = yaml.load(recipe_file.read_text())
         if (new_recipe := _apply_dep_update_v1(recipe, dep_comparison)) != recipe:

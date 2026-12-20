@@ -5,7 +5,7 @@
   "ci_support_migrations": {},
   "conda-forge.yml": {
     "bot": {
-      "inspection": "update-grayskull"
+      "inspection": "update"
     },
     "conda_build": {
       "error_overlinking": true

@@ -19,6 +19,7 @@ from conda_forge_tick.utils import (
     load_existing_graph,
     load_graph,
     migrator_ts_to_epoch,
+    normalize_conda_build_spec,
     parse_munged_run_export,
     prune,
     replace_compiler_with_stub,
@@ -632,6 +633,7 @@ def test_replace_compiler_stub(text, expected):
         ("1,!=3", "2.0,!=3.0", False),
         ("==1|>4", "==1|>4.0", True),
         (">1,<3", ">1.0,<3", True),
+        (">1,<3", "<3,>1", True),
         (">3|==1", ">3.0|==2", False),
         ("!=4|>1", "!=4|>2.0", False),
         ("~=2|(>1,<4)", "~=2.0|(>1,<4.0)", False),
@@ -645,6 +647,20 @@ def test_replace_compiler_stub(text, expected):
 )
 def test_version_specs_are_equiv(s1, s2, res):
     assert version_specs_are_equiv(s1, s2) is res
+
+
+@pytest.mark.parametrize(
+    "spec,nrm_spec",
+    [
+        ("blah", "blah"),
+        ("blah 1", "blah 1"),
+        ("blah <3,>1", "blah >1,<3"),
+        ("blah >3|==1", "blah >3|==1"),
+        ("blah <9|(>2,<5)", "blah <9|(>2,<5)"),
+    ],
+)
+def test_normalize_conda_build_spec(spec, nrm_spec):
+    assert normalize_conda_build_spec(spec) == nrm_spec
 
 
 @pytest.mark.parametrize(
