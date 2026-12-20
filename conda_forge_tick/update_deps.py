@@ -99,6 +99,11 @@ def get_dep_updates_and_hints(
     if update_deps in [
         "hint",
         "update",
+        # old values also accepted
+        "hint-all",
+        "hint-grayskull",
+        "update-all",
+        "update-grayskull",
     ]:
         dep_comparison, _ = get_rattler_build_comparison(
             attrs,
