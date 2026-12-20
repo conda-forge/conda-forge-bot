@@ -107,6 +107,7 @@ class CondaForgeYAMLCleanup(MiniMigrator):
                 "bot" in cfg
                 and isinstance(cfg["bot"], Mapping)
                 and "inspection" in cfg["bot"]
+                and isinstance(cfg["bot"]["inspection"], str)
             ):
                 curr_insp_value = cfg["bot"]["inspection"]
                 if curr_insp_value.startswith("update"):
