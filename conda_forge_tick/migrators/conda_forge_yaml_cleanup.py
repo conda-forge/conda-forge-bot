@@ -1,5 +1,5 @@
 import os
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from typing import Any, Literal, get_args
 
 from conda_smithy.utils import get_yaml as smithy_get_yaml
@@ -7,6 +7,7 @@ from ruamel.yaml import YAML
 
 from conda_forge_tick.migrators.core import MiniMigrator
 from conda_forge_tick.os_utils import pushd
+from conda_forge_tick.utils import get_keys_default
 
 from ..migrators_types import (
     AttrsTypedDict,
@@ -38,6 +39,11 @@ class CondaForgeYAMLCleanup(MiniMigrator):
             return True
 
         cfy = attrs.get("conda-forge.yml", {})
+
+        # bot inspection keys
+        insp_val = get_keys_default(cfy, ["bot", "inspection"], {}, None)
+
+        # workflow settings
         azure_settings = cfy.get("azure", {})
         gha_settings = cfy.get("github_actions", {})
         azure_settings_linux = azure_settings.get("settings_linux", {})
@@ -55,6 +61,7 @@ class CondaForgeYAMLCleanup(MiniMigrator):
             or set(azure_variables_win).intersection(
                 ("CONDA_BLD_PATH", "MINIFORGE_HOME", "SET_PAGEFILE")
             )
+            or insp_val not in ["disabled", "update", "hint"]
         ):
             return False
         else:
@@ -95,6 +102,30 @@ class CondaForgeYAMLCleanup(MiniMigrator):
                 cfg["abi_migration_branches"] = [
                     str(v) for v in cfg["abi_migration_branches"]
                 ]
+
+            if (
+                "bot" in cfg
+                and isinstance(cfg["bot"], Mapping)
+                and "inspection" in cfg["bot"]
+            ):
+                curr_insp_value = cfg["bot"]["inspection"]
+
+                if curr_insp_value is None:
+                    new_insp_value = "disabled"
+                elif isinstance(curr_insp_value, bool):
+                    if curr_insp_value is True:
+                        new_insp_value = "hint"
+                    else:
+                        new_insp_value = "disabled"
+                else:
+                    if curr_insp_value.startswith("update"):
+                        new_insp_value = "update"
+                    elif curr_insp_value.startswith("hint"):
+                        new_insp_value = "hint"
+                    else:
+                        new_insp_value = curr_insp_value
+
+                cfg["bot"]["inspection"] = new_insp_value
 
             # Since we're switching workflows automatically from Azure
             # to GHA, let's also make individual settings

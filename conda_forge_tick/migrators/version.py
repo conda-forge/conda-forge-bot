@@ -454,7 +454,7 @@ class Version(Migrator):
             hint = "\n\nDependency Analysis\n--------------------\n\n"
             hint += (
                 "We couldn't run dependency analysis due to an internal "
-                "error in the bot or grayskull. :/ "
+                "error in the bot or rattler-build. :/ "
                 "Help is very welcome!"
             )
 

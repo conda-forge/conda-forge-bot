@@ -28,7 +28,6 @@ dependencies:
   - frozendict
   - git !=2.50
   - github3.py
-  - grayskull >=3.1.1
   - jinja2
   - lockfile
   - mamba >=0.23,!=2.10.0

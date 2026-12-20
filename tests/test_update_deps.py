@@ -6,7 +6,6 @@ from typing import Literal
 
 import networkx as nx
 import pytest
-import requests
 from conda_forge_feedstock_ops.recipe_parser import CondaMetaYAML
 from test_migrators import run_test_migration
 
@@ -15,13 +14,13 @@ from conda_forge_tick.lazy_json_backends import load
 from conda_forge_tick.migrators import DependencyUpdateMigrator, Version
 from conda_forge_tick.update_deps import (
     DepComparison,
-    _modify_package_name_from_github,
+    _check_if_package_is_from_pypi_and_munge_name,
     _update_sec_deps,
     apply_dep_update,
     generate_dep_hint,
     get_dep_updates_and_hints,
-    get_grayskull_comparison,
-    make_grayskull_recipe,
+    get_rattler_build_comparison,
+    make_rattler_build_recipe,
 )
 
 TOTAL_GRAPH = nx.DiGraph()
@@ -38,67 +37,58 @@ def test_generate_dep_hint():
     assert "no discrepancy" in hint
     assert "blahblahblah" in hint
     assert "but not found by blahblahblah" not in hint
-    assert "but not in the meta.yaml" not in hint
+    assert "but not in the recipe" not in hint
 
     df = {"run": {"df_minus_cf": {"a"}, "cf_minus_df": {"b"}}}
     hint = generate_dep_hint(df, "blahblahblah")
     assert "no discrepancy" not in hint
     assert "blahblahblah" in hint
     assert "but not found by blahblahblah" in hint
-    assert "but not in the meta.yaml" in hint
+    assert "but not in the recipe" in hint
 
     df = {"host": {"df_minus_cf": {"a"}}}
     hint = generate_dep_hint(df, "blahblahblah")
     assert "no discrepancy" not in hint
     assert "blahblahblah" in hint
     assert "but not found by blahblahblah" not in hint
-    assert "but not in the meta.yaml" in hint
+    assert "but not in the recipe" in hint
 
     df = {"run": {"cf_minus_df": {"b"}}, "host": {}}
     hint = generate_dep_hint(df, "blahblahblah")
     assert "no discrepancy" not in hint
     assert "blahblahblah" in hint
     assert "but not found by blahblahblah" in hint
-    assert "but not in the meta.yaml" not in hint
+    assert "but not in the recipe" not in hint
 
 
-# @pytest.mark.xfail(raises=requests.exceptions.HTTPError)
-@pytest.mark.xfail(reason="grayskull is disabled")
-@pytest.mark.serial
-def test_make_grayskull_recipe():
+def test_make_rattler_build_recipe_pypi_url():
     with open(
-        os.path.join(os.path.dirname(__file__), "test_yaml", "interpax.json"),
+        os.path.join(os.path.dirname(__file__), "test_yaml", "interpax_pypi.json"),
     ) as f:
         attrs = load(f)
-    recipe = make_grayskull_recipe(attrs)
+    recipe = make_rattler_build_recipe(attrs)
     print(recipe, flush=True)
     assert recipe != ""
     assert attrs["version"] in recipe
 
 
-# @pytest.mark.xfail(raises=requests.exceptions.HTTPError)
-@pytest.mark.xfail(reason="grayskull is disabled")
-@pytest.mark.serial
-def test_make_grayskull_recipe_github_url():
+def test_make_rattler_build_recipe_github_url():
     with open(
-        os.path.join(os.path.dirname(__file__), "test_yaml", "ngmix.json"),
+        os.path.join(os.path.dirname(__file__), "test_yaml", "interpax.json"),
     ) as f:
         attrs = load(f)
-    recipe = make_grayskull_recipe(attrs)
+    recipe = make_rattler_build_recipe(attrs)
     print(recipe, flush=True)
     assert recipe != ""
     assert attrs["version"] in recipe
 
 
-# @pytest.mark.xfail(raises=requests.exceptions.HTTPError)
-@pytest.mark.xfail(reason="grayskull is disabled")
-@pytest.mark.serial
-def test_get_grayskull_comparison():
+def test_get_rattler_build_comparison():
     with open(
         os.path.join(os.path.dirname(__file__), "test_yaml", "interpax.json"),
     ) as f:
         attrs = load(f)
-    d, rs = get_grayskull_comparison(attrs)
+    d, rs = get_rattler_build_comparison(attrs)
     assert rs != ""
     assert d == {
         "host": {
@@ -106,22 +96,23 @@ def test_get_grayskull_comparison():
             "df_minus_cf": {"wheel", "versioneer-518", "setuptools >=40.8.0"},
         },
         "run": {
-            "cf_minus_df": {"numpy >=1.19.0,<2.2"},
-            "df_minus_cf": {"numpy >=1.20.0,<2.5"},
+            "cf_minus_df": {
+                "numpy >=1.19.0,<2.2",
+            },
+            "df_minus_cf": {
+                "numpy >=1.20.0,<2.5",
+            },
         },
     }
 
 
-# @pytest.mark.xfail(raises=requests.exceptions.HTTPError)
-@pytest.mark.xfail(reason="grayskull is disabled")
-@pytest.mark.serial
 def test_update_run_deps():
     with open(
         os.path.join(os.path.dirname(__file__), "test_yaml", "interpax.json"),
     ) as f:
         attrs = load(f)
-    d, _ = get_grayskull_comparison(attrs)
-    print("grayskull comparison:\n" + repr(d))
+    d, _ = get_rattler_build_comparison(attrs)
+    print("rattler-build comparison:\n" + repr(d))
 
     lines = attrs["raw_meta_yaml"].splitlines()
     lines = [ln + "\n" for ln in lines]
@@ -193,9 +184,6 @@ extra:
 """
 
 
-# @pytest.mark.xfail(raises=requests.exceptions.HTTPError)
-@pytest.mark.xfail(reason="grayskull is disabled")
-@pytest.mark.serial
 def test_get_dep_updates_and_hints_praw():
     attrs = {
         "name": "praw",
@@ -292,16 +280,12 @@ extra:
 """
 
 
-@pytest.mark.xfail(raises=requests.exceptions.HTTPError)
 @pytest.mark.parametrize(
     "update_kind",
     [
-        "update-grayskull",
-        "update-all",
+        "update",
     ],
 )
-@pytest.mark.xfail(reason="grayskull is disabled")
-@pytest.mark.serial
 def test_update_deps_version(caplog, tmp_path, update_kind):
     caplog.set_level(
         logging.DEBUG,
@@ -468,9 +452,6 @@ extra:
 """  # noqa
 
 
-# @pytest.mark.xfail(raises=requests.exceptions.HTTPError)
-@pytest.mark.xfail(reason="grayskull is disabled")
-@pytest.mark.serial
 def test_update_deps_version_pyquil(caplog, tmp_path):
     caplog.set_level(
         logging.DEBUG,
@@ -481,7 +462,7 @@ def test_update_deps_version_pyquil(caplog, tmp_path):
 
     kwargs = {
         "new_version": new_ver,
-        "conda-forge.yml": {"bot": {"inspection": "update-grayskull"}},
+        "conda-forge.yml": {"bot": {"inspection": "update"}},
     }
 
     run_test_migration(
@@ -612,7 +593,7 @@ extra:
 
 context:
   name: azure-cli-core
-  version: 2.75.0
+  version: "2.75.0"
 
 package:
   name: ${{ name|lower }}
@@ -696,7 +677,6 @@ def _read_interpax():
         return load(f)
 
 
-# @pytest.mark.xfail(raises=requests.exceptions.HTTPError)
 @pytest.mark.parametrize(
     "attrs, expected_dep_comparison",
     [
@@ -805,16 +785,14 @@ def _read_interpax():
     ],
     ids=["depfinder", "interpax"],
 )
-@pytest.mark.xfail(reason="grayskull is disabled")
-@pytest.mark.serial
-def test_get_grayskull_comparison_full(
+def test_get_rattler_build_comparison_full(
     attrs: dict, expected_dep_comparison: DepComparison
 ):
-    dep_comparison: DepComparison = get_grayskull_comparison(attrs=attrs)[0]
+    dep_comparison: DepComparison = get_rattler_build_comparison(attrs=attrs)[0]
     assert dep_comparison == expected_dep_comparison
 
 
-UpdateKind = Literal["update-grayskull"]
+UpdateKind = Literal["update"]
 
 
 @pytest.fixture
@@ -822,12 +800,11 @@ def conda_build_config() -> str:
     return 'python_min: ["3.9"]\n'
 
 
-# @pytest.mark.xfail(raises=requests.exceptions.HTTPError)
 @pytest.mark.parametrize(
     "update_kind, original_recipe, new_version, expected_new_recipe",
     [
         (
-            "update-grayskull",
+            "update",
             r"""
 # yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
 schema_version: 1
@@ -910,7 +887,7 @@ extra:
 schema_version: 1
 
 context:
-  version: 0.116.1
+  version: "0.116.1"
 
 package:
   name: fastapi
@@ -939,7 +916,7 @@ requirements:
     - python >=${{ python_min }}
     - starlette >=0.40.0,<0.48.0
     - typing_extensions >=4.8.0
-    - pydantic >=1.7.4,!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0
+    - pydantic !=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4
 tests:
   - python:
       pip_check: true
@@ -975,8 +952,6 @@ extra:
         )
     ],
 )
-@pytest.mark.xfail(reason="grayskull is disabled")
-@pytest.mark.serial
 def test_update_deps_version_v1(
     update_kind: UpdateKind,
     original_recipe: str,
@@ -1012,27 +987,25 @@ def test_update_deps_version_v1(
     )
 
 
-@pytest.mark.xfail(raises=requests.exceptions.HTTPError)
 def test_jsii_package_name_resolution():
-    """Test that we get the PyPI name instead of feedstock package name for Grayskull.
+    """Test that we get the PyPI name instead of feedstock package name for rattler-build.
 
     The error was mentioned in:
     https://github.com/conda-forge/python-jsii-feedstock/pull/73#issuecomment-3569793931
     """
     src = {"url": "https://pypi.org/packages/source/j/jsii/jsii-1.119.0.tar.gz"}
     feedstock_package_name = "python-jsii"
-    resolved_name = _modify_package_name_from_github(feedstock_package_name, src)
+    resolved_name = _check_if_package_is_from_pypi_and_munge_name(
+        feedstock_package_name, src
+    )
 
     assert resolved_name == "jsii"
 
 
-# @pytest.mark.xfail(raises=requests.exceptions.HTTPError)
-@pytest.mark.xfail(reason="grayskull is disabled")
-@pytest.mark.serial
-def test_get_grayskull_comparison_v1_python_min_mismatch():
-    """Test that get_grayskull_comparison works for v1 recipes using python_min.
+def test_get_rattler_build_comparison_v1_python_min_mismatch():
+    """Test that get_rattler_build_comparison works for v1 recipes using python_min.
 
-    This test reproduces the issue where grayskull generates a recipe with
+    This test reproduces the issue where grayskull generated a recipe with
     `skip: match(python, "<3.10")` but the feedstock's variant config only has
     `python_min` (not `python`). When rattler-build tries to render the recipe,
     it skips all variants because the `python` variable is not set.
@@ -1129,10 +1102,10 @@ extra:
         },
     }
 
-    # This should not raise an exception, but currently it does because
-    # grayskull generates `skip: match(python, "<3.10")` and the variant
+    # This should not raise an exception, but it did because
+    # grayskull generated `skip: match(python, "<3.10")` and the variant
     # config only has `python_min`, causing rattler-build to skip all variants.
-    dep_comparison, recipe = get_grayskull_comparison(attrs=attrs)
+    dep_comparison, recipe = get_rattler_build_comparison(attrs=attrs)
 
     # If we get here, the comparison should have valid results
     assert "run" in dep_comparison

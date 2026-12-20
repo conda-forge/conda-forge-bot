@@ -33,7 +33,7 @@ class DependencyUpdateMigrator(MiniMigrator):
             {},
             BotConfig().inspection,
         )
-        if update_deps in ["update-all", "update-grayskull"]:
+        if update_deps in ["update"]:
             return False or skip_migrator_due_to_schema(
                 attrs, self.allowed_schema_versions
             )

@@ -1995,6 +1995,29 @@ def _version_trees_are_equiv(t1, t2):
         return False
 
 
+def normalize_conda_build_spec(spec: str) -> str:
+    """Normalize a conda-build spec to a standard form."""
+    spec_parts = spec.split(" ")
+    if len(spec_parts) <= 1:
+        return spec
+
+    spec_parts[1] = _reorder_simple_spec(spec_parts[1])
+
+    return " ".join(spec_parts)
+
+
+def _reorder_simple_spec(spec: str) -> str:
+    """Sometimes rattler-build produces <3,>1 instead of >1,<3, so we reorder."""
+    if spec.count(",") != 1 or "|" in spec:
+        return spec
+
+    spec_parts = spec.split(",")
+    if spec_parts[0].startswith("<") and spec_parts[1].startswith(">"):
+        spec_parts = spec_parts[::-1]
+
+    return ",".join(spec_parts)
+
+
 def version_specs_are_equiv(s1: str, s2: str) -> bool:
     """Test if two version specs are equivalent.
 
@@ -2010,6 +2033,9 @@ def version_specs_are_equiv(s1: str, s2: str) -> bool:
         conda.models.match_spec.MatchSpec("blah " + s2)
     except Exception:
         return False
+
+    s1 = _reorder_simple_spec(s1)
+    s2 = _reorder_simple_spec(s2)
 
     if s1 == s2:
         return True

@@ -15,10 +15,7 @@ class BotConfigAutoMergeChoice(StrEnum):
 
 class BotConfigInspectionChoice(StrEnum):
     HINT = "hint"
-    HINT_ALL = "hint-all"
-    HINT_GRAYSKULL = "hint-grayskull"
-    UPDATE_ALL = "update-all"
-    UPDATE_GRAYSKULL = "update-grayskull"
+    UPDATE = "update"
     DISABLED = "disabled"
 
 
@@ -163,11 +160,8 @@ class BotConfig(BaseModel):
 
         # The bot.inspection key in the conda-forge.yml can have one of seven possible values and controls
         # the bots behaviour for automatic dependency updates:
-        inspection: hint  # generate hints using source code (backwards compatible)
-        inspection: hint-all  # generate hints using all methods
-        inspection: hint-grayskull  # generate hints using only grayskull
-        inspection: update-all  # update recipe using all methods
-        inspection: update-grayskull  # update recipe using only grayskull
+        inspection: hint  # generate hints using rattler-build
+        inspection: update  # update recipe using rattler-build
         inspection: disabled # don't update recipe, don't generate hints
 
         # any branches listed in this section will get bot migration PRs in addition
@@ -205,7 +199,7 @@ class BotConfig(BaseModel):
     )
 
     inspection: BotConfigInspectionChoice | None = Field(
-        default="disabled",
+        default="hint",
         description="Method for generating hints or updating recipe",
     )
 

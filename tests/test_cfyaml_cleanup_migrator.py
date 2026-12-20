@@ -23,20 +23,20 @@ YAML_PATHS = [
 
 
 @pytest.mark.parametrize(
-    "cases",
+    "cases,insp,new_insp",
     [
-        tuple(),
-        ("min_r_ver",),
-        ("min_py_ver",),
-        ("max_r_ver",),
-        ("max_py_ver",),
-        ("max_r_ver", "max_py_ver"),
-        ("compiler_stack", "max_r_ver"),
-        ("compiler_stack"),
+        (tuple(), None, "disabled"),
+        (("min_r_ver",), False, "disabled"),
+        (("min_py_ver",), True, "hint"),
+        (("max_r_ver",), "disabled", "disabled"),
+        (("max_py_ver",), "hint-all", "hint"),
+        (("max_r_ver", "max_py_ver"), "update-all", "update"),
+        (("compiler_stack", "max_r_ver"), "hint", "hint"),
+        (("compiler_stack"), "update-grayskull", "update"),
     ],
 )
 @pytest.mark.parametrize("recipe_version", [0, 1])
-def test_version_cfyaml_cleanup(cases, recipe_version, tmp_path):
+def test_version_cfyaml_cleanup(cases, insp, new_insp, recipe_version, tmp_path):
     yaml = YAML()
 
     with open(
@@ -55,6 +55,7 @@ def test_version_cfyaml_cleanup(cases, recipe_version, tmp_path):
     for case in cases:
         cf_yml[case] = "10"
     cf_yml["foo"] = "bar"
+    cf_yml["bot"] = {"inspection": insp}
 
     cf_yml_pth = tmp_path / "conda-forge.yml"
     with open(cf_yml_pth, "w") as fp:
@@ -91,7 +92,9 @@ def test_version_cfyaml_cleanup(cases, recipe_version, tmp_path):
     assert "max_r_ver" not in new_cf_yml
     assert "max_py_ver" not in new_cf_yml
     assert "compiler_stack" not in new_cf_yml
+    assert new_cf_yml["foo"] == "bar"
     assert cf_yml["foo"] == "bar"
+    assert new_cf_yml["bot"]["inspection"] == new_insp
 
 
 @pytest.mark.parametrize(
