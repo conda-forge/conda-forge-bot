@@ -1,5 +1,5 @@
 import os
-from collections.abc import Callable, Mapping
+from collections.abc import Callable
 from typing import Any, Literal, get_args
 
 from conda_smithy.utils import get_yaml as smithy_get_yaml
@@ -104,12 +104,16 @@ class CondaForgeYAMLCleanup(MiniMigrator):
                 ]
 
             if (
-                "bot" in cfg
-                and isinstance(cfg["bot"], Mapping)
-                and "inspection" in cfg["bot"]
-                and isinstance(cfg["bot"]["inspection"], str)
-            ):
-                curr_insp_value = cfg["bot"]["inspection"]
+                curr_insp_value := get_keys_default(
+                    cfg, ["bot", "inspection"], {}, None
+                )
+            ) is not None:
+                if isinstance(curr_insp_value, bool):
+                    if curr_insp_value is True:
+                        new_insp_value = "hint"
+                    else:
+                        new_insp_value = "disabled"
+
                 if curr_insp_value.startswith("update"):
                     new_insp_value = "update"
                 elif curr_insp_value.startswith("hint"):
