@@ -264,7 +264,6 @@ def _reqs_are_equal(r1, r2):
             return (
                 p1[0] == p2[0]
                 or p1[0].replace("-", "_") == p2[0].replace("-", "_")
-                or p1[0].replace("_", "-") == p2[0].replace("_", "-")
             ) and version_specs_are_equiv(p1[1], p2[1])
         else:
             return False
