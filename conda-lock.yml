@@ -993,7 +993,7 @@ package:
   category: main
   optional: false
 - name: conda-smithy
-  version: 2026.12.20
+  version: 2026.12.21
   manager: conda
   platform: linux-64
   dependencies:
@@ -1026,10 +1026,10 @@ package:
     tomli: '>=1.0.0'
     toolz: ''
     vsts-python-api: ''
-  url: https://conda.anaconda.org/conda-forge/noarch/conda-smithy-2026.12.20-unix_pyh707e725_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/conda-smithy-2026.12.21-unix_pyh707e725_0.conda
   hash:
-    md5: 536844df5ff6b99b3d06c7ebe565cfb1
-    sha256: b6e23f9d36f933a0849a99197496ef0e6bb8416218c007ca89d0775bcb034d7e
+    md5: 1c1622c35182c6c22b014d7a34e08b75
+    sha256: 2d2f568688bdc28c234aee51eebe4755e98456336aeed29d5ded546b020dd9f5
   category: main
   optional: false
 - name: coverage
@@ -1511,8 +1511,8 @@ package:
   manager: conda
   platform: linux-64
   dependencies:
-    libfreetype: 2.15.0
-    libfreetype6: 2.15.0
+    libfreetype: ==2.15.0
+    libfreetype6: ==2.15.0
   url: https://conda.anaconda.org/conda-forge/linux-64/freetype-2.15.0-h7804f48_2.conda
   hash:
     md5: 436a733819cd95d74381aab6cea9de44
@@ -1645,7 +1645,7 @@ package:
     __glibc: '>=2.17,<3.0.a0'
     libffi: ''
     libgcc: '>=15'
-    libglib: 2.90.3
+    libglib: ==2.90.3
   url: https://conda.anaconda.org/conda-forge/linux-64/glib-tools-2.90.3-h7f301a7_0.conda
   hash:
     md5: 025946e7289fc4b68440a498a039edc4
@@ -1797,7 +1797,7 @@ package:
   platform: linux-64
   dependencies:
     anyio: ''
-    httpcore2: 2.12.0
+    httpcore2: ==2.12.0
     idna: '>=3.18'
     python: '>=3.10'
     truststore: '>=0.10'
@@ -2707,8 +2707,8 @@ package:
     __glibc: '>=2.17,<3.0.a0'
     fmt: '>=12.1.0,<12.2.0a0'
     libgcc: '>=15'
-    libmamba: 2.9.0,>=2.9.0,<2.10.0a0
-    libmamba-spdlog: 2.9.0
+    libmamba: ==2.9.0,>=2.9.0,<2.10.0a0
+    libmamba-spdlog: ==2.9.0
     libstdcxx: '>=15'
     nlohmann_json-abi: 3.12.0
     openssl: '>=3.5.9,<4.0a0'
@@ -2822,7 +2822,7 @@ package:
     libglib: '>=2.90.2,<3.0a0'
     libharfbuzz: '>=15.2.0'
     libharfbuzz-devel: ''
-    libpango: 1.58.3
+    libpango: ==1.58.3
   url: https://conda.anaconda.org/conda-forge/linux-64/libpango-devel-1.58.3-h0fe65e7_1.conda
   hash:
     md5: 709e67c2ed6156f565d03f372cad5665
@@ -3202,7 +3202,7 @@ package:
   platform: linux-64
   dependencies:
     __glibc: '>=2.17,<3.0.a0'
-    libmamba: 2.9.0,>=2.9.0,<2.10.0a0
+    libmamba: ==2.9.0,>=2.9.0,<2.10.0a0
     reproc: '>=14.2.8.post0,<14.3.0a0'
     reproc-cpp: '>=14.2.8.post0,<14.3.0a0'
     zstd: '>=1.5.7,<1.6.0a0'
@@ -3213,16 +3213,16 @@ package:
   category: main
   optional: false
 - name: markdown-it-py
-  version: 4.3.0
+  version: 4.4.0
   manager: conda
   platform: linux-64
   dependencies:
     mdurl: '>=0.1,<1'
     python: '>=3.10'
-  url: https://conda.anaconda.org/conda-forge/noarch/markdown-it-py-4.3.0-pyhd8ed1ab_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/markdown-it-py-4.4.0-pyhd8ed1ab_0.conda
   hash:
-    md5: 975dce37a9e7d56c4f56981666578b07
-    sha256: 4ccea503ad204bba76b8911fce9245488456bf31249fc6e3d95c072602dc1143
+    md5: 9c10c24fec7682bd5f2d205ee37dc00e
+    sha256: b04d11cb8a27bf00ec3c69644a661aee740cafd6d79f91c85d9268c67ba083f2
   category: main
   optional: false
 - name: markupsafe
@@ -3485,7 +3485,7 @@ package:
   manager: conda
   platform: linux-64
   dependencies:
-    libpango-devel: 1.58.3
+    libpango-devel: ==1.58.3
   url: https://conda.anaconda.org/conda-forge/linux-64/pango-1.58.3-h486456e_1.conda
   hash:
     md5: 939b49c8f345b74992c0e053f1b4a7cd
@@ -3705,7 +3705,7 @@ package:
     __glibc: '>=2.17,<3.0.a0'
     fmt: '>=12.1.0,<12.2.0a0'
     libgcc: '>=15'
-    liblief: 1.0.0,>=1.0.0,<1.1.0a0
+    liblief: ==1.0.0,>=1.0.0,<1.1.0a0
     libstdcxx: '>=15'
     python: ''
     python_abi: 3.14.*
@@ -3734,7 +3734,7 @@ package:
   category: main
   optional: false
 - name: py-rattler-build
-  version: 0.81.0
+  version: 0.82.0
   manager: conda
   platform: linux-64
   dependencies:
@@ -3742,12 +3742,12 @@ package:
     _python_abi3_support: 1.*
     cpython: '>=3.11'
     libgcc: '>=15'
-    openssl: '>=3.5.9,<4.0a0'
+    openssl: '>=3.5.10,<4.0a0'
     python: ''
-  url: https://conda.anaconda.org/conda-forge/linux-64/py-rattler-build-0.81.0-py311h30674b1_0.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/py-rattler-build-0.82.0-py311h30674b1_0.conda
   hash:
-    md5: ef785e1eabcddb52193b94fd1977df10
-    sha256: c6673d165667ab5e248981b58c939ce23efb0d0ffe09d0eda2164d0261a1b1f0
+    md5: 05b1e9564f3ac8c825ff5d0c5bdf3a8a
+    sha256: 810532a3ead8fdaf7f345516fea45d44b982596587d7f0bfa714b7cc8b96ea30
   category: main
   optional: false
 - name: pybind11-abi
@@ -4423,7 +4423,7 @@ package:
     __glibc: '>=2.17,<3.0.a0'
     libgcc: '>=15'
     libstdcxx: '>=15'
-    reproc: 14.2.8.post0,>=14.2.8.post0,<14.3.0a0
+    reproc: ==14.2.8.post0,>=14.2.8.post0,<14.3.0a0
   url: https://conda.anaconda.org/conda-forge/linux-64/reproc-cpp-14.2.8.post0-h1c70be6_0.conda
   hash:
     md5: 04afaf7b13f8ac3c947230a24d835c94
@@ -4671,7 +4671,7 @@ package:
   manager: conda
   platform: linux-64
   dependencies:
-    setuptools-scm: 10.3.4
+    setuptools-scm: ==10.3.4
   url: https://conda.anaconda.org/conda-forge/noarch/setuptools_scm-10.3.4-hc3fbee1_0.conda
   hash:
     md5: ff9dcd413b3af5336ba346987270535f
@@ -4970,7 +4970,7 @@ package:
   manager: conda
   platform: linux-64
   dependencies:
-    typing_extensions: 4.16.0
+    typing_extensions: ==4.16.0
   url: https://conda.anaconda.org/conda-forge/noarch/typing-extensions-4.16.0-h69aa097_0.conda
   hash:
     md5: c680b5747e8c4c8f23dca0bb7042a8fc
