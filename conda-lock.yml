@@ -993,7 +993,7 @@ package:
   category: main
   optional: false
 - name: conda-smithy
-  version: 2026.12.19
+  version: 2026.12.20
   manager: conda
   platform: linux-64
   dependencies:
@@ -1026,10 +1026,10 @@ package:
     tomli: '>=1.0.0'
     toolz: ''
     vsts-python-api: ''
-  url: https://conda.anaconda.org/conda-forge/noarch/conda-smithy-2026.12.19-unix_pyh707e725_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/conda-smithy-2026.12.20-unix_pyh707e725_0.conda
   hash:
-    md5: 28ffbd3865d614b94b8cbeaa74e48183
-    sha256: d84da88038d11c30029dcf71e269ed8d3c1b24fc563a026c03e989971dfa716b
+    md5: 536844df5ff6b99b3d06c7ebe565cfb1
+    sha256: b6e23f9d36f933a0849a99197496ef0e6bb8416218c007ca89d0775bcb034d7e
   category: main
   optional: false
 - name: coverage
@@ -1511,8 +1511,8 @@ package:
   manager: conda
   platform: linux-64
   dependencies:
-    libfreetype: 2.15.0
-    libfreetype6: 2.15.0
+    libfreetype: ==2.15.0
+    libfreetype6: ==2.15.0
   url: https://conda.anaconda.org/conda-forge/linux-64/freetype-2.15.0-h7804f48_2.conda
   hash:
     md5: 436a733819cd95d74381aab6cea9de44
@@ -1645,7 +1645,7 @@ package:
     __glibc: '>=2.17,<3.0.a0'
     libffi: ''
     libgcc: '>=15'
-    libglib: 2.90.3
+    libglib: ==2.90.3
   url: https://conda.anaconda.org/conda-forge/linux-64/glib-tools-2.90.3-h7f301a7_0.conda
   hash:
     md5: 025946e7289fc4b68440a498a039edc4
@@ -1797,7 +1797,7 @@ package:
   platform: linux-64
   dependencies:
     anyio: ''
-    httpcore2: 2.12.0
+    httpcore2: ==2.12.0
     idna: '>=3.18'
     python: '>=3.10'
     truststore: '>=0.10'
@@ -2030,10 +2030,10 @@ package:
   dependencies:
     __glibc: '>=2.17,<3.0.a0'
     libgcc: '>=15'
-  url: https://conda.anaconda.org/conda-forge/linux-64/keyutils-1.6.3-h7cc23a3_1.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/keyutils-1.6.3-hebe6cf0_2.conda
   hash:
-    md5: ba55d1b89fd7775e67de8291029b4059
-    sha256: dd053c96dcb0dcfd59422aefea9d2fe937a190167f34fba7893ec1e10a7e8963
+    md5: b2a084770f7173be21349e862c6d7cbe
+    sha256: 924dd82710e33c07decb8e767a6ff6c2aaad812c350c8b933def7d90dc5d3e36
   category: main
   optional: false
 - name: krb5
@@ -2047,10 +2047,10 @@ package:
     libgcc: '>=15'
     libstdcxx: '>=15'
     openssl: '>=3.5.10,<4.0a0'
-  url: https://conda.anaconda.org/conda-forge/linux-64/krb5-1.22.5-hcdfc7bb_0.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/krb5-1.22.5-h60a1d8a_1.conda
   hash:
-    md5: 3de8f799c828352ebbc335e28fde49de
-    sha256: d000314bbb9b2e5f7cfa2e5cddd80b732ba0c4c65eac8aba8521fdb37328350b
+    md5: bade7b1a7f7c413ecae2af655216eb63
+    sha256: 88d3bdc12db7b95dfd5eff2cbe100b46e570633c222b6223e377320c62422a6d
   category: main
   optional: false
 - name: lazy-importer
@@ -2707,8 +2707,8 @@ package:
     __glibc: '>=2.17,<3.0.a0'
     fmt: '>=12.1.0,<12.2.0a0'
     libgcc: '>=15'
-    libmamba: 2.9.0,>=2.9.0,<2.10.0a0
-    libmamba-spdlog: 2.9.0
+    libmamba: ==2.9.0,>=2.9.0,<2.10.0a0
+    libmamba-spdlog: ==2.9.0
     libstdcxx: '>=15'
     nlohmann_json-abi: 3.12.0
     openssl: '>=3.5.9,<4.0a0'
@@ -2822,7 +2822,7 @@ package:
     libglib: '>=2.90.2,<3.0a0'
     libharfbuzz: '>=15.2.0'
     libharfbuzz-devel: ''
-    libpango: 1.58.3
+    libpango: ==1.58.3
   url: https://conda.anaconda.org/conda-forge/linux-64/libpango-devel-1.58.3-h0fe65e7_1.conda
   hash:
     md5: 709e67c2ed6156f565d03f372cad5665
@@ -3054,16 +3054,16 @@ package:
   category: main
   optional: false
 - name: libxcrypt
-  version: 4.4.38
+  version: 4.5.2
   manager: conda
   platform: linux-64
   dependencies:
     __glibc: '>=2.17,<3.0.a0'
-    libgcc: '>=14'
-  url: https://conda.anaconda.org/conda-forge/linux-64/libxcrypt-4.4.38-h280c20c_0.conda
+    libgcc: '>=15'
+  url: https://conda.anaconda.org/conda-forge/linux-64/libxcrypt-4.5.2-hebe6cf0_0.conda
   hash:
-    md5: f7a7ff5a6ab331e037abd34f379a631d
-    sha256: f7e9292dd219a6435bbb1223da9586c3e70d66d169c5a92f08db3f2127df04e9
+    md5: 28965ccfccafbcd30cd0f61ee99ea53d
+    sha256: 2f4cd67c89df1bb793a8c93a295426bffd105fe1381332dbf125b90a6ac2e107
   category: main
   optional: false
 - name: libxkbcommon
@@ -3202,7 +3202,7 @@ package:
   platform: linux-64
   dependencies:
     __glibc: '>=2.17,<3.0.a0'
-    libmamba: 2.9.0,>=2.9.0,<2.10.0a0
+    libmamba: ==2.9.0,>=2.9.0,<2.10.0a0
     reproc: '>=14.2.8.post0,<14.3.0a0'
     reproc-cpp: '>=14.2.8.post0,<14.3.0a0'
     zstd: '>=1.5.7,<1.6.0a0'
@@ -3485,7 +3485,7 @@ package:
   manager: conda
   platform: linux-64
   dependencies:
-    libpango-devel: 1.58.3
+    libpango-devel: ==1.58.3
   url: https://conda.anaconda.org/conda-forge/linux-64/pango-1.58.3-h486456e_1.conda
   hash:
     md5: 939b49c8f345b74992c0e053f1b4a7cd
@@ -3705,7 +3705,7 @@ package:
     __glibc: '>=2.17,<3.0.a0'
     fmt: '>=12.1.0,<12.2.0a0'
     libgcc: '>=15'
-    liblief: 1.0.0,>=1.0.0,<1.1.0a0
+    liblief: ==1.0.0,>=1.0.0,<1.1.0a0
     libstdcxx: '>=15'
     python: ''
     python_abi: 3.14.*
@@ -3865,20 +3865,20 @@ package:
   category: main
   optional: false
 - name: pygit2
-  version: 1.21.0
+  version: 1.21.1
   manager: conda
   platform: linux-64
   dependencies:
     __glibc: '>=2.17,<3.0.a0'
     cffi: ''
     libgcc: '>=15'
-    libgit2: '>=1.9.7,<1.10.0a0'
+    libgit2: '>=1.9.8,<1.10.0a0'
     python: ''
     python_abi: 3.14.*
-  url: https://conda.anaconda.org/conda-forge/linux-64/pygit2-1.21.0-py314hfe1a184_0.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/pygit2-1.21.1-py314hfe1a184_0.conda
   hash:
-    md5: 39642afa01f1c2faf995dc8545fa4bd2
-    sha256: 0f12272abe54fe46d144b7b72cab45437136ad15e2947bd4e03426979c2a99b2
+    md5: c6ddf2afa5160fc132f1015c9e4e35be
+    sha256: f57bc789b498dd1084b753119b268974b0b8aad44f89c47bbb781af8a658ec9b
   category: main
   optional: false
 - name: pygithub
@@ -4388,7 +4388,7 @@ package:
   category: main
   optional: false
 - name: regex
-  version: 2026.12.10
+  version: 2026.12.19
   manager: conda
   platform: linux-64
   dependencies:
@@ -4396,10 +4396,10 @@ package:
     libgcc: '>=15'
     python: ''
     python_abi: 3.14.*
-  url: https://conda.anaconda.org/conda-forge/linux-64/regex-2026.12.10-py314hfe1a184_0.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/regex-2026.12.19-py314hfe1a184_0.conda
   hash:
-    md5: fa2e3568b06edd73b500ff9bbf5ef1db
-    sha256: 9dd1d75650b6c27003b032221bc9cbda5101f4a609a1fafaca3cec99880d059e
+    md5: 0190ef604640604acb9a9a870d83df4b
+    sha256: 04c32e6a03c20277cd173875cd722037d2e034c5d44eec8680184418d96c770e
   category: main
   optional: false
 - name: reproc
@@ -4423,7 +4423,7 @@ package:
     __glibc: '>=2.17,<3.0.a0'
     libgcc: '>=15'
     libstdcxx: '>=15'
-    reproc: 14.2.8.post0,>=14.2.8.post0,<14.3.0a0
+    reproc: ==14.2.8.post0,>=14.2.8.post0,<14.3.0a0
   url: https://conda.anaconda.org/conda-forge/linux-64/reproc-cpp-14.2.8.post0-h1c70be6_0.conda
   hash:
     md5: 04afaf7b13f8ac3c947230a24d835c94
@@ -4671,7 +4671,7 @@ package:
   manager: conda
   platform: linux-64
   dependencies:
-    setuptools-scm: 10.3.4
+    setuptools-scm: ==10.3.4
   url: https://conda.anaconda.org/conda-forge/noarch/setuptools_scm-10.3.4-hc3fbee1_0.conda
   hash:
     md5: ff9dcd413b3af5336ba346987270535f
@@ -4970,7 +4970,7 @@ package:
   manager: conda
   platform: linux-64
   dependencies:
-    typing_extensions: 4.16.0
+    typing_extensions: ==4.16.0
   url: https://conda.anaconda.org/conda-forge/noarch/typing-extensions-4.16.0-h69aa097_0.conda
   hash:
     md5: c680b5747e8c4c8f23dca0bb7042a8fc
@@ -5290,7 +5290,7 @@ package:
   category: main
   optional: false
 - name: xorg-libxdamage
-  version: 1.1.6
+  version: 1.1.7
   manager: conda
   platform: linux-64
   dependencies:
@@ -5299,10 +5299,10 @@ package:
     xorg-libx11: '>=1.8.14,<2.0a0'
     xorg-libxext: '>=1.3.7,<2.0a0'
     xorg-libxfixes: '>=6.0.2,<7.0a0'
-  url: https://conda.anaconda.org/conda-forge/linux-64/xorg-libxdamage-1.1.6-h7cc23a3_1.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/xorg-libxdamage-1.1.7-h7cc23a3_0.conda
   hash:
-    md5: 36df9d4da2b331910d1eea127e9e041a
-    sha256: 955a73a3ce9e0b13d354c0e4d0786123466fb37b99e9f5793482413fb4fefa5a
+    md5: 8007b26ab6614f8139d78d11077990be
+    sha256: e1589769408c6bafd9315ca14bb1dd9813c52ac5bf1a71422fea68566da0f2d2
   category: main
   optional: false
 - name: xorg-libxdmcp
