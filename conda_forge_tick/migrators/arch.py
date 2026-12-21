@@ -720,6 +720,11 @@ class LinuxRISCV64(_CrossCompileRebuild):
         "nccl",
         "nvtx-c",
         "tensorrt",
+        # R only enters the graph through the noarch jupyter-lsp-r output of
+        # jupyter-lsp-feedstock (see #7414). Pruning r-base incl. descendants
+        # would also remove jupyter-lsp and everything downstream of it,
+        # including targets like conda-forge-ci-setup.
+        "r-languageserver",
     }
 
     def __init__(self, *args, **kwargs):
