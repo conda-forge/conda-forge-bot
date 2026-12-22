@@ -8,6 +8,7 @@ on:
 concurrency:
   group: bot-make-migrators
   cancel-in-progress: false
+  queue: max
 
 permissions: {}
 

@@ -8,6 +8,7 @@ on:
 concurrency:
   group: bot-pypi-mapping
   cancel-in-progress: false
+  queue: max
 
 permissions: {}
 
