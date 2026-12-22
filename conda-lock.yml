@@ -993,7 +993,7 @@ package:
   category: main
   optional: false
 - name: conda-smithy
-  version: 2026.12.21
+  version: 2026.12.22
   manager: conda
   platform: linux-64
   dependencies:
@@ -1026,10 +1026,10 @@ package:
     tomli: '>=1.0.0'
     toolz: ''
     vsts-python-api: ''
-  url: https://conda.anaconda.org/conda-forge/noarch/conda-smithy-2026.12.21-unix_pyh707e725_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/conda-smithy-2026.12.22-unix_pyh707e725_0.conda
   hash:
-    md5: 1c1622c35182c6c22b014d7a34e08b75
-    sha256: 2d2f568688bdc28c234aee51eebe4755e98456336aeed29d5ded546b020dd9f5
+    md5: ead4c75d51027551cd8e23429a935ca3
+    sha256: 9dbcae0b6a1161cad479d3030d07a7dac55aebb87b6342f0f72280c31e27c566
   category: main
   optional: false
 - name: coverage
@@ -2752,7 +2752,7 @@ package:
   category: main
   optional: false
 - name: libnghttp2
-  version: 1.71.0
+  version: 1.72.0
   manager: conda
   platform: linux-64
   dependencies:
@@ -2763,10 +2763,10 @@ package:
     libstdcxx: '>=15'
     libzlib: '>=1.3.2,<2.0a0'
     openssl: '>=3.5.10,<4.0a0'
-  url: https://conda.anaconda.org/conda-forge/linux-64/libnghttp2-1.71.0-hc5e5977_1.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/libnghttp2-1.72.0-hc5e5977_0.conda
   hash:
-    md5: 7755b0dca643d5d10395ed76faa4986e
-    sha256: cbb356cce0fad6599de5aca00f1830c0a695e905c32ee6ae5c76af0df0eee152
+    md5: 472eb1c92b08be49d612efafb9732a4f
+    sha256: 86ecf53b336ab32800724bfd8c989b35460d2262e1017cbe34b969762909d325
   category: main
   optional: false
 - name: libopenblas
