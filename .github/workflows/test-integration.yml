@@ -11,6 +11,7 @@ on:
 concurrency:
   group: conda-forge-bot-integration-tests${{ github.event_name == 'pull_request' && '-pr' || ''  }}
   cancel-in-progress: false
+  queue: max
 
 env:
   CF_TICK_USE_LOCAL_PINNINGS: "true"

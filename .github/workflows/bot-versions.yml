@@ -8,6 +8,7 @@ on:
 concurrency:
   group: bot-versions
   cancel-in-progress: false
+  queue: max
 
 permissions: {}
 

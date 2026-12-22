@@ -8,6 +8,7 @@ on:
 concurrency:
   group: bot-update-nodes
   cancel-in-progress: false
+  queue: max
 
 permissions: {}
 
