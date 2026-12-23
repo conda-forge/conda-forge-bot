@@ -15,6 +15,7 @@ import conda.exceptions
 import networkx as nx
 from conda.models.version import VersionOrder
 from conda_forge_feedstock_ops.update_version import update_version
+from rattler_build_conda_compat.loader import load_yaml
 
 from conda_forge_tick.config_schema import BotConfig
 from conda_forge_tick.contexts import ClonedFeedstockContext, FeedstockContext
@@ -44,6 +45,53 @@ RNG = secrets.SystemRandom()
 
 class VersionMigrationError(Exception):
     pass
+
+
+def _v1_recipe_has_context_version_quick(raw_meta_yaml):
+    found_context = False
+    context_indent = None
+    found_version = False
+    for line in raw_meta_yaml.splitlines():
+        lstrip_line = line.lstrip()
+
+        # skip comments
+        if not line.strip() or lstrip_line.startswith("#"):
+            continue
+
+        # get current indent
+        curr_indent = line[: len(line) - len(lstrip_line)]
+
+        # if we found the context section, then record and continue
+        if lstrip_line.startswith("context:"):
+            found_context = True
+            context_indent = curr_indent
+            continue
+
+        # if we left context section, break
+        if found_context and len(curr_indent) == len(context_indent):  # type: ignore [arg-type]
+            break
+
+        # if we find the version break
+        if (
+            found_context
+            and len(curr_indent) > len(context_indent)  # type: ignore [arg-type]
+            and lstrip_line.startswith("version:")
+        ):
+            found_version = True
+            break
+
+    return found_version
+
+
+def _v1_recipe_has_context_version(raw_meta_yaml):
+    if _v1_recipe_has_context_version_quick(raw_meta_yaml):
+        return True
+
+    yaml = load_yaml(raw_meta_yaml)
+    if ("context" in yaml) and ("version" in yaml["context"]):
+        return True
+
+    return False
 
 
 def _fmt_error_message(errors, version):
@@ -135,38 +183,7 @@ class Version(Migrator):
                 no_jinja2_ver = True
         elif schema_version == 1:
             if "raw_meta_yaml" in attrs:
-                found_context = False
-                context_indent = None
-                found_version = False
-                for line in attrs["raw_meta_yaml"].splitlines():
-                    lstrip_line = line.lstrip()
-
-                    # skip comments
-                    if not line.strip() or lstrip_line.startswith("#"):
-                        continue
-
-                    # get current indent
-                    curr_indent = line[: len(line) - len(lstrip_line)]
-
-                    # if we found the context section, then record and continue
-                    if lstrip_line.startswith("context:"):
-                        found_context = True
-                        context_indent = curr_indent
-                        continue
-
-                    # if we left context section, break
-                    if found_context and len(curr_indent) == len(context_indent):  # type: ignore [arg-type]
-                        break
-
-                    # if we find the version break
-                    if (
-                        found_context
-                        and len(curr_indent) > len(context_indent)  # type: ignore [arg-type]
-                        and lstrip_line.startswith("version:")
-                    ):
-                        found_version = True
-                        break
-
+                found_version = _v1_recipe_has_context_version(attrs["raw_meta_yaml"])
                 if not found_version:
                     no_jinja2_ver = True
             else:
