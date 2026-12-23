@@ -4,6 +4,7 @@ import json
 import logging
 import subprocess
 import tempfile
+import threading
 import time
 import uuid
 from pathlib import Path
@@ -16,6 +17,7 @@ import requests
 from requests.structures import CaseInsensitiveDict
 
 import conda_forge_tick
+from conda_forge_tick import git_utils
 from conda_forge_tick.git_utils import (
     Bound,
     DryRunBackend,
@@ -2000,3 +2002,14 @@ def test_git_utils_bot_app_token():
     gh = github_client(with_app_token=True)
     assert gh is not None
     assert gh.rate_limiting_resettime != 0
+
+
+# AI generated test for lazy github clients
+def test_git_utils_github_client_reused_and_remade_for_lazy(monkeypatch):
+    monkeypatch.setattr(git_utils, "GITHUB_CLIENT", threading.local())
+    monkeypatch.setattr(git_utils, "get_bot_token", lambda: "token")
+    monkeypatch.delenv("BOT_INTEGRATION_TESTING", raising=False)
+
+    gh = git_utils.github_client()
+    assert git_utils.github_client() is gh
+    assert git_utils.github_client(lazy=True) is not gh
