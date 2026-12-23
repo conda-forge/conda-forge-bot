@@ -129,9 +129,9 @@ class Version(Migrator):
         no_jinja2_ver = False
         schema_version = get_recipe_schema_version(attrs)
         if schema_version == 0:
-            if "raw_meta_yaml" not in attrs:
-                no_jinja2_ver = True
-            if "{% set version" not in attrs["raw_meta_yaml"]:
+            if ("raw_meta_yaml" not in attrs) or (
+                "{% set version" not in attrs["raw_meta_yaml"]
+            ):
                 no_jinja2_ver = True
         elif schema_version == 1:
             if (
