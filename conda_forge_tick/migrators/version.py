@@ -47,6 +47,53 @@ class VersionMigrationError(Exception):
     pass
 
 
+def _v1_recipe_has_context_version_quick(raw_meta_yaml):
+    found_context = False
+    context_indent = None
+    found_version = False
+    for line in raw_meta_yaml.splitlines():
+        lstrip_line = line.lstrip()
+
+        # skip comments
+        if not line.strip() or lstrip_line.startswith("#"):
+            continue
+
+        # get current indent
+        curr_indent = line[: len(line) - len(lstrip_line)]
+
+        # if we found the context section, then record and continue
+        if lstrip_line.startswith("context:"):
+            found_context = True
+            context_indent = curr_indent
+            continue
+
+        # if we left context section, break
+        if found_context and len(curr_indent) == len(context_indent):  # type: ignore [arg-type]
+            break
+
+        # if we find the version break
+        if (
+            found_context
+            and len(curr_indent) > len(context_indent)  # type: ignore [arg-type]
+            and lstrip_line.startswith("version:")
+        ):
+            found_version = True
+            break
+
+    return found_version
+
+
+def _v1_recipe_has_context_version(raw_meta_yaml):
+    if _v1_recipe_has_context_version_quick(raw_meta_yaml):
+        return True
+
+    yaml = load_yaml(raw_meta_yaml)
+    if ("context" in yaml) and ("version" in yaml["context"]):
+        return True
+
+    return False
+
+
 def _fmt_error_message(errors, version):
     msg = (
         "The recipe did not change in the version migration, a URL did "
@@ -130,17 +177,16 @@ class Version(Migrator):
         no_jinja2_ver = False
         schema_version = get_recipe_schema_version(attrs)
         if schema_version == 0:
-            if "raw_meta_yaml" not in attrs:
-                no_jinja2_ver = True
-            if "{% set version" not in attrs["raw_meta_yaml"]:
+            if ("raw_meta_yaml" not in attrs) or (
+                "{% set version" not in attrs["raw_meta_yaml"]
+            ):
                 no_jinja2_ver = True
         elif schema_version == 1:
-            # load yaml and check if context is there
-            if "raw_meta_yaml" not in attrs:
-                no_jinja2_ver = True
-
-            yaml = load_yaml(attrs["raw_meta_yaml"])
-            if ("context" not in yaml) or ("version" not in yaml["context"]):
+            if "raw_meta_yaml" in attrs:
+                found_version = _v1_recipe_has_context_version(attrs["raw_meta_yaml"])
+                if not found_version:
+                    no_jinja2_ver = True
+            else:
                 no_jinja2_ver = True
         else:
             raise NotImplementedError("Schema version not implemented!")

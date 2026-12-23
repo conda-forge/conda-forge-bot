@@ -1067,10 +1067,14 @@ def _call_object_hook(
 ) -> Any:
     """Recursively calls object_hook depth-first."""
     if isinstance(data, list):
-        return [_call_object_hook(d, object_hook) for d in data]
+        return [
+            _call_object_hook(d, object_hook) if isinstance(d, (list, dict)) else d
+            for d in data
+        ]
     elif isinstance(data, dict):
         for k in data:
-            data[k] = _call_object_hook(data[k], object_hook)
+            if isinstance(data[k], (list, dict)):
+                data[k] = _call_object_hook(data[k], object_hook)
         return object_hook(data)
     else:
         return data
