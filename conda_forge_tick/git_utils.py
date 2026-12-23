@@ -263,6 +263,7 @@ def github_client(with_app_token: bool = False) -> github.Github:
             auth=github.Auth.Token(get_bot_app_token()),
             per_page=100,
             retry=github_retry(),
+            lazy=True,
         )
 
     if not hasattr(GITHUB_CLIENT, "client"):
@@ -270,6 +271,7 @@ def github_client(with_app_token: bool = False) -> github.Github:
             auth=github.Auth.Token(get_bot_token()),
             per_page=100,
             retry=github_retry(),
+            lazy=True,
         )
     return GITHUB_CLIENT.client
 
