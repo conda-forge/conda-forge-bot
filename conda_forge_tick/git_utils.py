@@ -243,7 +243,7 @@ def github3_client() -> github3.GitHub:
     return GITHUB3_CLIENT.client
 
 
-def github_client(with_app_token: bool = False) -> github.Github:
+def github_client(with_app_token: bool = False, lazy: bool = False) -> github.Github:
     """Get the PyGithub client.
 
     This will be removed in the future, use the GitHubBackend class instead.
@@ -252,6 +252,8 @@ def github_client(with_app_token: bool = False) -> github.Github:
     ----------
     with_app_token
         If `True`, use an app token instead of the bot's token.
+    lazy
+        If `True`, use a lazy client that does not make API calls right away.
 
     Returns
     -------
@@ -263,7 +265,7 @@ def github_client(with_app_token: bool = False) -> github.Github:
             auth=github.Auth.Token(get_bot_app_token()),
             per_page=100,
             retry=github_retry(),
-            lazy=True,
+            lazy=lazy,
         )
 
     if not hasattr(GITHUB_CLIENT, "client"):
@@ -271,7 +273,7 @@ def github_client(with_app_token: bool = False) -> github.Github:
             auth=github.Auth.Token(get_bot_token()),
             per_page=100,
             retry=github_retry(),
-            lazy=True,
+            lazy=lazy,
         )
     return GITHUB_CLIENT.client
 
@@ -2061,16 +2063,11 @@ def push_file_via_gh_api(*, src_pth: str, dst_pth: str, repo: str, msg: str) -> 
     with open(src_pth) as f:
         data = f.read()
 
-    gh = None
-    gh_repo = None
-
     lzj_rts = make_lazy_json_retry_sequence()
     for tr, next_wait, ntries in lzj_rts():
         try:
-            if gh is None:
-                gh = github_client(with_app_token=True)
-            if gh_repo is None:
-                gh_repo = gh.get_repo(repo)
+            gh = github_client(with_app_token=True, lazy=True)
+            gh_repo = gh.get_repo(repo)
 
             sha, cnt = _get_pth_blob_sha_and_content(dst_pth, gh_repo)
             if sha is None:
@@ -2117,16 +2114,11 @@ def delete_file_via_gh_api(*, dst_pth: str, repo: str, msg: str) -> None:
     msg : str
         The commit message.
     """
-    gh = None
-    gh_repo = None
-
     lzj_rts = make_lazy_json_retry_sequence()
     for tr, next_wait, ntries in lzj_rts():
         try:
-            if gh is None:
-                gh = github_client(with_app_token=True)
-            if gh_repo is None:
-                gh_repo = gh.get_repo(repo)
+            gh = github_client(with_app_token=True, lazy=True)
+            gh_repo = gh.get_repo(repo)
 
             sha, _ = _get_pth_blob_sha_and_content(dst_pth, gh_repo)
 
