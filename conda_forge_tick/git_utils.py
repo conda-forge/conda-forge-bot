@@ -268,7 +268,7 @@ def github_client(with_app_token: bool = False, lazy: bool = False) -> github.Gi
             lazy=lazy,
         )
 
-    if not hasattr(GITHUB_CLIENT, "client") or (GITHUB3_CLIENT.lazy != lazy):
+    if not hasattr(GITHUB_CLIENT, "client") or (GITHUB_CLIENT.lazy != lazy):
         GITHUB_CLIENT.lazy = lazy
         GITHUB_CLIENT.client = github.Github(
             auth=github.Auth.Token(get_bot_token()),
