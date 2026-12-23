@@ -134,13 +134,11 @@ class Version(Migrator):
             if "{% set version" not in attrs["raw_meta_yaml"]:
                 no_jinja2_ver = True
         elif schema_version == 1:
-            if "meta_yaml" not in attrs:
-                no_jinja2_ver = True
-
-            if "context" not in attrs["meta_yaml"]:
-                no_jinja2_ver = True
-
-            if "version" not in attrs["meta_yaml"]["context"]:
+            if (
+                ("meta_yaml" not in attrs)
+                or ("context" not in attrs["meta_yaml"])
+                or ("version" not in attrs["meta_yaml"]["context"])
+            ):
                 no_jinja2_ver = True
         else:
             raise NotImplementedError("Schema version not implemented!")
