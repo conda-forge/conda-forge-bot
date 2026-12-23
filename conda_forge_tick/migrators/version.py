@@ -134,11 +134,42 @@ class Version(Migrator):
             ):
                 no_jinja2_ver = True
         elif schema_version == 1:
-            if (
-                ("meta_yaml" not in attrs)
-                or ("context" not in attrs["meta_yaml"])
-                or ("version" not in attrs["meta_yaml"]["context"])
-            ):
+            if "raw_meta_yaml" in attrs:
+                found_context = False
+                context_indent = None
+                found_version = False
+                for line in attrs["raw_meta_yaml"].splitlines():
+                    lstrip_line = line.lstrip()
+
+                    # skip comments
+                    if not line.strip() or lstrip_line.startswith("#"):
+                        continue
+
+                    # get current indent
+                    curr_indent = line[: len(line) - len(lstrip_line)]
+
+                    # if we found the context section, then record and continue
+                    if lstrip_line.startswith("context:"):
+                        found_context = True
+                        context_indent = curr_indent
+                        continue
+
+                    # if we left context section, break
+                    if found_context and len(curr_indent) == len(context_indent):  # type: ignore [arg-type]
+                        break
+
+                    # if we find the version break
+                    if (
+                        found_context
+                        and len(curr_indent) > len(context_indent)  # type: ignore [arg-type]
+                        and lstrip_line.startswith("version:")
+                    ):
+                        found_version = True
+                        break
+
+                if not found_version:
+                    no_jinja2_ver = True
+            else:
                 no_jinja2_ver = True
         else:
             raise NotImplementedError("Schema version not implemented!")
