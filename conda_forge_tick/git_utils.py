@@ -2059,11 +2059,16 @@ def push_file_via_gh_api(*, src_pth: str, dst_pth: str, repo: str, msg: str) -> 
     with open(src_pth) as f:
         data = f.read()
 
+    gh = None
+    gh_repo = None
+
     lzj_rts = make_lazy_json_retry_sequence()
     for tr, next_wait, ntries in lzj_rts():
         try:
-            gh = github_client(with_app_token=True)
-            gh_repo = gh.get_repo(repo)
+            if gh is None:
+                gh = github_client(with_app_token=True)
+            if gh_repo is None:
+                gh_repo = gh.get_repo(repo)
 
             sha, cnt = _get_pth_blob_sha_and_content(dst_pth, gh_repo)
             if sha is None:
@@ -2110,11 +2115,16 @@ def delete_file_via_gh_api(*, dst_pth: str, repo: str, msg: str) -> None:
     msg : str
         The commit message.
     """
+    gh = None
+    gh_repo = None
+
     lzj_rts = make_lazy_json_retry_sequence()
     for tr, next_wait, ntries in lzj_rts():
         try:
-            gh = github_client(with_app_token=True)
-            gh_repo = gh.get_repo(repo)
+            if gh is None:
+                gh = github_client(with_app_token=True)
+            if gh_repo is None:
+                gh_repo = gh.get_repo(repo)
 
             sha, _ = _get_pth_blob_sha_and_content(dst_pth, gh_repo)
 
