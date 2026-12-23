@@ -139,3 +139,34 @@ def test_make_graph_nowrite(tmp_path, kwargs):
             )
         else:
             assert "bar" not in all_nodes, all_nodes
+
+
+def test_try_load_feedstock_keeps_last_good_attrs_on_returned_parsing_error(
+    monkeypatch,
+):
+    """A parsing error returned by the parser must not strip the node: it keeps the
+    requirements of its last good parse, so it stays in its migrations.
+    """
+
+    def _load_feedstock(name, sub_graph, mark_not_archived=False):
+        return {"parsing_error": "feedstock parsing error: make_graph: 500"}
+
+    monkeypatch.setattr("conda_forge_tick.make_graph.load_feedstock", _load_feedstock)
+
+    fake_lazy_json = FakeLazyJson(
+        {
+            "archived": True,
+            "requirements": {"host": {"libfoo"}},
+            "pr_info": FakeLazyJson(),
+            "version_pr_info": FakeLazyJson(),
+        }
+    )
+
+    with fake_lazy_json as loaded_lazy_json:
+        # FakeLazyJson is not an instance of LazyJson
+        # noinspection PyTypeChecker
+        data = try_load_feedstock("foo", loaded_lazy_json, mark_not_archived=True).data  # type: ignore
+
+    assert data["requirements"] == {"host": {"libfoo"}}
+    assert data["parsing_error"] == "feedstock parsing error: make_graph: 500"
+    assert data["archived"] is False

@@ -352,7 +352,10 @@ class NodeAttributesValid(ValidatedBaseModel):
 
 
 class NodeAttributesError(ValidatedBaseModel):
-    """If a parsing error occurred, any number of fields can be missing."""
+    """If a parsing error occurred, the node keeps the attributes of its last
+    successful parse. A node that never parsed successfully has none of the
+    recipe fields, e.g. no `meta_yaml`.
+    """
 
     parsing_error: str
     """
