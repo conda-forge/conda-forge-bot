@@ -15,7 +15,6 @@ import conda.exceptions
 import networkx as nx
 from conda.models.version import VersionOrder
 from conda_forge_feedstock_ops.update_version import update_version
-from rattler_build_conda_compat.loader import load_yaml
 
 from conda_forge_tick.config_schema import BotConfig
 from conda_forge_tick.contexts import ClonedFeedstockContext, FeedstockContext
@@ -135,12 +134,13 @@ class Version(Migrator):
             if "{% set version" not in attrs["raw_meta_yaml"]:
                 no_jinja2_ver = True
         elif schema_version == 1:
-            # load yaml and check if context is there
-            if "raw_meta_yaml" not in attrs:
+            if "meta_yaml" not in attrs:
                 no_jinja2_ver = True
 
-            yaml = load_yaml(attrs["raw_meta_yaml"])
-            if ("context" not in yaml) or ("version" not in yaml["context"]):
+            if "context" not in attrs["meta_yaml"]:
+                no_jinja2_ver = True
+
+            if "version" not in attrs["meta_yaml"]["context"]:
                 no_jinja2_ver = True
         else:
             raise NotImplementedError("Schema version not implemented!")

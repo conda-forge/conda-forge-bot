@@ -242,7 +242,13 @@ def test_lazy_json_backends_ops(backend, hashmap, tmpdir):
 
 def test_lazy_json_backends_dump_load(tmpdir):
     with pushd(tmpdir):
-        blob = {"c": "3333", "a": {1, 2, 3}, "b": 56, "d": LazyJson("blah.json")}
+        blob = {
+            "c": "3333",
+            "a": {1, 2, 3},
+            "b": 56,
+            "d": LazyJson("blah.json"),
+            "e": [{4, 5, 6}, [{7, 8, 9}, {"f": {1, 2, 3}}]],
+        }
 
         assert blob == loads(dumps(blob))
         assert (
@@ -261,7 +267,37 @@ def test_lazy_json_backends_dump_load(tmpdir):
   "c": "3333",
   "d": {
     "__lazy_json__": "blah.json"
-  }
+  },
+  "e": [
+    {
+      "__set__": true,
+      "elements": [
+        4,
+        5,
+        6
+      ]
+    },
+    [
+      {
+        "__set__": true,
+        "elements": [
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "f": {
+          "__set__": true,
+          "elements": [
+            1,
+            2,
+            3
+          ]
+        }
+      }
+    ]
+  ]
 }"""
         )
 

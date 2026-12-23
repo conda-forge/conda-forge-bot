@@ -274,15 +274,12 @@ class MigrationYaml(GraphMigrator):
         if total_graph is not None:
             # compute package names for migrating
             migrator_payload = self.loaded_yaml.get("__migrator", {})
-            all_package_names = set(
-                sum(
-                    (
-                        list(node.get("payload", {}).get("outputs_names", set()))
-                        for node in total_graph.nodes.values()
-                    ),
-                    [],
-                ),
-            )
+            all_package_names = set()
+            for node in total_graph.nodes.values():
+                all_package_names.update(
+                    node.get("payload", {}).get("outputs_names", set())
+                )
+
             if "override_cbc_keys" in migrator_payload:
                 package_names = set(migrator_payload.get("override_cbc_keys"))
             else:
