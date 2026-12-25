@@ -72,6 +72,7 @@ from conda_forge_tick.migrators import (
     UpdateCMakeArgsWinMigrator,
     UpdateConfigSubGuessMigrator,
     Version,
+    WinCompilerVersionMigrator,
     YAMLRoundTrip,
     make_from_lazy_json_data,
 )
@@ -113,6 +114,7 @@ DEFAULT_MINI_MIGRATORS = [
     NoCondaInspectMigrator,
     MPIPinRunAsBuildCleanup,
     PyPIOrgMigrator,
+    WinCompilerVersionMigrator,
 ]
 
 
@@ -293,6 +295,7 @@ def add_arch_migrate(
                         CrossPythonMigrator(),
                         NoCondaInspectMigrator(),
                         MPIPinRunAsBuildCleanup(),
+                        WinCompilerVersionMigrator(),
                     ],
                 ),
             )
@@ -311,6 +314,7 @@ def add_arch_migrate(
                         CrossPythonMigrator(),
                         NoCondaInspectMigrator(),
                         MPIPinRunAsBuildCleanup(),
+                        WinCompilerVersionMigrator(),
                     ],
                 ),
             )
@@ -330,6 +334,7 @@ def add_arch_migrate(
                         CrossPythonMigrator(),
                         NoCondaInspectMigrator(),
                         MPIPinRunAsBuildCleanup(),
+                        WinCompilerVersionMigrator(),
                     ],
                 ),
             )
