@@ -934,7 +934,7 @@ def _parse_recipe_yaml_requirements(requirements) -> None:
     """
     if not requirements:
         return
-        
+
     def _unwrap_entries(entries: list[Any]) -> list[str]:
         result: list[str] = []
         for entry in entries:
@@ -945,7 +945,7 @@ def _parse_recipe_yaml_requirements(requirements) -> None:
                     if key in entry and "name" in entry[key]:
                         result.append(entry[key]["name"])
         return result
-        
+
     run_exports = requirements.get("run_exports")
     if isinstance(run_exports, list):
         requirements["run_exports"] = _unwrap_entries(run_exports)
@@ -953,6 +953,7 @@ def _parse_recipe_yaml_requirements(requirements) -> None:
         for strength, original in run_exports.items():
             if isinstance(original, list):
                 run_exports[strength] = _unwrap_entries(original)
+
 
 def _remove_none_values(d):
     """Recursively remove dictionary entries with None values."""
