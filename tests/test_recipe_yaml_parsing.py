@@ -395,6 +395,7 @@ target_platform:
     assert "python" in run_reqs
     assert "numpy" in run_reqs
 
+
 def test_parse_recipe_yaml_for_pinning_multi_output_run_exports():
     """Run exports on non-first outputs must be unwrapped when for_pinning=True."""
     recipe_text = """\
