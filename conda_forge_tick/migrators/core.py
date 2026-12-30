@@ -209,6 +209,17 @@ def _sanitized_muids(pred: list[dict]) -> list["JsonFriendly"]:
     return lst
 
 
+def is_maintenance_team_feedstock(attrs: "AttrsTypedDict") -> bool:
+    """Whether the node is the placeholder feedstock of a maintenance team.
+
+    Maintenance teams (``conda-forge/<scope>-packagers``) are backed by placeholder
+    feedstocks (``<scope>-packagers-feedstock``) that never build anything: they only
+    exist to manage the members of the team. The bot must never open PRs on them.
+    """
+    feedstock_name = attrs.get("feedstock_name", None) or ""
+    return feedstock_name.endswith("-packagers")
+
+
 def _parse_bad_attr(attrs: "AttrsTypedDict", not_bad_str_start: str) -> bool:
     """Overlook some bad entries."""
     bad = attrs.get("pr_info", {}).get("bad", False)  # type: ignore[call-overload]
@@ -542,12 +553,17 @@ class Migrator:
         if attrs.get("archived", False):
             logger.debug("%s: archived", __name)
 
+        maintenance_team = is_maintenance_team_feedstock(attrs)
+        if maintenance_team:
+            logger.debug("%s: maintenance team placeholder feedstock", __name)
+
         bad_attr = _parse_bad_attr(attrs, not_bad_str_start)
         if bad_attr:
             logger.debug("%s: bad attr - %s", __name, bad_attr)
 
         return (
             attrs.get("archived", False)
+            or maintenance_team
             or bad_attr
             or skip_migrator_due_to_schema(attrs, self.allowed_schema_versions)
         )
