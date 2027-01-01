@@ -31,7 +31,7 @@ jobs:
         run: |
           python autotick-bot/stop_me_if_needed.py
 
-      - uses: conda-incubator/relock-conda@787032c7802204874c107d9690f89ede0d8c42cd # 2026.11.22
+      - uses: conda-incubator/relock-conda@ee9676194857fb817023bd9a58fe03aef506a0f4 # 2026.11.24
         if: ${{ (! env.CI_SKIP) }}
         with:
           github-token: ${{ secrets.AUTOTICK_BOT_GH_TOKEN }}
@@ -61,7 +61,7 @@ jobs:
         run: |
           python autotick-bot/stop_me_if_needed.py
 
-      - uses: conda-incubator/relock-conda@787032c7802204874c107d9690f89ede0d8c42cd # 2026.11.22
+      - uses: conda-incubator/relock-conda@ee9676194857fb817023bd9a58fe03aef506a0f4 # 2026.11.24
         if: ${{ ! env.CI_SKIP }}
         with:
           github-token: ${{ secrets.AUTOTICK_BOT_GH_TOKEN }}
