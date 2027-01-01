@@ -44,7 +44,7 @@ jobs:
 
       - name: free disk space
         if: ${{ steps.should-run.outputs.should-run == 'true' }}
-        uses: endersonmenezes/free-disk-space@24d3e2af1fe79ccdde8844605337a8835e20d012 # v4.1.0
+        uses: endersonmenezes/free-disk-space@4516616667e257a13e9a7738695253958f4bb4c6 # v4.1.1
         with:
           remove_android: true
           remove_dotnet: true
@@ -87,7 +87,7 @@ jobs:
 
       - name: build docker image
         if: ${{ steps.should-run.outputs.should-run == 'true' }}
-        uses: redhat-actions/buildah-build@719e3c40d8af9790c23eca13f7daa339f2867034 # v3.1.0
+        uses: redhat-actions/buildah-build@fe349219661724c38ee6c7c550cf888f5516b32e # v3.2.0
         with:
           context: conda-forge-bot
           image: conda-forge-tick
@@ -102,7 +102,7 @@ jobs:
 
       - name: push image to docker
         if: ${{ steps.should-run.outputs.should-run == 'true' }}
-        uses: redhat-actions/push-to-registry@94ade333c38ecc0e60e94785125d9a52ca423b37 # v3.0.0
+        uses: redhat-actions/push-to-registry@8574edeb4472e7345a0730cd12948183718000d3 # v3.0.1
         with:
           image: conda-forge-tick
           tags: test
