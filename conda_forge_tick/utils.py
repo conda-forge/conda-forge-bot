@@ -805,7 +805,9 @@ def _parse_recipes(
         }
     )
 
-    _parse_recipe_yaml_requirements(requirements)
+    for recipe in validated_recipes:
+        if (recipe_requirements := recipe.get("requirements")) is not None:
+            _parse_recipe_yaml_requirements(recipe_requirements)
 
     build_data = (
         None
@@ -930,22 +932,27 @@ def _parse_recipe_yaml_requirements(requirements) -> None:
         The requirements section of the recipe rendered by rattler-build.
         This parameter will be modified by this function.
     """
-    if "run_exports" not in requirements:
+    if not requirements:
         return
 
-    run_exports = requirements["run_exports"]
-    for strength in ["strong", "weak"]:
-        original = run_exports.get(strength)
-        if isinstance(original, list):
-            result = []
-            for entry in original:
-                if isinstance(entry, str):
-                    result.append(entry)
-                elif isinstance(entry, dict):
-                    for key in ["pin_subpackage", "pin_compatible"]:
-                        if key in entry and "name" in entry[key]:
-                            result.append(entry[key]["name"])
-            run_exports[strength] = result
+    def _unwrap_entries(entries: list[Any]) -> list[str]:
+        result: list[str] = []
+        for entry in entries:
+            if isinstance(entry, str):
+                result.append(entry)
+            elif isinstance(entry, dict):
+                for key in ["pin_subpackage", "pin_compatible"]:
+                    if key in entry and "name" in entry[key]:
+                        result.append(entry[key]["name"])
+        return result
+
+    run_exports = requirements.get("run_exports")
+    if isinstance(run_exports, list):
+        requirements["run_exports"] = _unwrap_entries(run_exports)
+    elif isinstance(run_exports, dict):
+        for strength, original in run_exports.items():
+            if isinstance(original, list):
+                run_exports[strength] = _unwrap_entries(original)
 
 
 def _remove_none_values(d):

@@ -3,14 +3,17 @@ import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import networkx as nx
 import pytest
 
 from conda_forge_tick.feedstock_parser import (
     populate_feedstock_attributes,
 )
+from conda_forge_tick.make_migrators import _extract_most_stringent_pin_from_recipe
 from conda_forge_tick.migrators.migration_yaml import all_noarch
 from conda_forge_tick.utils import (
     _parse_recipe_yaml_requirements,
+    _parse_recipes,
     _process_recipe_for_pinning,
     _render_recipe_yaml,
     parse_meta_yaml,
@@ -391,3 +394,226 @@ target_platform:
     run_reqs = node_attrs["total_requirements"]["run"]
     assert "python" in run_reqs
     assert "numpy" in run_reqs
+
+
+def test_parse_recipe_yaml_for_pinning_multi_output_run_exports():
+    """Run exports on non-first outputs must be unwrapped when for_pinning=True."""
+    recipe_text = """\
+schema_version: 1
+
+context:
+  name: my-pkg-split
+  version: "1.2.3"
+
+recipe:
+  name: ${{ name }}
+  version: ${{ version }}
+
+outputs:
+  - package:
+      name: my-pkg-split
+    requirements:
+      run:
+        - ${{ pin_subpackage('libmy-pkg', exact=True) }}
+  - package:
+      name: libmy-pkg
+    requirements:
+      run_exports:
+        weak:
+          - ${{ pin_subpackage('libmy-pkg', upper_bound='x.x') }}
+          - ${{ pin_compatible('dep', lower_bound='x.x', upper_bound='x') }}
+          - other
+  - package:
+      name: libmy-pkg-strong
+    requirements:
+      run_exports:
+        strong:
+          - ${{ pin_subpackage('libmy-pkg-strong', lower_bound='x.x', upper_bound='x') }}
+
+about:
+  license: MIT
+  summary: Multi-output test recipe
+"""
+    parsed_pinning = parse_recipe_yaml(recipe_text, for_pinning=True)
+    outputs_by_name = {out["name"]: out for out in parsed_pinning["outputs"]}
+
+    weak_exports = outputs_by_name["libmy-pkg"]["build"]["run_exports"]["weak"]
+    assert all(isinstance(entry, str) for entry in weak_exports)
+    assert [parse_munged_run_export(entry) for entry in weak_exports] == [
+        {
+            "package_name": "libmy-pkg",
+            "lower_bound": "x.x.x.x.x.x",
+            "upper_bound": "x.x",
+        },
+        {
+            "package_name": "dep",
+            "lower_bound": "x.x",
+            "upper_bound": "x",
+        },
+        "other",
+    ]
+
+    strong_exports = outputs_by_name["libmy-pkg-strong"]["build"]["run_exports"][
+        "strong"
+    ]
+    assert all(isinstance(entry, str) for entry in strong_exports)
+    assert [parse_munged_run_export(entry) for entry in strong_exports] == [
+        {
+            "package_name": "libmy-pkg-strong",
+            "lower_bound": "x.x",
+            "upper_bound": "x",
+        }
+    ]
+
+    parsed_regular = parse_recipe_yaml(recipe_text, for_pinning=False)
+    regular_by_name = {out["name"]: out for out in parsed_regular["outputs"]}
+    assert regular_by_name["libmy-pkg"]["build"]["run_exports"]["weak"] == [
+        "libmy-pkg",
+        "dep",
+        "other",
+    ]
+    assert regular_by_name["libmy-pkg-strong"]["build"]["run_exports"]["strong"] == [
+        "libmy-pkg-strong"
+    ]
+
+
+def test_extract_most_stringent_pin_multi_output_v1_recipe():
+    """Pin migrator must extract pin specs from run_exports on non-first v1 outputs."""
+    recipe_text = """\
+schema_version: 1
+
+context:
+  name: my-pkg-split
+  version: "1.2.3"
+
+recipe:
+  name: ${{ name }}
+  version: ${{ version }}
+
+outputs:
+  - package:
+      name: my-pkg-split
+    requirements:
+      run:
+        - ${{ pin_subpackage('libmy-pkg', exact=True) }}
+  - package:
+      name: libmy-pkg
+    requirements:
+      run_exports:
+        - ${{ pin_subpackage('libmy-pkg', upper_bound='x.x') }}
+  - package:
+      name: libmy-pkg-strong
+    requirements:
+      run_exports:
+        strong:
+          - ${{ pin_subpackage('libmy-pkg-strong', lower_bound='x.x', upper_bound='x') }}
+
+about:
+  license: MIT
+  summary: Multi-output test recipe
+"""
+    gx = nx.DiGraph()
+    gx.graph["outputs_lut"] = {
+        "my-pkg-split": {"my-pkg-split"},
+        "libmy-pkg": {"my-pkg-split"},
+        "libmy-pkg-strong": {"my-pkg-split"},
+    }
+    feedstock_attrs = {
+        "meta_yaml": {"schema_version": 1},
+        "raw_meta_yaml": recipe_text,
+    }
+
+    pin_spec_weak, _ = _extract_most_stringent_pin_from_recipe(
+        "my-pkg-split", "libmy-pkg", feedstock_attrs, gx
+    )
+    assert pin_spec_weak == "x.x"
+
+    pin_spec_strong, _ = _extract_most_stringent_pin_from_recipe(
+        "my-pkg-split", "libmy-pkg-strong", feedstock_attrs, gx
+    )
+    assert pin_spec_strong == "x"
+
+
+def test_parse_recipes_handles_none_requirements_and_non_first_run_exports():
+    """_parse_recipes should tolerate None requirements and parse later outputs."""
+    validated_recipes = [
+        {
+            "package": {"name": "first-pkg", "version": "1.0.0"},
+            "about": None,
+            "build": None,
+            "requirements": None,
+        },
+        {
+            "package": {"name": "second-pkg", "version": "1.0.0"},
+            "about": None,
+            "build": {},
+            "requirements": {
+                "run_exports": {
+                    "weak": [
+                        {
+                            "pin_subpackage": {
+                                "name": "second-pkg",
+                                "upper_bound": "x.x",
+                            }
+                        }
+                    ]
+                }
+            },
+        },
+    ]
+
+    parsed = _parse_recipes(validated_recipes)
+    outputs_by_name = {out["name"]: out for out in parsed["outputs"]}
+    assert outputs_by_name["second-pkg"]["build"]["run_exports"] == {
+        "weak": ["second-pkg"]
+    }
+
+
+@pytest.mark.parametrize(
+    "requirements",
+    [
+        None,
+        {},
+        {"run_exports": None},
+    ],
+)
+def test_parse_recipe_yaml_requirements_empty_or_none(requirements):
+    """_parse_recipe_yaml_requirements should ignore empty or None inputs."""
+    _parse_recipe_yaml_requirements(requirements)
+    if isinstance(requirements, dict) and "run_exports" in requirements:
+        assert requirements["run_exports"] is None
+
+
+def test_parse_recipe_yaml_requirements_list_and_all_run_export_keys():
+    """All run_exports dict keys and list-form run_exports should be unwrapped."""
+    list_requirements = {
+        "run_exports": [
+            {"pin_subpackage": {"name": "pkg-a", "upper_bound": "x.x"}},
+            {"pin_compatible": {"name": "pkg-b", "lower_bound": "x.x"}},
+            "pkg-c",
+        ]
+    }
+    _parse_recipe_yaml_requirements(list_requirements)
+    assert list_requirements["run_exports"] == ["pkg-a", "pkg-b", "pkg-c"]
+
+    dict_requirements = {
+        "run_exports": {
+            "weak": [{"pin_subpackage": {"name": "w", "upper_bound": "x.x"}}],
+            "strong": [{"pin_subpackage": {"name": "s", "upper_bound": "x"}}],
+            "noarch": [{"pin_subpackage": {"name": "n", "upper_bound": "x.x.x"}}],
+            "weak_constraints": [
+                {"pin_compatible": {"name": "wc", "lower_bound": "x.x"}}
+            ],
+            "strong_constraints": [
+                {"pin_compatible": {"name": "sc", "lower_bound": "x"}}
+            ],
+        }
+    }
+    _parse_recipe_yaml_requirements(dict_requirements)
+    assert dict_requirements["run_exports"] == {
+        "weak": ["w"],
+        "strong": ["s"],
+        "noarch": ["n"],
+        "weak_constraints": ["wc"],
+        "strong_constraints": ["sc"],
+    }
